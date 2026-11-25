@@ -89,3 +89,12 @@ Variables without the `NEXT_PUBLIC_` prefix never reach the browser. The E2E sui
 - **Revalidation.** Content pages revalidate hourly, and the Live page every minute. A CMS publish triggers a new deploy, so edits appear within a couple of minutes.
 - **Backups.** All content is in Git. Uploaded images are in `public/uploads` (also in Git). Form submissions live in email or the webhook destination, not on the web server.
 - **Analytics.** None is installed. If the church wants analytics, use a cookieless, privacy-friendly tool (Plausible, Fathom, or Vercel Web Analytics), add its domain to the CSP in `next.config.ts`, and mention it in the privacy policy.
+
+## Sharing a test deployment
+
+To let other people try the site (including the forms) before launch:
+
+1. Deploy to Netlify or Vercel as above. A free account is enough.
+2. To see form submissions without setting up email, open https://webhook.site, copy your unique URL, and set it as `FORM_WEBHOOK_URL` in the host's environment variables. Every submission then appears live on that page. **Use test data only:** anyone with the webhook.site URL can read what's sent to it.
+3. Share the site's `*.netlify.app` or `*.vercel.app` address with testers. The demo banner reminds them the content is placeholder.
+4. Before launch, replace the webhook with real email delivery (Resend) and remove the test URL.
