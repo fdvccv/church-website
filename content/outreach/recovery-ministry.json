@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "Mondays, 7:00 pm, Rooms 104 & 105",
+  "howToHelp": [],
+  "externalUrl": "",
+  "slug": "recovery-ministry",
+  "kind": "support",
+  "title": "Recovery Ministry",
+  "image": "/images/notes.jpg",
+  "imageAlt": "A person writing in a notebook",
+  "summary": "Christ-centered support for freedom from addiction and life-controlling habits.",
+  "body": "A weekly men's and women's recovery group built on Scripture, honest accountability, and the hope of the gospel. Confidential and open to anyone.",
+  "contact": {
+    "name": "Care Ministry",
+    "role": "",
+    "email": "care@example.org",
+    "phone": ""
+  }
+}

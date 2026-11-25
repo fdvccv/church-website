@@ -1,0 +1,20 @@
+{
+  "status": "published",
+  "requirements": [
+    "Food handler training (provided)"
+  ],
+  "contact": {
+    "name": "Church Office",
+    "role": "",
+    "email": "hello@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "cafe",
+  "name": "Café Team",
+  "area": "Guest Experience",
+  "image": "/images/coffee.jpg",
+  "imageAlt": "Cups of coffee",
+  "summary": "Serve coffee and conversation on the patio before and after services.",
+  "body": "Our patio café is where conversations happen. Baristas are trained on site; no experience needed.",
+  "schedule": "One Sunday per month"
+}

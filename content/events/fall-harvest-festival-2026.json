@@ -1,0 +1,23 @@
+{
+  "status": "published",
+  "cost": "Free",
+  "address": "",
+  "registration": {
+    "type": "none",
+    "url": "",
+    "label": "Register"
+  },
+  "serveUrl": "",
+  "featured": false,
+  "slug": "fall-harvest-festival-2026",
+  "title": "Fall Harvest Festival",
+  "category": "Church Family",
+  "image": "/images/fellowship-meal.jpg",
+  "imageAlt": "People sharing a meal at long tables",
+  "startDate": "2026-10-31",
+  "startTime": "17:00",
+  "endTime": "20:00",
+  "location": "Church Patio & Parking Lot",
+  "summary": "Games, chili cook-off, and a trunk-or-treat for the whole community.",
+  "body": "A night of games, food, and candy for families in our neighborhood."
+}

@@ -1,0 +1,22 @@
+{
+  "status": "published",
+  "requirements": [
+    "Member for 1+ year",
+    "Background check",
+    "Care-ministry training"
+  ],
+  "contact": {
+    "name": "Church Office",
+    "role": "",
+    "email": "hello@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "hospital-visitation",
+  "name": "Visitation & Care",
+  "area": "Care",
+  "image": "/images/reach-hands.jpg",
+  "imageAlt": "Two hands reaching toward each other",
+  "summary": "Visit church members in hospitals, care facilities, and homes to bring encouragement and prayer.",
+  "body": "Visitation teams bring the presence of the church to people who can't be with us on Sundays.",
+  "schedule": "Flexible, weekday visits"
+}

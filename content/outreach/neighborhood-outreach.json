@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [
+    "2026-12-12",
+    "2027-01-16",
+    "2027-02-20"
+  ],
+  "meetingPlace": "Church patio, 9:00 am",
+  "howToHelp": [
+    "Join a walking team",
+    "Pray for the neighborhoods we visit"
+  ],
+  "externalUrl": "",
+  "slug": "neighborhood-outreach",
+  "kind": "local",
+  "title": "Neighborhood Outreach",
+  "image": "/images/friends-sunset.jpg",
+  "imageAlt": "A group of people standing together on a beach at sunset",
+  "summary": "Monthly teams walk local neighborhoods to pray for residents and invite them to church.",
+  "body": "Once a month, teams of two walk the neighborhoods around our campus. We introduce ourselves, offer to pray, and share information about church and our food pantry.",
+  "contact": {
+    "name": "Outreach Team",
+    "role": "",
+    "email": "outreach@example.org",
+    "phone": ""
+  }
+}

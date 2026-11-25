@@ -1,0 +1,29 @@
+{
+  "status": "published",
+  "cost": "$195",
+  "address": "",
+  "registration": {
+    "type": "form",
+    "url": "",
+    "label": "Register"
+  },
+  "serveUrl": "",
+  "featured": false,
+  "slug": "student-winter-retreat",
+  "title": "Student Winter Retreat",
+  "category": "Students",
+  "ministry": "high-school",
+  "image": "/images/young-adults.jpg",
+  "imageAlt": "Smiling young adults standing together outdoors",
+  "startDate": "2027-01-22",
+  "endDate": "2027-01-24",
+  "location": "Mountain Retreat Center (details provided at registration)",
+  "summary": "Three days in the snow with worship, teaching, and time to grow together. Grades 7–12.",
+  "body": "Students in grades 7–12 head to the mountains for a weekend of worship, Bible teaching, small groups, and snow play. Scholarships are available; no student should miss out because of cost.",
+  "contact": {
+    "name": "Student Ministries",
+    "role": "",
+    "email": "students@example.org",
+    "phone": ""
+  }
+}

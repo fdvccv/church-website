@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "q": "Is online giving secure?",
+      "a": "Yes. Online gifts are processed by our giving provider on their secure, encrypted platform. Card and bank details are entered on the provider's site and are never stored on this website."
+    },
+    {
+      "q": "What other ways can I give?",
+      "a": "You can give during any service using the offering boxes near each entrance, mail a check to the church office, or set up recurring giving online."
+    },
+    {
+      "q": "Can I give to a specific ministry?",
+      "a": "Yes. When giving online, choose a fund such as Missions or Benevolence. If giving by check, write the fund in the memo line."
+    },
+    {
+      "q": "How do I get a giving statement?",
+      "a": "Annual statements are emailed in January. To request one at any time, contact the church office and we'll send it to you."
+    },
+    {
+      "q": "What's the difference between tithes and offerings?",
+      "a": "A tithe traditionally refers to giving a tenth of one's income. An offering is anything given beyond that, often for a specific need. Above all, Scripture calls us to give cheerfully and in faith."
+    },
+    {
+      "q": "How are gifts used?",
+      "a": "Gifts support the ongoing work of the church: Bible teaching and media, children's and student ministries, care for people in crisis, facilities, and missionaries we support. The church's annual budget is approved by its leadership."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Saturday Study",
+      "audience": "",
+      "text": "Breakfast, a Bible study, and tables of 6–8 men."
+    },
+    {
+      "name": "Serve Days",
+      "audience": "",
+      "text": "Quarterly home-repair projects for families in need."
+    }
+  ],
+  "slug": "men",
+  "order": 5,
+  "name": "Men's Ministry",
+  "group": "Adults",
+  "audience": "Men 18+",
+  "image": "/images/men.jpg",
+  "imageAlt": "Men gathered around a table in conversation",
+  "summary": "Men sharpening one another through God's Word, honest conversation, and serving together.",
+  "body": "Men grow best side by side. Our men's ministry gathers for early-morning Bible study, honest conversation in small groups, and work days serving widows and single moms in our community.",
+  "contact": {
+    "name": "Men's Ministry Leader",
+    "role": "Name to be provided",
+    "email": "men@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Saturday Men's Study",
+      "when": "Saturdays, 7:00 – 8:30 am",
+      "where": "Fellowship Hall"
+    }
+  ]
+}

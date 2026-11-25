@@ -1,0 +1,23 @@
+{
+  "status": "published",
+  "requirements": [
+    "18+ (students 14+ may serve alongside an adult)",
+    "Background check",
+    "Interview with Kids Ministry staff",
+    "Child-safety training"
+  ],
+  "contact": {
+    "name": "Church Office",
+    "role": "",
+    "email": "hello@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "kids-ministry",
+  "name": "Kids Ministry Teams",
+  "area": "Kids",
+  "image": "/images/kids-group.jpg",
+  "imageAlt": "A group of smiling children",
+  "summary": "Teach, lead small groups, or care for babies in the nursery. Help kids know and love Jesus.",
+  "body": "Serve as a lead teacher, small-group leader, nursery caregiver, or check-in host. Training and curriculum are provided.",
+  "schedule": "Two services per month, plus quarterly training"
+}

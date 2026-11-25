@@ -1,0 +1,30 @@
+{
+  "status": "published",
+  "cost": "$12",
+  "address": "",
+  "registration": {
+    "type": "form",
+    "url": "",
+    "label": "Reserve a seat"
+  },
+  "serveUrl": "",
+  "featured": true,
+  "slug": "womens-christmas-tea",
+  "title": "Women's Christmas Tea",
+  "category": "Women",
+  "ministry": "women",
+  "image": "/images/coffee.jpg",
+  "imageAlt": "Cups of coffee with latte art on a table",
+  "startDate": "2026-12-05",
+  "startTime": "10:00",
+  "endTime": "12:30",
+  "location": "Fellowship Hall",
+  "summary": "A festive morning of tea, carols, and a Christmas message for women of all ages.",
+  "body": "Invite a friend, a neighbor, or your daughter to a festive morning together. We'll enjoy brunch, sing carols, and hear an encouraging message on the hope of Christmas.\n\n**Tickets** include brunch and a small gift. Space is limited to 200 guests.",
+  "contact": {
+    "name": "Women's Ministry",
+    "role": "",
+    "email": "women@example.org",
+    "phone": ""
+  }
+}

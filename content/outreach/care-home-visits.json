@@ -1,0 +1,25 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "Second and fourth Sunday afternoons",
+  "howToHelp": [
+    "Lead or sing worship",
+    "Visit residents",
+    "Make cards with your kids"
+  ],
+  "externalUrl": "",
+  "slug": "care-home-visits",
+  "kind": "compassion",
+  "title": "Care Home Ministry",
+  "image": "/images/reach-hands.jpg",
+  "imageAlt": "Two hands reaching toward each other",
+  "summary": "Worship services and visits for residents of local senior care homes.",
+  "body": "Teams lead a short worship service and visit residents at two local care facilities each month. Many residents have no regular visitors. Your presence is a gift.",
+  "contact": {
+    "name": "Compassion Ministry",
+    "role": "",
+    "email": "care@example.org",
+    "phone": ""
+  }
+}

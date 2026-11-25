@@ -1,0 +1,23 @@
+{
+  "status": "published",
+  "cost": "Free",
+  "address": "",
+  "registration": {
+    "type": "form",
+    "url": "",
+    "label": "RSVP"
+  },
+  "serveUrl": "",
+  "featured": false,
+  "slug": "missions-trip-info-night",
+  "title": "Missions Trip Info Night",
+  "category": "Missions",
+  "image": "/images/international.jpg",
+  "imageAlt": "Children sitting together on the floor of a community hall",
+  "startDate": "2027-02-07",
+  "startTime": "12:30",
+  "endTime": "13:30",
+  "location": "Fellowship Hall",
+  "summary": "Learn about summer short-term trips to our partner churches. Lunch provided.",
+  "body": "Considering a short-term missions trip? Meet the trip leaders, hear about each partner church, and learn about costs, training, and timelines. Lunch is provided; please RSVP so we have enough food."
+}

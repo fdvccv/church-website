@@ -1,0 +1,24 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "",
+  "howToHelp": [
+    "Sign up to cook a meal",
+    "Let us know about a family in need"
+  ],
+  "externalUrl": "",
+  "slug": "meals-for-families",
+  "kind": "compassion",
+  "title": "Meal Train",
+  "image": "/images/dinner.jpg",
+  "imageAlt": "Friends gathered for dinner",
+  "summary": "Home-cooked meals for families after a birth, surgery, or loss.",
+  "body": "When families in our church welcome a baby, recover from surgery, or grieve a loss, the Meal Train team delivers home-cooked meals for one to two weeks.",
+  "contact": {
+    "name": "Compassion Ministry",
+    "role": "",
+    "email": "care@example.org",
+    "phone": ""
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Foundations of Marriage",
+      "audience": "Engaged couples",
+      "text": "An eight-week premarital course required for weddings officiated by our pastors."
+    },
+    {
+      "name": "Mentor Couples",
+      "audience": "",
+      "text": "Pairs younger couples with seasoned couples for a year of encouragement."
+    }
+  ],
+  "slug": "couples",
+  "order": 6,
+  "name": "Couples Ministry",
+  "group": "Adults",
+  "audience": "Engaged & married couples",
+  "image": "/images/couples.jpg",
+  "imageAlt": "A bride and groom holding hands",
+  "summary": "Building Christ-centered marriages through teaching, mentoring, and community with other couples.",
+  "body": "Strong marriages don't happen by accident. Whether you're engaged, newly married, or celebrating decades together, we offer biblical teaching and mentoring to help your marriage reflect the love of Christ.",
+  "contact": {
+    "name": "Couples Ministry",
+    "role": "Contact to be provided",
+    "email": "couples@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Couples Night",
+      "when": "2nd Friday of the month, 7:00 pm",
+      "where": "Fellowship Hall"
+    }
+  ]
+}

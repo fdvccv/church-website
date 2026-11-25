@@ -1,0 +1,23 @@
+{
+  "status": "published",
+  "cost": "Free",
+  "address": "",
+  "registration": {
+    "type": "none",
+    "url": "",
+    "label": "Register"
+  },
+  "serveUrl": "",
+  "featured": false,
+  "slug": "thanksgiving-eve-service",
+  "title": "Thanksgiving Eve Worship Night",
+  "category": "Worship",
+  "image": "/images/worship.jpg",
+  "imageAlt": "A congregation with hands raised in worship under stage lights",
+  "startDate": "2026-11-25",
+  "startTime": "19:00",
+  "endTime": "20:15",
+  "location": "Sanctuary",
+  "summary": "An evening of worship, testimonies, and gratitude. Kids Ministry provided.",
+  "body": "Join us the night before Thanksgiving to give thanks together. We'll sing, hear stories of God's faithfulness from people in our church, and take communion.\n\nKids Ministry is available for infants through 6th grade."
+}

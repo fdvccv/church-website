@@ -1,0 +1,66 @@
+{
+  "hero": {
+    "eyebrow": "Sundays at 9:00 & 11:00 am",
+    "title": "A church family built on the Word of God.",
+    "text": "Whether you've followed Jesus for decades or you're just curious, there's a seat saved for you. Come as you are and open the Scriptures with us.",
+    "image": "/images/hero-community.jpg",
+    "imageAlt": "A congregation standing together in prayer with arms around one another",
+    "primaryCta": {
+      "label": "Plan Your Visit",
+      "href": "/im-new"
+    },
+    "secondaryCta": {
+      "label": "Watch Latest Teaching",
+      "href": "/media/latest"
+    }
+  },
+  "welcome": {
+    "title": "New here? We'd love to meet you.",
+    "text": "Visiting a church for the first time can feel like a big step. Here's what a Sunday looks like, so you can walk in knowing what to expect.",
+    "expectations": [
+      {
+        "title": "About 80 minutes",
+        "text": "Services open with congregational worship, followed by a teaching that works through a passage of the Bible."
+      },
+      {
+        "title": "Come as you are",
+        "text": "You'll see everything from jeans to Sunday best. Wear whatever is comfortable."
+      },
+      {
+        "title": "A warm welcome",
+        "text": "Stop by the Welcome Tent on the patio for coffee, a campus map, and a small gift for first-time guests."
+      }
+    ],
+    "kidsNote": "Kids Ministry runs during every service for infants through 6th grade, with secure check-in and screened, trained volunteers.",
+    "image": "/images/welcome.jpg",
+    "imageAlt": "Two people shaking hands in a welcoming greeting"
+  },
+  "featuredMinistries": [
+    "kids",
+    "high-school",
+    "women",
+    "men",
+    "couples",
+    "spanish"
+  ],
+  "serving": {
+    "title": "Your gifts matter here.",
+    "text": "The church isn't a building we visit; it's a family we belong to. Every Sunday is made possible by people who serve with what God has given them.",
+    "featured": [
+      "greeters",
+      "kids-ministry",
+      "worship-tech",
+      "food-pantry"
+    ]
+  },
+  "missions": {
+    "title": "Sent into our city and to the nations.",
+    "text": "The love of Christ compels us outward: to the neighbor across the street, the family who needs groceries this week, and partner churches around the world."
+  },
+  "giving": {
+    "title": "Generosity that reaches further.",
+    "text": "Your giving supports Bible teaching, care for families in crisis, student ministries, and missionaries serving around the world. Thank you for partnering with us.",
+    "verse": "Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver.",
+    "verseRef": "2 Corinthians 9:7"
+  }
+}

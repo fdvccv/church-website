@@ -1,0 +1,59 @@
+{
+  "isPlaceholder": true,
+  "name": "Grace Valley Chapel",
+  "shortName": "Grace Valley",
+  "tagline": "Teaching the Bible. Loving our neighbors.",
+  "description": "A Bible-teaching church family where people of every age can know Jesus, grow in God's Word, and serve their community.",
+  "url": "https://www.example.org",
+  "timezone": "America/Los_Angeles",
+  "address": {
+    "street": "1234 Placeholder Avenue",
+    "city": "Your City",
+    "region": "CA",
+    "postalCode": "90000",
+    "country": "US"
+  },
+  "mapsQuery": "1234 Placeholder Avenue, Your City, CA 90000",
+  "phone": "(555) 010-0100",
+  "prayerLine": "(555) 010-0199",
+  "email": "hello@example.org",
+  "officeHours": [
+    {
+      "days": "Monday – Thursday",
+      "hours": "9:00 am – 5:00 pm"
+    },
+    {
+      "days": "Friday",
+      "hours": "9:00 am – 1:00 pm"
+    }
+  ],
+  "social": [
+    {
+      "network": "facebook",
+      "url": "https://www.facebook.com/"
+    },
+    {
+      "network": "instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "network": "youtube",
+      "url": "https://www.youtube.com/"
+    },
+    {
+      "network": "spotify",
+      "url": "https://open.spotify.com/"
+    }
+  ],
+  "givingUrl": "",
+  "givingProviderName": "",
+  "givingStatementEmail": "giving@example.org",
+  "chmsUrl": "",
+  "appUrl": "",
+  "podcastUrl": "",
+  "live": {
+    "youtubeChannelId": "",
+    "youtubeChannelUrl": ""
+  },
+  "denomination": ""
+}

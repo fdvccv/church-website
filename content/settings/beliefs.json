@@ -1,0 +1,91 @@
+{
+  "intro": "We hold to the historic Christian faith as revealed in Scripture. These convictions shape how we teach, worship, and live together. This summary is provided as a starting point; the church's leadership should review and approve the final wording.",
+  "pillars": [
+    {
+      "title": "Scripture",
+      "text": "We teach through the Bible book by book, because all of it is God's Word and all of it is useful for life.",
+      "verse": "All Scripture is breathed out by God and profitable for teaching.",
+      "ref": "2 Timothy 3:16"
+    },
+    {
+      "title": "Worship",
+      "text": "We gather to honor God in spirit and truth with music, prayer, and the Lord's Supper.",
+      "verse": "God is spirit, and those who worship him must worship in spirit and truth.",
+      "ref": "John 4:24"
+    },
+    {
+      "title": "Community",
+      "text": "We belong to one another. Faith grows best in friendships where we pray, eat, and carry burdens together.",
+      "verse": "They devoted themselves to the apostles' teaching and the fellowship.",
+      "ref": "Acts 2:42"
+    },
+    {
+      "title": "Mission",
+      "text": "We share the good news of Jesus in word and deed: across the street and around the world.",
+      "verse": "Go therefore and make disciples of all nations.",
+      "ref": "Matthew 28:19"
+    }
+  ],
+  "beliefs": [
+    {
+      "title": "God",
+      "text": "There is one true God, eternally existing in three persons: Father, Son, and Holy Spirit. He is the loving Creator and righteous Judge of all things.",
+      "refs": [
+        "Deuteronomy 6:4",
+        "Matthew 28:19",
+        "2 Corinthians 13:14"
+      ]
+    },
+    {
+      "title": "The Bible",
+      "text": "The Old and New Testaments are the inspired, trustworthy Word of God, our final authority for faith and life.",
+      "refs": [
+        "2 Timothy 3:16-17",
+        "2 Peter 1:20-21"
+      ]
+    },
+    {
+      "title": "Jesus Christ",
+      "text": "Jesus is fully God and fully man, born of a virgin. He lived a sinless life, died on the cross for our sins, rose bodily from the dead, and will return in glory.",
+      "refs": [
+        "John 1:1-14",
+        "1 Corinthians 15:3-4",
+        "Acts 1:11"
+      ]
+    },
+    {
+      "title": "The Holy Spirit",
+      "text": "The Holy Spirit indwells every believer, giving new life, empowering us for holy living and service, and distributing gifts to build up the church.",
+      "refs": [
+        "John 14:16-17",
+        "Acts 1:8",
+        "1 Corinthians 12:4-7"
+      ]
+    },
+    {
+      "title": "Salvation",
+      "text": "All people are separated from God by sin. Salvation is a free gift of God's grace, received through faith in Jesus Christ alone, not by our works.",
+      "refs": [
+        "Romans 3:23",
+        "Ephesians 2:8-9",
+        "Romans 10:9"
+      ]
+    },
+    {
+      "title": "The Church",
+      "text": "The church is the body of Christ, made up of all believers. We gather for worship, teaching, prayer, baptism, and communion, and we scatter to serve.",
+      "refs": [
+        "Ephesians 4:11-16",
+        "Hebrews 10:24-25"
+      ]
+    },
+    {
+      "title": "Christ's Return",
+      "text": "Jesus will return personally and visibly. He will raise the dead, judge the world in righteousness, and make all things new.",
+      "refs": [
+        "John 14:3",
+        "Revelation 21:1-5"
+      ]
+    }
+  ]
+}

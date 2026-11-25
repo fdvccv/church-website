@@ -1,0 +1,31 @@
+{
+  "status": "published",
+  "cost": "$60 per couple (includes workbooks)",
+  "address": "",
+  "registration": {
+    "type": "external",
+    "url": "https://example.org/register/foundations-of-marriage",
+    "label": "Register on our registration platform"
+  },
+  "serveUrl": "",
+  "featured": false,
+  "slug": "foundations-of-marriage-winter",
+  "title": "Foundations of Marriage",
+  "category": "Couples & Family",
+  "ministry": "couples",
+  "image": "/images/couples.jpg",
+  "imageAlt": "A bride and groom holding hands",
+  "startDate": "2027-01-08",
+  "endDate": "2027-02-26",
+  "startTime": "19:00",
+  "endTime": "21:00",
+  "location": "Room 101",
+  "summary": "An eight-week premarital course for engaged and newly married couples.",
+  "body": "This eight-week course covers communication, conflict, finances, roles, and intimacy from a biblical perspective. Each week includes teaching and time with a mentor couple.",
+  "contact": {
+    "name": "Couples Ministry",
+    "role": "",
+    "email": "couples@example.org",
+    "phone": ""
+  }
+}

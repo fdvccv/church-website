@@ -1,0 +1,24 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "Carpool from church, Tuesdays at 11:00 am",
+  "howToHelp": [
+    "Join the campus team",
+    "Host a student for Sunday lunch"
+  ],
+  "externalUrl": "",
+  "slug": "campus-outreach",
+  "kind": "local",
+  "title": "College Campus Outreach",
+  "image": "/images/young-adults.jpg",
+  "imageAlt": "Smiling young adults",
+  "summary": "Conversations about faith with students at nearby colleges.",
+  "body": "Our campus team visits nearby colleges with surveys and open conversations about life's biggest questions. Training is provided before your first visit.",
+  "contact": {
+    "name": "Outreach Team",
+    "role": "",
+    "email": "outreach@example.org",
+    "phone": ""
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "requirements": [
+    "Attending for at least 3 months",
+    "Completed ministry application"
+  ],
+  "contact": {
+    "name": "Church Office",
+    "role": "",
+    "email": "hello@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "greeters",
+  "name": "Greeters & Ushers",
+  "area": "Guest Experience",
+  "image": "/images/welcome.jpg",
+  "imageAlt": "Two people shaking hands",
+  "summary": "Be the first smile people see. Welcome guests, help people find seats, and assist with communion and offering.",
+  "body": "Greeters and ushers set the tone for every service. You'll open doors, answer questions, help guests find seats, and assist during communion.",
+  "schedule": "One Sunday service per month, arrive 30 minutes early"
+}

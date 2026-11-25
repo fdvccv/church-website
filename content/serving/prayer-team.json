@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "requirements": [
+    "Member for 1+ year",
+    "Confidentiality agreement"
+  ],
+  "contact": {
+    "name": "Church Office",
+    "role": "",
+    "email": "hello@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "prayer-team",
+  "name": "Prayer Team",
+  "area": "Care",
+  "image": "/images/prayer-hands.jpg",
+  "imageAlt": "Hands resting together",
+  "summary": "Pray with people after services and pray over the requests submitted online.",
+  "body": "Prayer team members are available at the front after each service to pray with anyone who asks. Others pray through the confidential requests submitted each week.",
+  "schedule": "One Sunday per month or weekly from home"
+}

@@ -1,0 +1,642 @@
+# Decap CMS configuration: the web-based editor at /admin.
+# Content is saved as JSON in /content and validated at build time by src/lib/schemas.ts.
+# Keep both files in sync. See docs/CMS_GUIDE.md.
+
+backend:
+  name: git-gateway          # Netlify Identity + Git Gateway. For GitHub OAuth instead see docs/CMS_GUIDE.md
+  branch: main
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}” (CMS)"
+    update: "Update {{collection}} “{{slug}}” (CMS)"
+    delete: "Delete {{collection}} “{{slug}}” (CMS)"
+    uploadMedia: "Upload “{{path}}” (CMS)"
+    deleteMedia: "Delete “{{path}}” (CMS)"
+
+# `npx decap-server` + `npm run dev` lets you edit content locally without logging in.
+local_backend: true
+
+# Draft → In review → Ready workflow (requires a Git backend)
+publish_mode: editorial_workflow
+
+site_url: https://www.example.org
+logo_url: /icon.svg
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: settings
+    label: "Site Settings"
+    editor: { preview: false }
+    files:
+      - label: "Church Details & Integrations"
+        name: site
+        file: content/settings/site.json
+        format: json
+        fields:
+          - { label: "Show 'demonstration site' banner", name: isPlaceholder, widget: boolean, hint: "Turn OFF once all placeholder content is replaced." }
+          - { label: Church name, name: name, widget: string }
+          - { label: Short name, name: shortName, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Description (for search engines, max 200 characters), name: description, widget: text }
+          - { label: Website URL, name: url, widget: string }
+          - { label: Time zone, name: timezone, widget: string, default: America/Los_Angeles }
+          - label: Address
+            name: address
+            widget: object
+            fields:
+              - { label: Street, name: street, widget: string }
+              - { label: City, name: city, widget: string }
+              - { label: State, name: region, widget: string }
+              - { label: ZIP, name: postalCode, widget: string }
+              - { label: Country, name: country, widget: string, default: US }
+          - { label: "Map / directions search text", name: mapsQuery, widget: string }
+          - { label: Phone, name: phone, widget: string }
+          - { label: Prayer line, name: prayerLine, widget: string, required: false }
+          - { label: Email, name: email, widget: string }
+          - label: Office hours
+            name: officeHours
+            widget: list
+            fields: [{ label: Days, name: days, widget: string }, { label: Hours, name: hours, widget: string }]
+          - label: Social media
+            name: social
+            widget: list
+            fields:
+              - { label: Network, name: network, widget: select, options: [facebook, instagram, youtube, spotify, podcast, x, tiktok] }
+              - { label: URL, name: url, widget: string }
+          - { label: "Online giving URL (secure provider page)", name: givingUrl, widget: string, required: false }
+          - { label: Giving provider name, name: givingProviderName, widget: string, required: false }
+          - { label: Giving statement email, name: givingStatementEmail, widget: string, required: false }
+          - { label: Church management system URL, name: chmsUrl, widget: string, required: false }
+          - { label: Church app URL, name: appUrl, widget: string, required: false }
+          - { label: Podcast URL, name: podcastUrl, widget: string, required: false }
+          - label: Live streaming
+            name: live
+            widget: object
+            fields:
+              - { label: YouTube channel ID, name: youtubeChannelId, widget: string, required: false, hint: "Starts with UC… Found in YouTube Studio → Settings → Channel → Advanced." }
+              - { label: YouTube channel URL, name: youtubeChannelUrl, widget: string, required: false }
+          - { label: Denomination / association, name: denomination, widget: string, required: false }
+      - label: "Service Times"
+        name: services
+        file: content/settings/services.json
+        format: json
+        fields:
+          - label: Services
+            name: services
+            widget: list
+            summary: "{{fields.day}} {{fields.time}}: {{fields.name}}"
+            fields:
+              - { label: ID, name: id, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "lowercase-with-dashes"] }
+              - { label: Name, name: name, widget: string }
+              - { label: Day, name: day, widget: select, options: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday] }
+              - { label: Start time (24h), name: time, widget: string, pattern: ["^([01]\\d|2[0-3]):[0-5]\\d$", "Use 24-hour HH:MM, e.g. 19:00"] }
+              - { label: End time (24h), name: endTime, widget: string, pattern: ["^([01]\\d|2[0-3]):[0-5]\\d$", "Use 24-hour HH:MM, e.g. 19:00"] }
+              - { label: Location, name: location, widget: string }
+              - { label: Language, name: language, widget: string, default: English }
+              - { label: Notes, name: notes, widget: string, required: false }
+              - { label: Kids Ministry available, name: kids, widget: boolean, default: true }
+              - { label: ASL interpreted, name: asl, widget: boolean, default: false }
+              - { label: Livestreamed, name: streamed, widget: boolean, default: false }
+      - label: "Homepage"
+        name: home
+        file: content/settings/home.json
+        format: json
+        fields:
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Headline, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Image, name: image, widget: image }
+              - { label: Image description, name: imageAlt, widget: string }
+              - { label: Primary button, name: primaryCta, widget: object, fields: [{ label: Label, name: label, widget: string }, { label: Link, name: href, widget: string }] }
+              - { label: Secondary button, name: secondaryCta, widget: object, fields: [{ label: Label, name: label, widget: string }, { label: Link, name: href, widget: string }] }
+          - label: Welcome
+            name: welcome
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: What to expect, name: expectations, widget: list, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+              - { label: Kids note, name: kidsNote, widget: text }
+              - { label: Image, name: image, widget: image }
+              - { label: Image description, name: imageAlt, widget: string }
+          - { label: "Featured ministries (3–6)", name: featuredMinistries, widget: relation, collection: ministries, value_field: slug, search_fields: [name], display_fields: [name], multiple: true, min: 3, max: 6 }
+          - label: Serving section
+            name: serving
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Featured opportunities, name: featured, widget: relation, collection: serving, value_field: slug, search_fields: [name], display_fields: [name], multiple: true, max: 4 }
+          - { label: Missions section, name: missions, widget: object, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+          - label: Giving section
+            name: giving
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Verse, name: verse, widget: text }
+              - { label: Verse reference, name: verseRef, widget: string }
+      - label: "Beliefs"
+        name: beliefs
+        file: content/settings/beliefs.json
+        format: json
+        fields:
+          - { label: Intro, name: intro, widget: text }
+          - { label: Pillars, name: pillars, widget: list, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }, { label: Verse, name: verse, widget: text }, { label: Reference, name: ref, widget: string }] }
+          - { label: Beliefs, name: beliefs, widget: list, fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }, { label: References, name: refs, widget: list, field: { label: Reference, name: ref, widget: string } }] }
+      - label: "Giving FAQ"
+        name: giving-faq
+        file: content/settings/giving-faq.json
+        format: json
+        fields: [{ label: Questions, name: items, widget: list, fields: [{ label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text }] }]
+      - label: "Visitor FAQ"
+        name: visit-faq
+        file: content/settings/visit-faq.json
+        format: json
+        fields: [{ label: Questions, name: items, widget: list, fields: [{ label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text }] }]
+      - label: "Page Headings & Intros"
+        name: pages
+        file: content/settings/pages.json
+        format: json
+        fields:
+          - label: "About Us"
+            name: "about"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Plan Your Visit"
+            name: "im-new"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Leadership"
+            name: "leadership"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Staff"
+            name: "staff"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Church Information"
+            name: "church-information"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Contact Us"
+            name: "contact"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Ministries"
+            name: "ministries"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Media"
+            name: "media"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Latest Teaching"
+            name: "latest"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Teaching Library"
+            name: "teachings"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Watch Live"
+            name: "live"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Worship"
+            name: "worship"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Media Resources"
+            name: "media-resources"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Upcoming Events"
+            name: "events"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Recurring Events"
+            name: "recurring"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Event Calendar"
+            name: "calendar"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Community"
+            name: "community"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Support Ministries"
+            name: "support"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Church Resources"
+            name: "resources"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Find Ways to Serve"
+            name: "serve"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Ministry Application"
+            name: "apply"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Missions & Outreach"
+            name: "missions"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Local Outreach"
+            name: "local-outreach"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Compassion Ministry"
+            name: "compassion"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "International Missions"
+            name: "international"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Give"
+            name: "give"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Prayer Requests"
+            name: "prayer"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+          - label: "Search"
+            name: "search"
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: ministries
+    label: Ministries
+    label_singular: Ministry
+    folder: content/ministries
+    format: json
+    create: true
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    summary: "{{name}} ({{status}})"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Name, name: name, widget: string }
+      - { label: Group, name: group, widget: select, options: ["Adults", "Families & Kids", "Students", "Language & Access"] }
+      - { label: "Who it's for", name: audience, widget: string }
+      - { label: "Image", name: image, widget: image }
+      - { label: "Image description (alt text)", name: imageAlt, widget: string, hint: "Describe the photo for people using screen readers." }
+      - { label: Summary (max 220 characters), name: summary, widget: text }
+      - { label: Description, name: body, widget: markdown }
+      - label: "Contact"
+        name: contact
+        widget: object
+        required: true
+        fields:
+          - { label: Name, name: name, widget: string, required: false }
+          - { label: Role, name: role, widget: string, required: false }
+          - { label: Email, name: email, widget: string, required: false, pattern: ['^$|^[^@\s]+@[^@\s]+\.[^@\s]+$', "Must be a valid email"] }
+          - { label: Phone, name: phone, widget: string, required: false }
+      - { label: Schedule, name: schedule, widget: list, fields: [{ label: Label, name: label, widget: string }, { label: When, name: when, widget: string }, { label: Where, name: where, widget: string, required: false }] }
+      - { label: Groups & classes, name: groups, widget: list, required: false, fields: [{ label: Name, name: name, widget: string }, { label: Audience, name: audience, widget: string, required: false }, { label: Description, name: text, widget: text }] }
+      - { label: Buttons, name: ctas, widget: list, required: false, fields: [{ label: Label, name: label, widget: string }, { label: Link, name: href, widget: string }] }
+      - { label: Sort order, name: order, widget: number, default: 100, value_type: int }
+
+  - name: teachings
+    label: Teachings
+    label_singular: Teaching
+    folder: content/teachings
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    sortable_fields: [date, title]
+    summary: "{{date}}: {{title}} ({{status}})"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", picker_utc: true, hint: "Future dates stay hidden until that day." }
+      - { label: Speaker, name: speaker, widget: relation, collection: speakers, value_field: slug, search_fields: [name], display_fields: [name] }
+      - { label: Series, name: series, widget: relation, collection: series, value_field: slug, search_fields: [title], display_fields: [title] }
+      - { label: Scripture, name: scripture, widget: object, fields: [{ label: Book, name: book, widget: string }, { label: Reference, name: reference, widget: string, hint: "e.g. Romans 8:1-17" }] }
+      - { label: Topics, name: topics, widget: list, required: false }
+      - { label: YouTube video ID, name: youtubeId, widget: string, required: false, pattern: ["^$|^[\\w-]{11}$", "The 11-character ID from the video URL (after v=)"] }
+      - { label: Audio file URL (mp3), name: audioUrl, widget: string, required: false }
+      - { label: Duration (minutes), name: durationMinutes, widget: number, value_type: int, required: false }
+      - { label: Summary (max 260 characters), name: summary, widget: text }
+      - { label: Notes / outline, name: body, widget: markdown, required: false }
+
+  - name: series
+    label: Teaching Series
+    label_singular: Series
+    folder: content/series
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Title, name: title, widget: string }
+      - { label: Book of the Bible, name: book, widget: string, required: false }
+      - { label: Image, name: image, widget: image }
+      - { label: Description, name: description, widget: text }
+
+  - name: speakers
+    label: Speakers
+    label_singular: Speaker
+    folder: content/speakers
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string }
+      - { label: Bio, name: bio, widget: text, required: false }
+
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: content/events
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    sortable_fields: [startDate, title]
+    summary: "{{startDate}}: {{title}} ({{status}})"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Title, name: title, widget: string }
+      - { label: Category, name: category, widget: select, options: ["Worship", "Women", "Men", "Kids", "Students", "Couples & Family", "Outreach", "Missions", "Church Family"] }
+      - { label: Ministry, name: ministry, widget: relation, collection: ministries, value_field: slug, search_fields: [name], display_fields: [name], required: false }
+      - { label: "Image", name: image, widget: image }
+      - { label: "Image description (alt text)", name: imageAlt, widget: string, hint: "Describe the photo for people using screen readers." }
+      - { label: Start date, name: startDate, widget: string, pattern: ["^\\d{4}-\\d{2}-\\d{2}$", "Use YYYY-MM-DD"] }
+      - { label: End date (multi-day events), name: endDate, widget: string, required: false, pattern: ["^$|^\\d{4}-\\d{2}-\\d{2}$", "Use YYYY-MM-DD"] }
+      - { label: Start time (24h), name: startTime, widget: string, required: false }
+      - { label: End time (24h), name: endTime, widget: string, required: false }
+      - { label: Location, name: location, widget: string }
+      - { label: Address (if off campus), name: address, widget: string, required: false }
+      - { label: Cost, name: cost, widget: string, default: Free }
+      - { label: Summary (max 240 characters), name: summary, widget: text }
+      - { label: Description, name: body, widget: markdown }
+      - label: "Contact"
+        name: contact
+        widget: object
+        required: false
+        fields:
+          - { label: Name, name: name, widget: string, required: false }
+          - { label: Role, name: role, widget: string, required: false }
+          - { label: Email, name: email, widget: string, required: false, pattern: ['^$|^[^@\s]+@[^@\s]+\.[^@\s]+$', "Must be a valid email"] }
+          - { label: Phone, name: phone, widget: string, required: false }
+      - label: Registration
+        name: registration
+        widget: object
+        fields:
+          - { label: Type, name: type, widget: select, options: [{ label: "No registration", value: none }, { label: "External (Church Center, Eventbrite…)", value: external }, { label: "Built-in website form", value: form }], default: none }
+          - { label: External URL, name: url, widget: string, required: false }
+          - { label: Button label, name: label, widget: string, default: Register }
+      - { label: Serve sign-up URL, name: serveUrl, widget: string, required: false }
+      - { label: Featured (spotlight), name: featured, widget: boolean, default: false }
+
+  - name: recurring
+    label: Recurring Events
+    label_singular: Recurring Event
+    folder: content/recurring
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Title, name: title, widget: string }
+      - { label: Ministry, name: ministry, widget: string }
+      - { label: "Image", name: image, widget: image }
+      - { label: "Image description (alt text)", name: imageAlt, widget: string, hint: "Describe the photo for people using screen readers." }
+      - label: Repeats
+        name: recurrence
+        widget: object
+        fields:
+          - { label: Frequency, name: frequency, widget: select, options: [weekly, monthly] }
+          - { label: Day, name: weekday, widget: select, options: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday] }
+          - { label: "Weeks of the month (monthly only, e.g. 1 and 3)", name: weeks, widget: select, multiple: true, required: false, options: [{ label: "1st", value: 1 }, { label: "2nd", value: 2 }, { label: "3rd", value: 3 }, { label: "4th", value: 4 }, { label: "5th", value: 5 }] }
+      - { label: Start time (24h), name: startTime, widget: string, pattern: ["^([01]\\d|2[0-3]):[0-5]\\d$", "Use 24-hour HH:MM, e.g. 19:00"] }
+      - { label: End time (24h), name: endTime, widget: string, pattern: ["^([01]\\d|2[0-3]):[0-5]\\d$", "Use 24-hour HH:MM, e.g. 19:00"] }
+      - { label: Location, name: location, widget: string }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Season note, name: seasonNote, widget: string, required: false }
+      - label: "Contact"
+        name: contact
+        widget: object
+        required: false
+        fields:
+          - { label: Name, name: name, widget: string, required: false }
+          - { label: Role, name: role, widget: string, required: false }
+          - { label: Email, name: email, widget: string, required: false, pattern: ['^$|^[^@\s]+@[^@\s]+\.[^@\s]+$', "Must be a valid email"] }
+          - { label: Phone, name: phone, widget: string, required: false }
+
+  - name: serving
+    label: Serving Opportunities
+    label_singular: Serving Opportunity
+    folder: content/serving
+    format: json
+    create: true
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Name, name: name, widget: string }
+      - { label: Ministry area, name: area, widget: string }
+      - { label: "Image", name: image, widget: image }
+      - { label: "Image description (alt text)", name: imageAlt, widget: string, hint: "Describe the photo for people using screen readers." }
+      - { label: Summary (max 220 characters), name: summary, widget: text }
+      - { label: Description, name: body, widget: markdown }
+      - { label: Requirements, name: requirements, widget: list, required: false }
+      - { label: Schedule, name: schedule, widget: string }
+      - label: "Contact"
+        name: contact
+        widget: object
+        required: true
+        fields:
+          - { label: Name, name: name, widget: string, required: false }
+          - { label: Role, name: role, widget: string, required: false }
+          - { label: Email, name: email, widget: string, required: false, pattern: ['^$|^[^@\s]+@[^@\s]+\.[^@\s]+$', "Must be a valid email"] }
+          - { label: Phone, name: phone, widget: string, required: false }
+
+  - name: outreach
+    label: Missions, Outreach & Community
+    label_singular: Entry
+    folder: content/outreach
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    summary: "{{kind}}: {{title}}"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Page, name: kind, widget: select, options: [{ label: Local Outreach, value: local }, { label: Compassion Ministry, value: compassion }, { label: International Missions, value: international }, { label: Support Ministries, value: support }, { label: Church Resources, value: resource }] }
+      - { label: Title, name: title, widget: string }
+      - { label: Region, name: region, widget: string, required: false }
+      - { label: "Image", name: image, widget: image }
+      - { label: "Image description (alt text)", name: imageAlt, widget: string, hint: "Describe the photo for people using screen readers." }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Description, name: body, widget: markdown }
+      - { label: Dates (YYYY-MM-DD), name: dates, widget: list, required: false }
+      - { label: Meeting place / time, name: meetingPlace, widget: string, required: false }
+      - { label: How to help, name: howToHelp, widget: list, required: false }
+      - label: "Contact"
+        name: contact
+        widget: object
+        required: false
+        fields:
+          - { label: Name, name: name, widget: string, required: false }
+          - { label: Role, name: role, widget: string, required: false }
+          - { label: Email, name: email, widget: string, required: false, pattern: ['^$|^[^@\s]+@[^@\s]+\.[^@\s]+$', "Must be a valid email"] }
+          - { label: Phone, name: phone, widget: string, required: false }
+      - { label: External link, name: externalUrl, widget: string, required: false }
+
+  - name: staff
+    label: Staff & Leadership
+    label_singular: Person
+    folder: content/staff
+    format: json
+    create: true
+    identifier_field: name
+    slug: "{{fields.slug}}"
+    summary: "{{role}}: {{name}}"
+    fields:
+      - { label: "Status", name: status, widget: select, options: [draft, published], default: draft, hint: "Drafts are hidden on the live site but visible in preview." }
+      - { label: "URL slug", name: slug, widget: string, pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Lowercase letters, numbers and dashes. Must match the file name."], hint: "Used in the page address. Do not change after publishing." }
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string }
+      - { label: Group, name: group, widget: select, options: ["Leadership", "Ministry Staff", "Office Staff"] }
+      - { label: Photo, name: photo, widget: image, required: false }
+      - { label: Bio, name: bio, widget: text, required: false }
+      - { label: Email, name: email, widget: string, required: false }
+      - { label: Sort order, name: order, widget: number, value_type: int, default: 100 }

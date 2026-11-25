@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Sunday Night Gathering",
+      "audience": "",
+      "text": "Worship, teaching, and small groups."
+    },
+    {
+      "name": "Student Leadership",
+      "audience": "Grades 11 – 12",
+      "text": "Upperclassmen who serve in kids ministry, tech, and outreach."
+    }
+  ],
+  "slug": "high-school",
+  "order": 3,
+  "name": "High School",
+  "group": "Students",
+  "audience": "Grades 9 – 12",
+  "image": "/images/high-school.jpg",
+  "imageAlt": "A group of young people running together across a sunlit field",
+  "summary": "Equipping high school students to own their faith, know their Bible, and live for Jesus on campus.",
+  "body": "High school students are ready for more than entertainment. They're ready to open the Bible, wrestle with hard questions, and serve. Our Sunday night gathering includes worship, verse-by-verse teaching, and small groups led by trained adult leaders.",
+  "contact": {
+    "name": "High School Pastor",
+    "role": "Name to be provided",
+    "email": "students@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Sundays",
+      "when": "6:00 – 8:00 pm",
+      "where": "Student Center"
+    }
+  ]
+}

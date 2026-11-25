@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env*.local
+.data
+*.tsbuildinfo
+next-env.d.ts
+test-results
+public/admin/decap-cms.js
+public/admin/decap-cms.js.version

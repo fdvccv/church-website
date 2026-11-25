@@ -1,0 +1,17 @@
+{
+  "status": "published",
+  "slug": "mens-saturday-study",
+  "title": "Men's Saturday Study",
+  "ministry": "Men's Ministry",
+  "image": "/images/men.jpg",
+  "imageAlt": "Men gathered around a table in conversation",
+  "recurrence": {
+    "frequency": "weekly",
+    "weekday": "Saturday",
+    "weeks": []
+  },
+  "startTime": "07:00",
+  "endTime": "08:30",
+  "location": "Fellowship Hall",
+  "summary": "Breakfast, Bible study, and small-group discussion for men."
+}

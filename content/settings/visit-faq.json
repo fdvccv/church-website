@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "q": "Where do I park?",
+      "a": "Free parking is available in the main lot off Placeholder Avenue. Spaces near the Sanctuary are reserved for first-time guests, people with disabilities, and families with young children."
+    },
+    {
+      "q": "Is the campus accessible?",
+      "a": "Yes. All main buildings have step-free entrances, and accessible restrooms are located in the Sanctuary lobby. Ushers can help you find accessible seating."
+    },
+    {
+      "q": "What about my kids?",
+      "a": "Kids Ministry is available during every service for infants through 6th grade. First-time families check in at the Kids Welcome desk, where we'll print a security tag that matches your child's name badge."
+    },
+    {
+      "q": "Do I need to bring a Bible?",
+      "a": "You're welcome to bring one, but you don't need to. Scripture is displayed on the screens and Bibles are available at every seat. We're happy to give you one to keep."
+    },
+    {
+      "q": "Will I be asked to give money?",
+      "a": "No. Guests are our guests. Offering boxes are located at the entrances for those who call this church home."
+    }
+  ]
+}

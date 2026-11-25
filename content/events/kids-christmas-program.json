@@ -1,0 +1,24 @@
+{
+  "status": "published",
+  "cost": "Free",
+  "address": "",
+  "registration": {
+    "type": "none",
+    "url": "",
+    "label": "Register"
+  },
+  "serveUrl": "",
+  "featured": true,
+  "slug": "kids-christmas-program",
+  "title": "Kids Christmas Program",
+  "category": "Kids",
+  "ministry": "kids",
+  "image": "/images/kids-group.jpg",
+  "imageAlt": "A group of smiling children waving at the camera",
+  "startDate": "2026-12-13",
+  "startTime": "16:00",
+  "endTime": "17:00",
+  "location": "Sanctuary",
+  "summary": "Our kids tell the Christmas story in song. Bring the whole family!",
+  "body": "Kids from preschool through 6th grade have been rehearsing all fall to share the story of Jesus' birth in music. A reception with cookies follows in the patio."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "published",
+  "slug": "friday-night-prayer",
+  "title": "Friday Night Prayer",
+  "ministry": "Prayer Ministry",
+  "image": "/images/prayer-hands.jpg",
+  "imageAlt": "Hands of several people resting together on a wooden table",
+  "recurrence": {
+    "frequency": "weekly",
+    "weekday": "Friday",
+    "weeks": []
+  },
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "location": "Prayer Room (Room 110)",
+  "summary": "An open hour of prayer for the church, our city, and the nations. Come for any part of it."
+}

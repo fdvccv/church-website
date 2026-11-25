@@ -1,0 +1,142 @@
+{
+  "about": {
+    "title": "About Us",
+    "intro": "We are a family of ordinary people who have been changed by an extraordinary God. Here's who we are, what we believe, and how we can serve you.",
+    "body": "Our church began as a small Bible study and has grown into a community that gathers every week to worship, study Scripture, and care for one another and our neighbors.\n\nWe teach through the Bible verse by verse, because we believe God speaks through all of His Word. We aim to keep things simple: love God, love people, and let Scripture set the agenda.\n\n> *This history is placeholder text. Replace it with the church's own story.*"
+  },
+  "im-new": {
+    "title": "Plan Your Visit",
+    "intro": "We'd love to meet you. Here's everything you need to know before your first Sunday, and a quick form so we can be ready to welcome you.",
+    "body": ""
+  },
+  "leadership": {
+    "title": "Leadership",
+    "intro": "Our pastors and elders shepherd the church through prayer, the teaching of God's Word, and care for the congregation.",
+    "body": ""
+  },
+  "staff": {
+    "title": "Staff",
+    "intro": "The people who keep ministry moving through the week. Reach out anytime; we're here to help.",
+    "body": ""
+  },
+  "church-information": {
+    "title": "Church Information",
+    "intro": "Campus details, accessibility, office hours, and the practical information you need.",
+    "body": ""
+  },
+  "contact": {
+    "title": "Contact Us",
+    "intro": "Have a question, need prayer, or want to get connected? Send us a note and someone from our team will get back to you within two business days.",
+    "body": ""
+  },
+  "ministries": {
+    "title": "Ministries",
+    "intro": "There's a place for everyone to grow. Find a ministry for your season of life, from nursery to senior saints.",
+    "body": ""
+  },
+  "media": {
+    "title": "Media",
+    "intro": "Bible teaching, worship, and resources to help you grow throughout the week.",
+    "body": ""
+  },
+  "latest": {
+    "title": "Latest Teaching",
+    "intro": "Catch up on the most recent message from our Sunday and midweek services.",
+    "body": ""
+  },
+  "teachings": {
+    "title": "Teaching Library",
+    "intro": "Every message, organized by book of the Bible, series, speaker, and topic. Search the full archive or browse a series.",
+    "body": ""
+  },
+  "live": {
+    "title": "Watch Live",
+    "intro": "Join us online for worship and Bible teaching, wherever you are.",
+    "body": ""
+  },
+  "worship": {
+    "title": "Worship",
+    "intro": "We sing because God is worthy. Our worship team leads the church in songs that are rich in truth and simple to sing together.",
+    "body": "Worship at our services is congregational: the goal is to hear the church sing. Our team chooses songs, old and new, that proclaim who God is and what He has done in Christ.\n\n## Join the worship team\n\nWe're always looking for vocalists, instrumentalists, and production volunteers who love Jesus and serve with humility. Auditions are held each quarter. Fill out a ministry application and our worship leader will be in touch."
+  },
+  "media-resources": {
+    "title": "Media Resources",
+    "intro": "Ways to stay connected to Bible teaching during the week.",
+    "body": ""
+  },
+  "events": {
+    "title": "Upcoming Events",
+    "intro": "Gatherings, classes, and special services coming up. Everyone is welcome.",
+    "body": ""
+  },
+  "recurring": {
+    "title": "Recurring Events",
+    "intro": "Groups and gatherings that meet regularly throughout the year.",
+    "body": ""
+  },
+  "calendar": {
+    "title": "Event Calendar",
+    "intro": "Everything happening at church, month by month.",
+    "body": ""
+  },
+  "community": {
+    "title": "Community",
+    "intro": "Practical care, support groups, and resources for every season of life.",
+    "body": ""
+  },
+  "support": {
+    "title": "Support Ministries",
+    "intro": "Confidential, Christ-centered support for people walking through difficult seasons.",
+    "body": ""
+  },
+  "resources": {
+    "title": "Church Resources",
+    "intro": "Steps of faith and practical resources for life in the church family.",
+    "body": ""
+  },
+  "serve": {
+    "title": "Find Ways to Serve",
+    "intro": "Every gift matters. Explore where you can serve and start with a simple ministry application.",
+    "body": ""
+  },
+  "apply": {
+    "title": "Ministry Application",
+    "intro": "Thank you for your interest in serving! Tell us a little about yourself and the area you're interested in. A ministry leader will follow up with next steps.",
+    "body": ""
+  },
+  "missions": {
+    "title": "Missions & Outreach",
+    "intro": "We share the good news of Jesus and meet real needs across our city, our region, and the world.",
+    "body": ""
+  },
+  "local-outreach": {
+    "title": "Local Outreach",
+    "intro": "Meeting our neighbors where they are with the hope of Jesus.",
+    "body": ""
+  },
+  "compassion": {
+    "title": "Compassion Ministry",
+    "intro": "Practical care for people in need: food, visits, and help in hard seasons.",
+    "body": ""
+  },
+  "international": {
+    "title": "International Missions",
+    "intro": "Partnering with churches and missionaries to make disciples among the nations.",
+    "body": ""
+  },
+  "give": {
+    "title": "Give",
+    "intro": "Thank you for supporting the work of the gospel through this church.",
+    "body": ""
+  },
+  "prayer": {
+    "title": "Prayer Requests",
+    "intro": "We would be honored to pray for you. Requests are kept confidential and are read only by our pastoral prayer team.",
+    "body": ""
+  },
+  "search": {
+    "title": "Search",
+    "intro": "Search teachings, events, ministries, and serving opportunities.",
+    "body": ""
+  }
+}

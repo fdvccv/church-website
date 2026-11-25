@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "requirements": [],
+  "contact": {
+    "name": "Church Office",
+    "role": "",
+    "email": "hello@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "grounds-facilities",
+  "name": "Grounds & Facilities",
+  "area": "Operations",
+  "image": "/images/gathering-hall.jpg",
+  "imageAlt": "A large hall set up for a gathering",
+  "summary": "Keep our campus clean, safe, and ready: landscaping, setup, and light maintenance.",
+  "body": "Help prepare rooms for events, tend the landscaping, and keep the campus welcoming.",
+  "schedule": "Flexible, weekdays or Saturday mornings"
+}
