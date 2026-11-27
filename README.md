@@ -4,6 +4,8 @@ A complete, production-ready church website. It welcomes visitors, publishes Bib
 
 > **Demo content.** The site ships as "Grace Valley Chapel", a placeholder church. Names, addresses, phone numbers (555‑01xx) and emails (example.org) are fictional. A banner says so on every page until `isPlaceholder` is switched off. See [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md).
 
+**Live test site:** https://church-website-fdvccv.netlify.app (Netlify, public). Form submissions on the test site are stored privately in Netlify Blobs (Netlify dashboard → site → Blobs → `form-submissions`).
+
 ## What's included
 
 | Area | Pages / features |

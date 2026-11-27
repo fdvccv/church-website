@@ -32,8 +32,11 @@ const site = /<loc>(https?:\/\/[^/]+)/.exec(sitemap)?.[1] ?? "";
 const pages = [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(site, "")))];
 pages.push("/search?q=prayer", "/events/calendar?month=2027-01");
 
-const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+// Behind an HTTPS proxy (e.g. CI or a sandbox), route the browser through it for remote targets.
+const remote = !/localhost|127\.0\.0\.1/.test(BASE);
+const proxyServer = remote ? process.env.HTTPS_PROXY || process.env.https_proxy : undefined;
+const browser = await chromium.launch(proxyServer ? { proxy: { server: proxyServer } } : {});
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: !!proxyServer });
 const page = await ctx.newPage();
 const consoleErrors = [];
 page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(`${page.url()}: ${m.text()}`); });
@@ -93,7 +96,7 @@ check(`No broken internal links (${internalLinks.size} unique)`, broken.length =
 
 // 3) Horizontal overflow at every width
 for (const w of WIDTHS) {
-  const p2 = await browser.newPage({ viewport: { width: w, height: 800 } });
+  const p2 = await browser.newPage({ viewport: { width: w, height: 800 }, ignoreHTTPSErrors: !!proxyServer });
   for (const p of pages) {
     await p2.goto(BASE + p, { waitUntil: "domcontentloaded" });
     const over = await p2.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -123,7 +126,7 @@ const skip = await page.evaluate(() => document.activeElement?.textContent);
 check("First Tab focuses the skip link", skip?.includes("Skip to main content") ?? false);
 
 // 6) Mobile navigation drawer
-const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const m = await browser.newPage({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: !!proxyServer });
 await m.goto(BASE + "/", { waitUntil: "load" });
 await m.getByRole("button", { name: "Open menu" }).click();
 const dialogOpen = await m.evaluate(() => document.querySelector("dialog")?.open);
