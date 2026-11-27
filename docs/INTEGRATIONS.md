@@ -6,6 +6,7 @@ Nothing on the site pretends to work when it isn't configured. Each integration 
 |---|---|---|---|
 | **Form delivery: email** (visit, contact, prayer, ministry application, event registration) | Built and tested. In production, forms show "not connected yet" until configured. | [Resend](https://resend.com) account, verified sending domain, API key, recipient addresses | `RESEND_API_KEY`, `FORM_FROM_EMAIL`, `FORM_TO_EMAIL`, optional `FORM_TO_EMAIL_<FORM>` |
 | **Form delivery: webhook / ChMS** | Built and tested (signed JSON POST) | A webhook URL from Zapier, Make, n8n, or the church management system (Planning Center, Breeze, Rock RMS…) | `FORM_WEBHOOK_URL`, `FORM_WEBHOOK_SECRET` |
+| **Form delivery: Netlify Blobs** (test deployments) | Built. Each submission is stored privately as JSON in the site's "form-submissions" store. | Nothing extra on Netlify; set `FORM_DELIVERY=netlify-blobs` | Netlify dashboard → your site → **Blobs** |
 | **Spam protection** | Honeypot, timing check, same-origin check and rate limiting are active. Turnstile is optional. | Free Cloudflare Turnstile site key and secret | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` |
 | **Teaching video** (YouTube) | Built. Each teaching shows "Video not yet connected" until a video ID is added. | YouTube video IDs per teaching | CMS → Teachings → YouTube video ID |
 | **Teaching audio** | Built (HTML5 player, shown only when set) | MP3 URLs (podcast host or storage) | CMS → Teachings → Audio URL |

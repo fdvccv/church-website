@@ -63,6 +63,12 @@ Lighthouse used its default simulated mobile throttling. LCP is dominated by the
 6. 320px overflow from non-wrapping long buttons and the calendar header. Fixed.
 7. Calendar month variants shared a title. Titles now include the month.
 
+## Dependency security
+- Next.js 15.5.29 and React 19.1.10 include the fix for CVE-2025-55182 (critical RSC remote code execution). The site was first built on 15.5.4, and Netlify blocked that deploy, which is how the issue surfaced.
+- PostCSS 8.5.32 and sharp 0.35.5 are pinned via `overrides`; Zod upgraded to 4.6.7.
+- `npm audit --omit=dev`: **0 vulnerabilities** in production dependencies.
+- Remaining advisories are development-only (`decap-server` for local CMS editing, and the Vitest test runner). Neither ships to or runs on the live site. Fixing them needs breaking major upgrades, tracked for later.
+
 ## Not tested / limitations
 - **Real email, webhook, Turnstile, YouTube API and giving provider** need credentials, so delivery was verified with the file provider only. The Resend and webhook code paths are unit-tested for selection and routing but not against live services.
 - **Production CMS login** (Netlify Identity / GitHub OAuth) needs a hosted deployment. The editor was verified with the local backend.

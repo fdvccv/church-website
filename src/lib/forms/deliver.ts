@@ -10,6 +10,9 @@ import type { FormDef } from "./definitions";
  *  FORM_DELIVERY=resend   → email via Resend (RESEND_API_KEY, FORM_FROM_EMAIL, FORM_TO_EMAIL[_<FORM>])
  *  FORM_DELIVERY=webhook  → JSON POST to FORM_WEBHOOK_URL (Zapier, Make, Planning Center automation, etc.)
  *                           signed with HMAC-SHA256 in X-Signature when FORM_WEBHOOK_SECRET is set
+ *  FORM_DELIVERY=netlify-blobs → store each submission as JSON in the site's private Netlify Blobs
+ *                           store "form-submissions" (viewable in the Netlify dashboard → Blobs).
+ *                           Useful for test deployments before email is configured.
  *  FORM_DELIVERY=file     → append to a private JSONL file (FORM_STORAGE_DIR, default .data/submissions).
  *                           Intended for local development and testing; outside the public web root.
  *
@@ -22,11 +25,11 @@ export class DeliveryError extends Error {}
 
 export type Submission = { form: FormDef; data: Record<string, unknown>; reference: string; receivedAt: string; context?: Record<string, string> };
 
-type Provider = "resend" | "webhook" | "file";
+type Provider = "resend" | "webhook" | "netlify-blobs" | "file";
 
 export function resolveProvider(env = process.env): Provider | null {
   const explicit = env.FORM_DELIVERY?.toLowerCase();
-  if (explicit === "resend" || explicit === "webhook" || explicit === "file") return explicit;
+  if (explicit === "resend" || explicit === "webhook" || explicit === "netlify-blobs" || explicit === "file") return explicit;
   if (env.RESEND_API_KEY && env.FORM_TO_EMAIL) return "resend";
   if (env.FORM_WEBHOOK_URL) return "webhook";
   if (env.NODE_ENV !== "production") return "file";
@@ -87,6 +90,19 @@ async function sendWebhook(sub: Submission) {
   if (!res.ok) throw new DeliveryError(`Webhook responded ${res.status}`);
 }
 
+async function saveNetlifyBlob(sub: Submission) {
+  const { getStore } = await import("@netlify/blobs");
+  const store = getStore({ name: "form-submissions", consistency: "strong" });
+  await store.setJSON(`${sub.form.id}/${sub.receivedAt.replace(/[:.]/g, "-")}_${sub.reference}`, {
+    form: sub.form.id,
+    reference: sub.reference,
+    receivedAt: sub.receivedAt,
+    sensitive: !!sub.form.sensitive,
+    data: sub.data,
+    context: sub.context ?? {},
+  });
+}
+
 async function saveFile(sub: Submission) {
   const dir = path.resolve(process.cwd(), process.env.FORM_STORAGE_DIR || ".data/submissions");
   if (dir.startsWith(path.resolve(process.cwd(), "public"))) throw new NotConfiguredError("FORM_STORAGE_DIR must not be inside /public");
@@ -100,6 +116,7 @@ export async function deliver(sub: Submission): Promise<Provider> {
   if (!provider) throw new NotConfiguredError("No form delivery provider configured");
   if (provider === "resend") await sendResend(sub);
   else if (provider === "webhook") await sendWebhook(sub);
+  else if (provider === "netlify-blobs") await saveNetlifyBlob(sub);
   else await saveFile(sub);
   return provider;
 }

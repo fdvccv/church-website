@@ -76,6 +76,7 @@ describe("delivery provider selection", () => {
   });
   it("prefers explicit configuration, then Resend, then webhook", () => {
     expect(resolveProvider({ NODE_ENV: "production", FORM_DELIVERY: "webhook" } as NodeJS.ProcessEnv)).toBe("webhook");
+    expect(resolveProvider({ NODE_ENV: "production", FORM_DELIVERY: "netlify-blobs" } as NodeJS.ProcessEnv)).toBe("netlify-blobs");
     expect(resolveProvider({ NODE_ENV: "production", RESEND_API_KEY: "x", FORM_TO_EMAIL: "a@b.c" } as NodeJS.ProcessEnv)).toBe("resend");
     expect(resolveProvider({ NODE_ENV: "production", FORM_WEBHOOK_URL: "https://hook" } as NodeJS.ProcessEnv)).toBe("webhook");
   });

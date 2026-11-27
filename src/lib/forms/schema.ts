@@ -11,7 +11,7 @@ function fieldSchema(f: FieldDef): z.ZodTypeAny {
     case "tel":
       return optionalString(z.string().trim().regex(PHONE, "Enter a valid phone number"));
     case "number": {
-      let n = z.coerce.number({ invalid_type_error: "Enter a number" }).int("Enter a whole number");
+      let n = z.coerce.number({ error: "Enter a number" }).int("Enter a whole number");
       if (f.min !== undefined) n = n.min(f.min, `Must be at least ${f.min}`);
       if (f.max !== undefined) n = n.max(f.max, `Must be ${f.max} or fewer`);
       return f.required ? n : z.union([z.literal(""), n]).optional();
@@ -19,12 +19,12 @@ function fieldSchema(f: FieldDef): z.ZodTypeAny {
     case "select":
     case "radio": {
       const values = (f.options ?? []).map((o) => o.value) as [string, ...string[]];
-      const e = z.enum(values, { errorMap: () => ({ message: `Choose an option for “${f.label}”` }) });
+      const e = z.enum(values, { error: `Choose an option for “${f.label}”` });
       return f.required ? e : e.optional().or(z.literal(""));
     }
     case "checkbox":
       return f.required
-        ? z.literal(true, { errorMap: () => ({ message: "Please confirm to continue" }) })
+        ? z.literal(true, { error: "Please confirm to continue" })
         : z.boolean().optional().default(false);
     default: {
       let s = z.string().trim().max(f.maxLength ?? 500, `Keep this under ${f.maxLength ?? 500} characters`);

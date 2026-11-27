@@ -10,3 +10,4 @@ next-env.d.ts
 test-results
 public/admin/decap-cms.js
 public/admin/decap-cms.js.version
+.netlify
