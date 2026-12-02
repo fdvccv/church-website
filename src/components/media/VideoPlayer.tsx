@@ -20,8 +20,8 @@ export function VideoPlayer({ youtubeId, title, poster }: { youtubeId?: string; 
         <div className="absolute inset-0 grid place-items-center p-6 text-center">
           <div>
             <Icon name="info" size={28} className="mx-auto mb-3 text-accent" />
-            <p className="font-display text-xl">Video not yet connected</p>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-paper/75">Add this teaching&apos;s YouTube video ID in the CMS to enable playback.</p>
+            <p className="font-display text-xl">Video aún no conectado</p>
+            <p className="mx-auto mt-2 max-w-sm text-sm text-paper/75">Agrega el ID del video de YouTube de esta enseñanza en el administrador de contenido para habilitar la reproducción.</p>
           </div>
         </div>
       </div>
@@ -50,7 +50,7 @@ export function VideoPlayer({ youtubeId, title, poster }: { youtubeId?: string; 
           <Icon name="play" size={28} className="translate-x-0.5" />
         </span>
       </span>
-      <span className="sr-only">Play video: {title}</span>
+      <span className="sr-only">Reproducir video: {title}</span>
     </button>
   );
 }

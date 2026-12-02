@@ -6,10 +6,10 @@ import { getSite } from "@/lib/content";
 export type Crumb = { label: string; href?: string };
 
 export function Breadcrumbs({ items, invert = false }: { items: Crumb[]; invert?: boolean }) {
-  const all: Crumb[] = [{ label: "Home", href: "/" }, ...items];
+  const all: Crumb[] = [{ label: "Inicio", href: "/" }, ...items];
   const site = getSite();
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
+    <nav aria-label="Ruta de navegación" className="mb-6">
       <ol className={`flex flex-wrap items-center gap-1.5 text-sm ${invert ? "text-paper/75" : "text-stone"}`}>
         {all.map((c, i) => {
           const last = i === all.length - 1;
@@ -34,8 +34,7 @@ export function Breadcrumbs({ items, invert = false }: { items: Crumb[]; invert?
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: all
-            .filter((c) => c.href || true)
-            .map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, site.url).toString() } : {}) })),
+                        .map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, site.url).toString() } : {}) })),
         }}
       />
     </nav>

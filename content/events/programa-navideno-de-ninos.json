@@ -1,0 +1,24 @@
+{
+  "status": "published",
+  "cost": "Gratis",
+  "address": "",
+  "registration": {
+    "type": "none",
+    "url": "",
+    "label": "Inscribirse"
+  },
+  "serveUrl": "",
+  "featured": true,
+  "slug": "programa-navideno-de-ninos",
+  "title": "Programa navideño de niños",
+  "category": "Niños",
+  "ministry": "ninos",
+  "image": "/images/kids-group.jpg",
+  "imageAlt": "Un grupo de niños sonrientes saludando a la cámara",
+  "startDate": "2026-12-13",
+  "startTime": "16:00",
+  "endTime": "17:00",
+  "location": "Santuario",
+  "summary": "Nuestros niños cuentan la historia de la Navidad con cantos. ¡Trae a toda la familia!",
+  "body": "Niños desde preescolar hasta sexto grado han ensayado todo el otoño para compartir la historia del nacimiento de Jesús con música. Después habrá galletas y convivencia en el patio."
+}

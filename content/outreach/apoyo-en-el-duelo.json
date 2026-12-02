@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "Jueves, 6:30 p. m., salón 102",
+  "howToHelp": [],
+  "externalUrl": "",
+  "slug": "apoyo-en-el-duelo",
+  "kind": "support",
+  "title": "Apoyo en el duelo",
+  "image": "/images/reach-hands.jpg",
+  "imageAlt": "Dos manos extendiéndose una hacia la otra",
+  "summary": "Un grupo semanal y confidencial para quienes atraviesan una pérdida.",
+  "body": "El duelo puede sentirse muy solitario. Nuestro grupo se reúne los jueves por la noche con enseñanza en video, conversación y oración junto a otras personas que entienden lo que vives.",
+  "contact": {
+    "name": "Ministerio de cuidado",
+    "role": "",
+    "email": "cuidado@example.org",
+    "phone": ""
+  }
+}

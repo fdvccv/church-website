@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [
+    "2026-12-12",
+    "2027-01-16",
+    "2027-02-20"
+  ],
+  "meetingPlace": "Patio de la iglesia, 9:00 a. m.",
+  "howToHelp": [
+    "Únete a un equipo de visitas",
+    "Ora por los vecindarios que visitamos"
+  ],
+  "externalUrl": "",
+  "slug": "alcance-en-el-vecindario",
+  "kind": "local",
+  "title": "Alcance en el vecindario",
+  "image": "/images/friends-sunset.jpg",
+  "imageAlt": "Un grupo de personas de pie juntas en la playa al atardecer",
+  "summary": "Cada mes, equipos recorren los vecindarios cercanos para orar por los residentes e invitarlos a la iglesia.",
+  "body": "Una vez al mes, equipos de dos personas recorren los vecindarios alrededor de nuestro campus. Nos presentamos, ofrecemos oración y compartimos información sobre la iglesia y nuestra despensa.",
+  "contact": {
+    "name": "Equipo de alcance",
+    "role": "",
+    "email": "alcance@example.org",
+    "phone": ""
+  }
+}

@@ -43,7 +43,7 @@ export function MobileNav({ items, serviceSummary }: { items: NavItem[]; service
   }, [isOpen]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={open}
@@ -52,33 +52,33 @@ export function MobileNav({ items, serviceSummary }: { items: NavItem[]; service
         className="grid h-11 w-11 place-items-center rounded-sm text-ink hover:bg-sand"
       >
         <Icon name="menu" size={24} />
-        <span className="sr-only">Open menu</span>
+        <span className="sr-only">Abrir menú</span>
       </button>
 
       <dialog
         ref={dialogRef}
-        aria-label="Site menu"
+        aria-label="Menú del sitio"
         className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-paper p-0 text-ink backdrop:bg-ink/50 open:motion-safe:animate-[drawer-in_220ms_var(--ease-out)]"
         onClick={(e) => { if (e.target === dialogRef.current) close(); }}
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-line px-5 py-3">
-            <span className="font-display text-lg">Menu</span>
+            <span className="font-display text-lg">Menú</span>
             <button type="button" onClick={close} className="grid h-11 w-11 place-items-center rounded-sm hover:bg-sand">
               <Icon name="x" size={24} />
-              <span className="sr-only">Close menu</span>
+              <span className="sr-only">Cerrar menú</span>
             </button>
           </div>
 
-          <nav aria-label="Main" className="flex-1 overflow-y-auto px-5 py-3">
-            <form action="/search" role="search" className="mb-4 flex items-center gap-2 rounded-sm border border-line bg-white px-3">
+          <nav aria-label="Principal" className="flex-1 overflow-y-auto px-5 py-3">
+            <form action="/buscar" role="search" className="mb-4 flex items-center gap-2 rounded-sm border border-line bg-white px-3">
               <Icon name="search" size={18} className="text-stone" />
-              <label htmlFor={`${id}-q`} className="sr-only">Search the site</label>
-              <input id={`${id}-q`} name="q" type="search" placeholder="Search teachings, events…" className="h-12 w-full bg-transparent text-base outline-none" />
+              <label htmlFor={`${id}-q`} className="sr-only">Buscar en el sitio</label>
+              <input id={`${id}-q`} name="q" type="search" placeholder="Busca enseñanzas, eventos…" className="h-12 w-full bg-transparent text-base outline-none" />
             </form>
             <ul className="divide-y divide-line">
               <li>
-                <Link href="/" className="block py-3.5 text-lg font-medium">Home</Link>
+                <Link href="/" className="block py-3.5 text-lg font-medium">Inicio</Link>
               </li>
               {items.map((item) => {
                 const isExp = expanded === item.href;
@@ -96,7 +96,7 @@ export function MobileNav({ items, serviceSummary }: { items: NavItem[]; service
                           className="grid h-11 w-11 place-items-center rounded-sm hover:bg-sand"
                         >
                           <Icon name="chevron-down" size={20} className={cn("transition-transform", isExp && "rotate-180")} />
-                          <span className="sr-only">{`${item.label} submenu`}</span>
+                          <span className="sr-only">{`Submenú de ${item.label}`}</span>
                         </button>
                       ) : null}
                     </div>
@@ -127,8 +127,8 @@ export function MobileNav({ items, serviceSummary }: { items: NavItem[]; service
           <div className="space-y-3 border-t border-line bg-sand px-5 py-5">
             <p className="text-sm text-stone">{serviceSummary}</p>
             <div className="grid grid-cols-2 gap-3">
-              <Link href="/im-new" className={buttonClasses("secondary", "md")}>Plan a Visit</Link>
-              <Link href="/give" className={buttonClasses("primary", "md")}>Give</Link>
+              <Link href="/soy-nuevo" className={buttonClasses("secondary", "md")}>Planear visita</Link>
+              <Link href="/ofrendar" className={buttonClasses("primary", "md")}>Ofrendar</Link>
             </div>
           </div>
         </div>

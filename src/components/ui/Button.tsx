@@ -8,7 +8,7 @@ type Size = "md" | "lg" | "sm";
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-paper hover:bg-navy",
-  accent: "bg-accent text-ink hover:bg-[#d4a54d]",
+  accent: "bg-accent text-ink hover:bg-[#6cc5bf]",
   secondary: "border border-ink/25 text-ink hover:border-ink hover:bg-ink/[0.04]",
   ghost: "text-ink underline-offset-4 hover:underline px-0!",
   inverse: "bg-paper text-ink hover:bg-white",
@@ -39,7 +39,7 @@ export function ButtonLink({ href, variant, size, icon, children, className, ...
     <>
       {children}
       {icon ? <Icon name={icon} size={18} /> : null}
-      {isExternal(href) ? <span className="sr-only"> (opens in a new tab)</span> : null}
+      {isExternal(href) ? <span className="sr-only"> (se abre en una pestaña nueva)</span> : null}
     </>
   );
   if (external) {

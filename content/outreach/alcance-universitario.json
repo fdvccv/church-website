@@ -1,0 +1,24 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "Salimos juntos desde la iglesia, martes a las 11:00 a. m.",
+  "howToHelp": [
+    "Únete al equipo universitario",
+    "Invita a un estudiante a comer el domingo"
+  ],
+  "externalUrl": "",
+  "slug": "alcance-universitario",
+  "kind": "local",
+  "title": "Alcance universitario",
+  "image": "/images/young-adults.jpg",
+  "imageAlt": "Jóvenes adultos sonrientes",
+  "summary": "Conversaciones sobre la fe con estudiantes de universidades cercanas.",
+  "body": "Nuestro equipo universitario visita las universidades cercanas con encuestas y conversaciones abiertas sobre las grandes preguntas de la vida. Recibirás capacitación antes de tu primera visita.",
+  "contact": {
+    "name": "Equipo de alcance",
+    "role": "",
+    "email": "alcance@example.org",
+    "phone": ""
+  }
+}

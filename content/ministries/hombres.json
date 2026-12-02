@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Estudio del sábado",
+      "audience": "",
+      "text": "Desayuno, estudio bíblico y mesas de 6 a 8 hombres."
+    },
+    {
+      "name": "Días de servicio",
+      "audience": "",
+      "text": "Proyectos trimestrales de reparación de casas para familias necesitadas."
+    }
+  ],
+  "slug": "hombres",
+  "order": 5,
+  "name": "Ministerio de hombres",
+  "group": "Adultos",
+  "audience": "Hombres de 18 años en adelante",
+  "image": "/images/men.jpg",
+  "imageAlt": "Hombres reunidos alrededor de una mesa conversando",
+  "summary": "Hombres afilándose unos a otros mediante la Palabra de Dios, conversaciones honestas y el servicio en equipo.",
+  "body": "Los hombres crecen mejor hombro con hombro. Nuestro ministerio de hombres se reúne temprano para estudiar la Biblia, conversar con honestidad en grupos pequeños y servir juntos a viudas y madres solteras de nuestra comunidad.",
+  "contact": {
+    "name": "Líder del ministerio de hombres",
+    "role": "Nombre pendiente",
+    "email": "hombres@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Estudio de hombres del sábado",
+      "when": "Sábados, 7:00 – 8:30 a. m.",
+      "where": "Salón de convivios"
+    }
+  ]
+}

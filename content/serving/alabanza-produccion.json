@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "requirements": [
+    "Audición para músicos y cantantes",
+    "Solicitud de ministerio completa"
+  ],
+  "contact": {
+    "name": "Oficina de la iglesia",
+    "role": "",
+    "email": "hola@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "alabanza-produccion",
+  "name": "Alabanza y producción",
+  "area": "Alabanza",
+  "image": "/images/microphone.jpg",
+  "imageAlt": "Un micrófono en un escenario",
+  "summary": "Voces, instrumentos, sonido, iluminación, proyección y cámaras de transmisión en vivo.",
+  "body": "Usa tus dones musicales y técnicos para ayudar a la iglesia a adorar. Te capacitaremos en nuestra consola de sonido, el software de letras y las cámaras de transmisión.",
+  "schedule": "Ensayo el jueves por la noche + domingo por la mañana, 2 a 3 semanas al mes"
+}

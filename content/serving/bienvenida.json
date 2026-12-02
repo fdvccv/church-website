@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "requirements": [
+    "Asistir al menos 3 meses",
+    "Solicitud de ministerio completa"
+  ],
+  "contact": {
+    "name": "Oficina de la iglesia",
+    "role": "",
+    "email": "hola@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "bienvenida",
+  "name": "Bienvenida y ujieres",
+  "area": "Experiencia de visitantes",
+  "image": "/images/welcome.jpg",
+  "imageAlt": "Dos personas estrechándose la mano",
+  "summary": "Sé la primera sonrisa que ven las personas. Recibe a los visitantes, ayuda a encontrar asientos y apoya en la Santa Cena y la ofrenda.",
+  "body": "El equipo de bienvenida y los ujieres marcan el tono de cada servicio. Abrirás puertas, responderás preguntas, ayudarás a los visitantes a encontrar asiento y apoyarás durante la Santa Cena.",
+  "schedule": "Un servicio dominical al mes; llegar 30 minutos antes"
+}

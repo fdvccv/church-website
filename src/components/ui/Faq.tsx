@@ -6,7 +6,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
     <div className="divide-y divide-line border-y border-line">
       {items.map((it) => (
         <details key={it.q} className="group py-1">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink marker:hidden [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink marker:hidden [&::-webkit-details-marker]:hidden">
             {it.q}
             <Icon name="chevron-down" size={20} className="shrink-0 text-stone transition-transform group-open:rotate-180" />
           </summary>

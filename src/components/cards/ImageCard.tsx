@@ -11,7 +11,7 @@ export function ImageCard({
   title,
   summary,
   meta,
-  cta = "Learn more",
+  cta = "Conocer más",
   headingLevel = "h3",
 }: {
   href: string;

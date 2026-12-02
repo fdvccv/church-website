@@ -1,24 +1,24 @@
 {
   "items": [
     {
-      "q": "Where do I park?",
-      "a": "Free parking is available in the main lot off Placeholder Avenue. Spaces near the Sanctuary are reserved for first-time guests, people with disabilities, and families with young children."
+      "q": "¿Dónde me estaciono?",
+      "a": "Hay estacionamiento gratuito en el lote principal sobre la Avenida Ejemplo. Los espacios cerca del santuario están reservados para visitantes, personas con discapacidad y familias con niños pequeños."
     },
     {
-      "q": "Is the campus accessible?",
-      "a": "Yes. All main buildings have step-free entrances, and accessible restrooms are located in the Sanctuary lobby. Ushers can help you find accessible seating."
+      "q": "¿Las instalaciones son accesibles?",
+      "a": "Sí. Todos los edificios principales tienen entradas sin escalones, y hay baños accesibles en el vestíbulo del santuario. Los ujieres pueden ayudarte a encontrar asientos accesibles."
     },
     {
-      "q": "What about my kids?",
-      "a": "Kids Ministry is available during every service for infants through 6th grade. First-time families check in at the Kids Welcome desk, where we'll print a security tag that matches your child's name badge."
+      "q": "¿Qué pasa con mis hijos?",
+      "a": "El ministerio de niños está disponible en todos los servicios, desde bebés hasta sexto grado. Las familias nuevas se registran en la mesa de bienvenida de niños, donde imprimimos una etiqueta de seguridad que coincide con la de tu hijo."
     },
     {
-      "q": "Do I need to bring a Bible?",
-      "a": "You're welcome to bring one, but you don't need to. Scripture is displayed on the screens and Bibles are available at every seat. We're happy to give you one to keep."
+      "q": "¿Necesito traer una Biblia?",
+      "a": "Puedes traer la tuya, pero no es necesario. Las Escrituras se proyectan en las pantallas y hay Biblias en cada asiento. Con gusto te regalamos una."
     },
     {
-      "q": "Will I be asked to give money?",
-      "a": "No. Guests are our guests. Offering boxes are located at the entrances for those who call this church home."
+      "q": "¿Me pedirán dinero?",
+      "a": "No. Eres nuestro invitado. Las cajas de ofrenda están en las entradas para quienes consideran esta iglesia su hogar."
     }
   ]
 }

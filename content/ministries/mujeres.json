@@ -1,0 +1,48 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Estudio bíblico",
+      "audience": "",
+      "text": "Estudios por libros de la Biblia en la mañana y en la noche. Hay cuidado de niños para el estudio de la mañana."
+    },
+    {
+      "name": "Equipo de oración",
+      "audience": "",
+      "text": "Se reúne el primer y tercer lunes para interceder por la iglesia y por las peticiones de las mujeres."
+    },
+    {
+      "name": "Mamás juntas",
+      "audience": "Mamás de niños pequeños",
+      "text": "Ánimo, una breve enseñanza y convivencia para mamás en los años de crianza."
+    }
+  ],
+  "slug": "mujeres",
+  "order": 4,
+  "name": "Ministerio de mujeres",
+  "group": "Adultos",
+  "audience": "Mujeres de 18 años en adelante",
+  "image": "/images/women.jpg",
+  "imageAlt": "Un grupo de mujeres riendo juntas al aire libre",
+  "summary": "Mujeres creciendo en la gracia mediante el estudio bíblico, la oración y amistades entre generaciones.",
+  "body": "Nuestro ministerio de mujeres existe para ayudar a mujeres de toda edad y etapa a crecer en la gracia y el conocimiento de Jesús. Estudiamos la Biblia juntas, oramos unas por otras y damos espacio a las amistades que nos sostienen en cada temporada.",
+  "contact": {
+    "name": "Coordinadora del ministerio de mujeres",
+    "role": "Nombre pendiente",
+    "email": "mujeres@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Estudio del martes por la mañana",
+      "when": "Martes, 9:30 – 11:30 a. m.",
+      "where": "Salón de convivios"
+    },
+    {
+      "label": "Estudio del martes por la noche",
+      "when": "Martes, 7:00 – 8:30 p. m.",
+      "where": "Salón 101"
+    }
+  ]
+}

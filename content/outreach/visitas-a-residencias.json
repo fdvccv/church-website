@@ -1,0 +1,25 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "Segundo y cuarto domingo por la tarde",
+  "howToHelp": [
+    "Dirige o canta en la alabanza",
+    "Visita a los residentes",
+    "Haz tarjetas con tus hijos"
+  ],
+  "externalUrl": "",
+  "slug": "visitas-a-residencias",
+  "kind": "compassion",
+  "title": "Ministerio en residencias de adultos mayores",
+  "image": "/images/reach-hands.jpg",
+  "imageAlt": "Dos manos extendiéndose una hacia la otra",
+  "summary": "Servicios de alabanza y visitas para residentes de casas de retiro locales.",
+  "body": "Cada mes, los equipos dirigen un breve servicio de alabanza y visitan a los residentes de dos residencias locales. Muchos residentes no reciben visitas con regularidad. Tu presencia es un regalo.",
+  "contact": {
+    "name": "Ministerio de compasión",
+    "role": "",
+    "email": "cuidado@example.org",
+    "phone": ""
+  }
+}

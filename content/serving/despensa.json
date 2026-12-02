@@ -1,0 +1,20 @@
+{
+  "status": "published",
+  "requirements": [
+    "12 años o más con uno de sus padres"
+  ],
+  "contact": {
+    "name": "Oficina de la iglesia",
+    "role": "",
+    "email": "hola@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "despensa",
+  "name": "Despensa de alimentos",
+  "area": "Compasión",
+  "image": "/images/volunteers-boxes.jpg",
+  "imageAlt": "Voluntarios descargando cajas",
+  "summary": "Clasifica donaciones, arma bolsas y atiende a nuestros vecinos en la entrega semanal de los sábados.",
+  "body": "Nuestra despensa atiende a familias cada sábado por la mañana. Los voluntarios clasifican donaciones, arman bolsas, reciben a los invitados y oran con quien lo desee.",
+  "schedule": "Sábados, 8:00 – 11:30 a. m. (con la frecuencia que puedas)"
+}

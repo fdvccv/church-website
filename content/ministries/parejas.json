@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Fundamentos del matrimonio",
+      "audience": "Parejas comprometidas",
+      "text": "Un curso prematrimonial de ocho semanas, requisito para las bodas que ofician nuestros pastores."
+    },
+    {
+      "name": "Parejas mentoras",
+      "audience": "",
+      "text": "Une a parejas jóvenes con matrimonios con experiencia durante un año de acompañamiento."
+    }
+  ],
+  "slug": "parejas",
+  "order": 6,
+  "name": "Ministerio de parejas",
+  "group": "Adultos",
+  "audience": "Parejas comprometidas y casadas",
+  "image": "/images/couples.jpg",
+  "imageAlt": "Una novia y un novio tomados de la mano",
+  "summary": "Edificando matrimonios centrados en Cristo mediante enseñanza, mentoría y comunión con otras parejas.",
+  "body": "Los matrimonios fuertes no suceden por accidente. Ya sea que estén comprometidos, recién casados o celebrando décadas juntos, ofrecemos enseñanza bíblica y mentoría para que su matrimonio refleje el amor de Cristo.",
+  "contact": {
+    "name": "Ministerio de parejas",
+    "role": "Contacto pendiente",
+    "email": "parejas@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Noche de parejas",
+      "when": "Segundo viernes de cada mes, 7:00 p. m.",
+      "where": "Salón de convivios"
+    }
+  ]
+}

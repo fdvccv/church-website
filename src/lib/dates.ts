@@ -49,41 +49,55 @@ export function isUpcoming(e: { startDate: string; endDate?: string }, today: st
   return (e.endDate ?? e.startDate) >= today;
 }
 
-/** "Thursday, December 3, 2026" */
+/** Spanish display names. Content stores weekdays in English (the CMS enum); render through these. */
+export const DIAS: Record<Weekday, string> = {
+  Sunday: "domingo", Monday: "lunes", Tuesday: "martes", Wednesday: "miércoles", Thursday: "jueves", Friday: "viernes", Saturday: "sábado",
+};
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+export function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+/** dayName("Sunday") → "Domingo" */
+export function dayName(day: Weekday, cap = true): string {
+  return cap ? capitalize(DIAS[day]) : DIAS[day];
+}
+function parts(iso: string): [number, number, number] {
+  return iso.split("-").map(Number) as [number, number, number];
+}
+
+/** "jueves, 3 de diciembre de 2026" */
 export function formatDateLong(iso: string): string {
-  return parseDate(iso).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const [y, m, d] = parts(iso);
+  return `${DIAS[weekdayOf(iso)]}, ${d} de ${MESES[m - 1]} de ${y}`;
 }
-/** "Dec 3, 2026" */
+/** "3 dic 2026" */
 export function formatDateShort(iso: string): string {
-  return parseDate(iso).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+  const [y, m, d] = parts(iso);
+  return `${d} ${MESES_CORTOS[m - 1]} ${y}`;
 }
-/** { month: "DEC", day: "3" } for date badges */
+/** { month: "DIC", day: "3" } for date badges */
 export function dateBadge(iso: string): { month: string; day: string; weekday: string } {
-  const d = parseDate(iso);
-  return {
-    month: d.toLocaleDateString("en-US", { timeZone: "UTC", month: "short" }).toUpperCase(),
-    day: String(d.getUTCDate()),
-    weekday: d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" }),
-  };
+  const [, m, d] = parts(iso);
+  return { month: MESES_CORTOS[m - 1]!.toUpperCase(), day: String(d), weekday: DIAS[weekdayOf(iso)].slice(0, 3) };
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-/** "Dec 6 – 24, 2026", "Nov 28 – Dec 6, 2026", "Dec 28, 2026 – Jan 2, 2027" or a single long date */
+/** "6 – 24 dic 2026", "28 nov – 6 dic 2026", "28 dic 2026 – 2 ene 2027", or a single long date */
 export function formatDateRange(start: string, end?: string): string {
   if (!end || end === start) return formatDateLong(start);
-  const [sy, sm, sd] = start.split("-").map(Number) as [number, number, number];
-  const [ey, em, ed] = end.split("-").map(Number) as [number, number, number];
-  if (sy !== ey) return `${MONTHS[sm - 1]} ${sd}, ${sy} – ${MONTHS[em - 1]} ${ed}, ${ey}`;
-  if (sm !== em) return `${MONTHS[sm - 1]} ${sd} – ${MONTHS[em - 1]} ${ed}, ${ey}`;
-  return `${MONTHS[sm - 1]} ${sd} – ${ed}, ${ey}`;
+  const [sy, sm, sd] = parts(start);
+  const [ey, em, ed] = parts(end);
+  if (sy !== ey) return `${sd} ${MESES_CORTOS[sm - 1]} ${sy} – ${ed} ${MESES_CORTOS[em - 1]} ${ey}`;
+  if (sm !== em) return `${sd} ${MESES_CORTOS[sm - 1]} – ${ed} ${MESES_CORTOS[em - 1]} ${ey}`;
+  return `${sd} – ${ed} ${MESES_CORTOS[sm - 1]} ${ey}`;
 }
 
-/** "19:00" → "7:00 pm" */
+/** "19:00" → "7:00 p. m." */
 export function formatTime(t?: string): string {
   if (!t) return "";
   const [h, m] = t.split(":").map(Number);
-  const suffix = h! >= 12 ? "pm" : "am";
+  const suffix = h! >= 12 ? "p. m." : "a. m.";
   const hour = h! % 12 === 0 ? 12 : h! % 12;
   return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
 }
@@ -127,12 +141,16 @@ export function nextOccurrences(rule: Recurrence, from: string, count = 3, horiz
 }
 
 export function describeRecurrence(rule: Recurrence): string {
-  if (rule.frequency === "weekly") return `Every ${rule.weekday}`;
-  const ord = ["", "1st", "2nd", "3rd", "4th", "5th"];
+  if (rule.frequency === "weekly") {
+    const day = DIAS[rule.weekday];
+    return `Todos los ${rule.weekday === "Saturday" || rule.weekday === "Sunday" ? `${day}s` : day}`;
+  }
+  const ord = ["", "primer", "segundo", "tercer", "cuarto", "quinto"];
   const weeks = rule.weeks.map((w) => ord[w]);
-  const list = weeks.length > 1 ? `${weeks.slice(0, -1).join(", ")} & ${weeks.at(-1)}` : weeks[0];
-  return `${list} ${rule.weekday} of the month`;
+  const list = weeks.length > 1 ? `${weeks.slice(0, -1).join(", ")} y ${weeks.at(-1)}` : weeks[0];
+  return capitalize(`${list} ${DIAS[rule.weekday]} de cada mes`);
 }
+
 
 /** Build the 6-week grid for a calendar month ("YYYY-MM"), weeks start Sunday. */
 export function monthGrid(month: string): { iso: string; inMonth: boolean }[][] {
@@ -158,5 +176,6 @@ export function shiftMonth(month: string, delta: number): string {
   return toIso(d).slice(0, 7);
 }
 export function formatMonth(month: string): string {
-  return parseDate(`${month}-01`).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", year: "numeric" });
+  const [y, m] = month.split("-").map(Number);
+  return `${capitalize(MESES[m! - 1]!)} de ${y}`;
 }

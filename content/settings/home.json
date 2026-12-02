@@ -1,66 +1,66 @@
 {
   "hero": {
-    "eyebrow": "Sundays at 9:00 & 11:00 am",
-    "title": "A church family built on the Word of God.",
-    "text": "Whether you've followed Jesus for decades or you're just curious, there's a seat saved for you. Come as you are and open the Scriptures with us.",
+    "eyebrow": "Domingos 9:00 y 11:00 a. m.",
+    "title": "Una familia edificada sobre la Palabra de Dios.",
+    "text": "Ya sea que sigas a Jesús desde hace años o que apenas tengas curiosidad, hay un lugar para ti. Ven tal como eres y abramos juntos las Escrituras.",
     "image": "/images/hero-community.jpg",
-    "imageAlt": "A congregation standing together in prayer with arms around one another",
+    "imageAlt": "Una congregación de pie orando juntos, abrazados unos a otros",
     "primaryCta": {
-      "label": "Plan Your Visit",
-      "href": "/im-new"
+      "label": "Planea tu visita",
+      "href": "/soy-nuevo"
     },
     "secondaryCta": {
-      "label": "Watch Latest Teaching",
-      "href": "/media/latest"
+      "label": "Ver la última enseñanza",
+      "href": "/medios/ultima-ensenanza"
     }
   },
   "welcome": {
-    "title": "New here? We'd love to meet you.",
-    "text": "Visiting a church for the first time can feel like a big step. Here's what a Sunday looks like, so you can walk in knowing what to expect.",
+    "title": "¿Eres nuevo? Nos encantaría conocerte.",
+    "text": "Visitar una iglesia por primera vez puede ser un gran paso. Así es un domingo con nosotros, para que llegues sabiendo qué esperar.",
     "expectations": [
       {
-        "title": "About 80 minutes",
-        "text": "Services open with congregational worship, followed by a teaching that works through a passage of the Bible."
+        "title": "Unos 80 minutos",
+        "text": "El servicio comienza con alabanza congregacional, seguida de una enseñanza que recorre un pasaje de la Biblia."
       },
       {
-        "title": "Come as you are",
-        "text": "You'll see everything from jeans to Sunday best. Wear whatever is comfortable."
+        "title": "Ven como eres",
+        "text": "Verás desde jeans hasta ropa formal. Vístete como te sientas cómodo."
       },
       {
-        "title": "A warm welcome",
-        "text": "Stop by the Welcome Tent on the patio for coffee, a campus map, and a small gift for first-time guests."
+        "title": "Una cálida bienvenida",
+        "text": "Pasa por la carpa de bienvenida en el patio por un café, un mapa del campus y un pequeño regalo para quienes nos visitan por primera vez."
       }
     ],
-    "kidsNote": "Kids Ministry runs during every service for infants through 6th grade, with secure check-in and screened, trained volunteers.",
+    "kidsNote": "El ministerio de niños funciona durante todos los servicios, desde bebés hasta sexto grado, con registro seguro y voluntarios capacitados y verificados.",
     "image": "/images/welcome.jpg",
-    "imageAlt": "Two people shaking hands in a welcoming greeting"
+    "imageAlt": "Dos personas estrechándose la mano en un saludo de bienvenida"
   },
   "featuredMinistries": [
-    "kids",
-    "high-school",
-    "women",
-    "men",
-    "couples",
-    "spanish"
+    "ninos",
+    "preparatoria",
+    "mujeres",
+    "hombres",
+    "parejas",
+    "ingles"
   ],
   "serving": {
-    "title": "Your gifts matter here.",
-    "text": "The church isn't a building we visit; it's a family we belong to. Every Sunday is made possible by people who serve with what God has given them.",
+    "title": "Tus dones importan aquí.",
+    "text": "La iglesia no es un edificio que visitamos; es una familia a la que pertenecemos. Cada domingo es posible gracias a personas que sirven con lo que Dios les ha dado.",
     "featured": [
-      "greeters",
-      "kids-ministry",
-      "worship-tech",
-      "food-pantry"
+      "bienvenida",
+      "ninos",
+      "alabanza-produccion",
+      "despensa"
     ]
   },
   "missions": {
-    "title": "Sent into our city and to the nations.",
-    "text": "The love of Christ compels us outward: to the neighbor across the street, the family who needs groceries this week, and partner churches around the world."
+    "title": "Enviados a nuestra ciudad y a las naciones.",
+    "text": "El amor de Cristo nos impulsa hacia afuera: al vecino de enfrente, a la familia que necesita despensa esta semana y a iglesias hermanas alrededor del mundo."
   },
   "giving": {
-    "title": "Generosity that reaches further.",
-    "text": "Your giving supports Bible teaching, care for families in crisis, student ministries, and missionaries serving around the world. Thank you for partnering with us.",
-    "verse": "Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver.",
-    "verseRef": "2 Corinthians 9:7"
+    "title": "Una generosidad que llega más lejos.",
+    "text": "Tus ofrendas sostienen la enseñanza bíblica, el cuidado de familias en crisis, los ministerios de jóvenes y a misioneros que sirven en todo el mundo. Gracias por ser parte de esta obra.",
+    "verse": "Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre.",
+    "verseRef": "2 Corintios 9:7"
   }
 }

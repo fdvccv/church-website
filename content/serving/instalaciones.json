@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "requirements": [],
+  "contact": {
+    "name": "Oficina de la iglesia",
+    "role": "",
+    "email": "hola@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "instalaciones",
+  "name": "Jardines e instalaciones",
+  "area": "Operaciones",
+  "image": "/images/gathering-hall.jpg",
+  "imageAlt": "Un salón grande preparado para una reunión",
+  "summary": "Mantén nuestro campus limpio, seguro y listo: jardinería, montaje y mantenimiento ligero.",
+  "body": "Ayuda a preparar los salones para los eventos, cuida los jardines y mantén el campus acogedor.",
+  "schedule": "Flexible, entre semana o sábados por la mañana"
+}

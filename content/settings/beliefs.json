@@ -1,90 +1,90 @@
 {
-  "intro": "We hold to the historic Christian faith as revealed in Scripture. These convictions shape how we teach, worship, and live together. This summary is provided as a starting point; the church's leadership should review and approve the final wording.",
+  "intro": "Sostenemos la fe cristiana histórica tal como se revela en las Escrituras. Estas convicciones moldean cómo enseñamos, adoramos y vivimos juntos. Este resumen es un punto de partida; el liderazgo de la iglesia debe revisar y aprobar la redacción final.",
   "pillars": [
     {
-      "title": "Scripture",
-      "text": "We teach through the Bible book by book, because all of it is God's Word and all of it is useful for life.",
-      "verse": "All Scripture is breathed out by God and profitable for teaching.",
-      "ref": "2 Timothy 3:16"
+      "title": "La Palabra",
+      "text": "Enseñamos la Biblia libro por libro, porque toda ella es Palabra de Dios y toda es útil para la vida.",
+      "verse": "Toda la Escritura es inspirada por Dios, y útil para enseñar.",
+      "ref": "2 Timoteo 3:16"
     },
     {
-      "title": "Worship",
-      "text": "We gather to honor God in spirit and truth with music, prayer, and the Lord's Supper.",
-      "verse": "God is spirit, and those who worship him must worship in spirit and truth.",
-      "ref": "John 4:24"
+      "title": "La adoración",
+      "text": "Nos reunimos para honrar a Dios en espíritu y en verdad con música, oración y la Santa Cena.",
+      "verse": "Dios es Espíritu; y los que le adoran, en espíritu y en verdad es necesario que adoren.",
+      "ref": "Juan 4:24"
     },
     {
-      "title": "Community",
-      "text": "We belong to one another. Faith grows best in friendships where we pray, eat, and carry burdens together.",
-      "verse": "They devoted themselves to the apostles' teaching and the fellowship.",
-      "ref": "Acts 2:42"
+      "title": "La comunión",
+      "text": "Nos pertenecemos unos a otros. La fe crece mejor en amistades donde oramos, comemos y llevamos las cargas juntos.",
+      "verse": "Y perseveraban en la doctrina de los apóstoles, en la comunión unos con otros.",
+      "ref": "Hechos 2:42"
     },
     {
-      "title": "Mission",
-      "text": "We share the good news of Jesus in word and deed: across the street and around the world.",
-      "verse": "Go therefore and make disciples of all nations.",
-      "ref": "Matthew 28:19"
+      "title": "La misión",
+      "text": "Compartimos las buenas nuevas de Jesús en palabra y obra: al otro lado de la calle y alrededor del mundo.",
+      "verse": "Por tanto, id, y haced discípulos a todas las naciones.",
+      "ref": "Mateo 28:19"
     }
   ],
   "beliefs": [
     {
-      "title": "God",
-      "text": "There is one true God, eternally existing in three persons: Father, Son, and Holy Spirit. He is the loving Creator and righteous Judge of all things.",
+      "title": "Dios",
+      "text": "Hay un solo Dios verdadero, que existe eternamente en tres personas: Padre, Hijo y Espíritu Santo. Él es el Creador amoroso y el Juez justo de todas las cosas.",
       "refs": [
-        "Deuteronomy 6:4",
-        "Matthew 28:19",
-        "2 Corinthians 13:14"
+        "Deuteronomio 6:4",
+        "Mateo 28:19",
+        "2 Corintios 13:14"
       ]
     },
     {
-      "title": "The Bible",
-      "text": "The Old and New Testaments are the inspired, trustworthy Word of God, our final authority for faith and life.",
+      "title": "La Biblia",
+      "text": "El Antiguo y el Nuevo Testamento son la Palabra de Dios inspirada y confiable, nuestra autoridad final en la fe y la vida.",
       "refs": [
-        "2 Timothy 3:16-17",
-        "2 Peter 1:20-21"
+        "2 Timoteo 3:16-17",
+        "2 Pedro 1:20-21"
       ]
     },
     {
-      "title": "Jesus Christ",
-      "text": "Jesus is fully God and fully man, born of a virgin. He lived a sinless life, died on the cross for our sins, rose bodily from the dead, and will return in glory.",
+      "title": "Jesucristo",
+      "text": "Jesús es plenamente Dios y plenamente hombre, nacido de una virgen. Vivió sin pecado, murió en la cruz por nuestros pecados, resucitó corporalmente y volverá en gloria.",
       "refs": [
-        "John 1:1-14",
-        "1 Corinthians 15:3-4",
-        "Acts 1:11"
+        "Juan 1:1-14",
+        "1 Corintios 15:3-4",
+        "Hechos 1:11"
       ]
     },
     {
-      "title": "The Holy Spirit",
-      "text": "The Holy Spirit indwells every believer, giving new life, empowering us for holy living and service, and distributing gifts to build up the church.",
+      "title": "El Espíritu Santo",
+      "text": "El Espíritu Santo mora en cada creyente, dándole vida nueva, poder para vivir en santidad y servir, y dones para edificar a la iglesia.",
       "refs": [
-        "John 14:16-17",
-        "Acts 1:8",
-        "1 Corinthians 12:4-7"
+        "Juan 14:16-17",
+        "Hechos 1:8",
+        "1 Corintios 12:4-7"
       ]
     },
     {
-      "title": "Salvation",
-      "text": "All people are separated from God by sin. Salvation is a free gift of God's grace, received through faith in Jesus Christ alone, not by our works.",
+      "title": "La salvación",
+      "text": "Todas las personas están separadas de Dios por el pecado. La salvación es un regalo de la gracia de Dios, recibido solo por fe en Jesucristo, no por nuestras obras.",
       "refs": [
-        "Romans 3:23",
-        "Ephesians 2:8-9",
-        "Romans 10:9"
+        "Romanos 3:23",
+        "Efesios 2:8-9",
+        "Romanos 10:9"
       ]
     },
     {
-      "title": "The Church",
-      "text": "The church is the body of Christ, made up of all believers. We gather for worship, teaching, prayer, baptism, and communion, and we scatter to serve.",
+      "title": "La iglesia",
+      "text": "La iglesia es el cuerpo de Cristo, formado por todos los creyentes. Nos reunimos para adorar, aprender, orar, bautizar y participar de la Santa Cena, y salimos para servir.",
       "refs": [
-        "Ephesians 4:11-16",
-        "Hebrews 10:24-25"
+        "Efesios 4:11-16",
+        "Hebreos 10:24-25"
       ]
     },
     {
-      "title": "Christ's Return",
-      "text": "Jesus will return personally and visibly. He will raise the dead, judge the world in righteousness, and make all things new.",
+      "title": "El regreso de Cristo",
+      "text": "Jesús volverá de manera personal y visible. Resucitará a los muertos, juzgará al mundo con justicia y hará nuevas todas las cosas.",
       "refs": [
-        "John 14:3",
-        "Revelation 21:1-5"
+        "Juan 14:3",
+        "Apocalipsis 21:1-5"
       ]
     }
   ]

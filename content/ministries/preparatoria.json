@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Reunión del domingo por la noche",
+      "audience": "",
+      "text": "Alabanza, enseñanza y grupos pequeños."
+    },
+    {
+      "name": "Liderazgo estudiantil",
+      "audience": "11.º y 12.º grado",
+      "text": "Jóvenes que sirven en el ministerio de niños, en producción y en alcance."
+    }
+  ],
+  "slug": "preparatoria",
+  "order": 3,
+  "name": "Jóvenes de preparatoria",
+  "group": "Jóvenes",
+  "audience": "9.º a 12.º grado",
+  "image": "/images/high-school.jpg",
+  "imageAlt": "Un grupo de jóvenes corriendo juntos por un campo iluminado por el sol",
+  "summary": "Equipando a los jóvenes para que hagan suya la fe, conozcan su Biblia y vivan para Jesús en su escuela.",
+  "body": "Los jóvenes de preparatoria están listos para algo más que entretenimiento. Están listos para abrir la Biblia, enfrentar preguntas difíciles y servir. Nuestra reunión del domingo por la noche incluye alabanza, enseñanza versículo por versículo y grupos pequeños dirigidos por adultos capacitados.",
+  "contact": {
+    "name": "Pastor de preparatoria",
+    "role": "Nombre pendiente",
+    "email": "jovenes@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Domingos",
+      "when": "6:00 – 8:00 p. m.",
+      "where": "Centro juvenil"
+    }
+  ]
+}

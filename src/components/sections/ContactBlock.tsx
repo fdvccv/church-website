@@ -2,7 +2,7 @@ import type { Contact } from "@/lib/schemas";
 import { Icon } from "@/components/ui/Icon";
 import { telHref } from "@/lib/utils";
 
-export function ContactBlock({ contact, title = "Contact" }: { contact: Contact; title?: string }) {
+export function ContactBlock({ contact, title = "Contacto" }: { contact: Contact; title?: string }) {
   if (!contact.name && !contact.email && !contact.phone) return null;
   return (
     <div className="rounded-md border border-line bg-white p-5">

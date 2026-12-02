@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "requirements": [
+    "Ser miembro desde hace 1 año o más",
+    "Acuerdo de confidencialidad"
+  ],
+  "contact": {
+    "name": "Oficina de la iglesia",
+    "role": "",
+    "email": "hola@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "equipo-de-oracion",
+  "name": "Equipo de oración",
+  "area": "Cuidado",
+  "image": "/images/prayer-hands.jpg",
+  "imageAlt": "Manos descansando juntas",
+  "summary": "Ora con las personas después de los servicios y por las peticiones recibidas en línea.",
+  "body": "Los miembros del equipo de oración están disponibles al frente después de cada servicio para orar con quien lo pida. Otros oran por las peticiones confidenciales que se reciben cada semana.",
+  "schedule": "Un domingo al mes o cada semana desde casa"
+}

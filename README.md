@@ -1,8 +1,10 @@
-# Church Website: Next.js + Decap CMS
+# Fuente de Vida: sitio web de la iglesia (Next.js + Decap CMS)
+
+> **Language:** the public site, its URLs (`/ministerios`, `/medios/ensenanzas`, `/eventos`…), forms, dates and the `/admin` editor are in **Spanish**. Old English URLs redirect permanently to their Spanish equivalents (`next.config.ts`). These developer docs remain in English.
 
 A complete, production-ready church website. It welcomes visitors, publishes Bible teaching, promotes events, organises ministries, recruits volunteers, showcases missions and connects people to giving. Church staff edit the content in a browser at `/admin`, with no code required.
 
-> **Demo content.** The site ships as "Grace Valley Chapel", a placeholder church. Names, addresses, phone numbers (555‑01xx) and emails (example.org) are fictional. A banner says so on every page until `isPlaceholder` is switched off. See [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md).
+> **Demo content.** The site ships branded as **Fuente de Vida** with placeholder details. Names, addresses, phone numbers (555‑01xx) and emails (example.org) are fictional. A banner says so on every page until `isPlaceholder` is switched off. See [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md).
 
 **Live test site:** https://church-website-fdvccv.netlify.app (Netlify, public). Form submissions on the test site are stored privately in Netlify Blobs (Netlify dashboard → site → Blobs → `form-submissions`).
 

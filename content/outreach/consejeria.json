@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "",
+  "howToHelp": [],
+  "externalUrl": "",
+  "slug": "consejeria",
+  "kind": "support",
+  "title": "Consejería bíblica y referencias",
+  "image": "/images/bible-study.jpg",
+  "imageAlt": "Una persona leyendo una Biblia abierta",
+  "summary": "Cuidado pastoral a corto plazo y referencias a consejeros cristianos de confianza.",
+  "body": "Nuestros pastores ofrecen consejería bíblica a corto plazo y pueden referirte a consejeros cristianos con licencia en la zona. Comunícate con la oficina para pedir una cita.\n\n**Si estás en crisis, llama o envía un mensaje de texto al 988** (Línea de Prevención del Suicidio y Crisis, con atención en español) o llama al 911.",
+  "contact": {
+    "name": "Oficina de la iglesia",
+    "role": "",
+    "email": "hola@example.org",
+    "phone": "(555) 010-0100"
+  }
+}

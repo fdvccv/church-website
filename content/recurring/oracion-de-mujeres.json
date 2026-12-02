@@ -1,0 +1,20 @@
+{
+  "status": "published",
+  "slug": "oracion-de-mujeres",
+  "title": "Equipo de oración de mujeres",
+  "ministry": "Ministerio de mujeres",
+  "image": "/images/women.jpg",
+  "imageAlt": "Un grupo de mujeres riendo juntas al aire libre",
+  "recurrence": {
+    "frequency": "monthly",
+    "weekday": "Monday",
+    "weeks": [
+      1,
+      3
+    ]
+  },
+  "startTime": "10:00",
+  "endTime": "12:00",
+  "location": "Salón 206",
+  "summary": "Mujeres intercediendo por la iglesia y por las peticiones de oración recibidas."
+}

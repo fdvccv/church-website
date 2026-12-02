@@ -4,11 +4,11 @@ import { getAllEvents, getAllSeries, getMinistries, getServingOpportunities, get
 export const revalidate = 3600;
 
 const staticPaths = [
-  "/", "/im-new", "/about", "/about/beliefs", "/about/leadership", "/about/staff", "/about/church-information", "/contact", "/prayer",
-  "/ministries", "/media", "/media/latest", "/media/teachings", "/media/live", "/media/worship", "/media/resources",
-  "/events", "/events/recurring", "/events/calendar", "/community", "/community/support", "/community/resources",
-  "/serve", "/serve/apply", "/missions", "/missions/local-outreach", "/missions/compassion", "/missions/international",
-  "/give", "/privacy", "/terms", "/accessibility",
+  "/", "/soy-nuevo", "/nosotros", "/nosotros/creencias", "/nosotros/liderazgo", "/nosotros/equipo", "/nosotros/informacion", "/contacto", "/oracion",
+  "/ministerios", "/medios", "/medios/ultima-ensenanza", "/medios/ensenanzas", "/medios/en-vivo", "/medios/alabanza", "/medios/recursos",
+  "/eventos", "/eventos/recurrentes", "/eventos/calendario", "/comunidad", "/comunidad/apoyo", "/comunidad/recursos",
+  "/servir", "/servir/solicitud", "/misiones", "/misiones/alcance-local", "/misiones/compasion", "/misiones/internacional",
+  "/ofrendar", "/privacidad", "/terminos", "/accesibilidad",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -17,10 +17,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const u = (p: string) => new URL(p, base).toString();
   return [
     ...staticPaths.map((p) => ({ url: u(p), changeFrequency: "weekly" as const, priority: p === "/" ? 1 : 0.7 })),
-    ...ministries.map((m) => ({ url: u(`/ministries/${m.slug}`), priority: 0.7 })),
-    ...teachings.map((t) => ({ url: u(`/media/teachings/${t.slug}`), lastModified: t.date, priority: 0.6 })),
-    ...series.map((s) => ({ url: u(`/media/series/${s.slug}`), priority: 0.5 })),
-    ...events.map((e) => ({ url: u(`/events/${e.slug}`), priority: 0.6 })),
-    ...serving.map((s) => ({ url: u(`/serve/${s.slug}`), priority: 0.5 })),
+    ...ministries.map((m) => ({ url: u(`/ministerios/${m.slug}`), priority: 0.7 })),
+    ...teachings.map((t) => ({ url: u(`/medios/ensenanzas/${t.slug}`), lastModified: t.date, priority: 0.6 })),
+    ...series.map((s) => ({ url: u(`/medios/series/${s.slug}`), priority: 0.5 })),
+    ...events.map((e) => ({ url: u(`/eventos/${e.slug}`), priority: 0.6 })),
+    ...serving.map((s) => ({ url: u(`/servir/${s.slug}`), priority: 0.5 })),
   ];
 }

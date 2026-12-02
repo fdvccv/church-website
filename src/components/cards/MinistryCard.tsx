@@ -12,13 +12,13 @@ export function MinistryCard({ ministry, headingLevel = "h3" }: { ministry: Mini
       </div>
       <p className="eyebrow mt-5 text-[0.72rem]!">{ministry.audience}</p>
       <H className="mt-1.5 text-h3 text-ink">
-        <Link href={`/ministries/${ministry.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-focus-within:underline underline-offset-4">
+        <Link href={`/ministerios/${ministry.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-focus-within:underline underline-offset-4">
           {ministry.name}
         </Link>
       </H>
       <p className="mt-2 text-stone">{ministry.summary}</p>
       <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-accent-ink group-hover:text-ink" aria-hidden="true">
-        Learn more <Icon name="arrow-right" size={17} className="transition-transform group-hover:translate-x-0.5" />
+        Conocer más <Icon name="arrow-right" size={17} className="transition-transform group-hover:translate-x-0.5" />
       </span>
     </article>
   );

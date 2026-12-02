@@ -1,0 +1,21 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "Lunes, 7:00 p. m., salones 104 y 105",
+  "howToHelp": [],
+  "externalUrl": "",
+  "slug": "ministerio-de-restauracion",
+  "kind": "support",
+  "title": "Ministerio de restauración",
+  "image": "/images/notes.jpg",
+  "imageAlt": "Una persona escribiendo en un cuaderno",
+  "summary": "Apoyo centrado en Cristo para encontrar libertad de adicciones y hábitos que controlan la vida.",
+  "body": "Un grupo semanal de restauración para hombres y mujeres, basado en la Escritura, la rendición de cuentas honesta y la esperanza del evangelio. Confidencial y abierto a cualquier persona.",
+  "contact": {
+    "name": "Ministerio de cuidado",
+    "role": "",
+    "email": "cuidado@example.org",
+    "phone": ""
+  }
+}

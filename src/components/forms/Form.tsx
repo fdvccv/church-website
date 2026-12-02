@@ -84,9 +84,9 @@ export function Form({ def, extra = {}, privacyNote }: { def: FormDef; extra?: R
         setStatus({ kind: "idle" });
         return showErrors(json.fieldErrors);
       }
-      setStatus({ kind: "error", message: json.error ?? "Something went wrong. Please try again." });
+      setStatus({ kind: "error", message: json.error ?? "Algo salió mal. Inténtalo de nuevo." });
     } catch {
-      setStatus({ kind: "error", message: "We couldn't reach the server. Check your connection and try again." });
+      setStatus({ kind: "error", message: "No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo." });
     }
   }
 
@@ -96,7 +96,7 @@ export function Form({ def, extra = {}, privacyNote }: { def: FormDef; extra?: R
         <Icon name="check" size={28} className="mb-3 text-success" />
         <h3 className="font-display text-h3 text-ink">{def.successTitle}</h3>
         <p className="mt-2 text-ink/80">{def.successMessage}</p>
-        <p className="mt-4 text-sm text-stone">Reference: <span className="tabular font-semibold text-ink">{status.reference}</span></p>
+        <p className="mt-4 text-sm text-stone">Número de referencia: <span className="tabular font-semibold text-ink">{status.reference}</span></p>
       </div>
     );
   }
@@ -107,12 +107,12 @@ export function Form({ def, extra = {}, privacyNote }: { def: FormDef; extra?: R
     <form ref={formRef} noValidate onSubmit={onSubmit} aria-describedby={privacyNote ? `${uid}-privacy` : undefined} className="space-y-6">
       {errorList.length ? (
         <div ref={summaryRef} tabIndex={-1} role="alert" aria-labelledby={`${uid}-errsum`} className="rounded-md border-2 border-danger bg-danger-soft p-5 outline-none">
-          <h3 id={`${uid}-errsum`} className="font-sans text-base font-semibold text-danger">There {errorList.length === 1 ? "is a problem" : `are ${errorList.length} problems`} with your submission</h3>
+          <h3 id={`${uid}-errsum`} className="font-sans text-base font-semibold text-danger">{errorList.length === 1 ? "Hay un problema" : `Hay ${errorList.length} problemas`} con tu envío</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {errorList.map(([name, msg]) => (
               <li key={name}>
                 {errors[name] ? <a href={`#${fieldId(name)}`} className="text-danger underline underline-offset-2">{errors[name]}</a> : <span className="text-stone line-through">{msg}</span>}
-                {!errors[name] ? <span className="sr-only"> (fixed)</span> : null}
+                {!errors[name] ? <span className="sr-only"> (corregido)</span> : null}
               </li>
             ))}
           </ul>
@@ -127,7 +127,7 @@ export function Form({ def, extra = {}, privacyNote }: { def: FormDef; extra?: R
 
       {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${uid}-website`}>Leave this field empty</label>
+        <label htmlFor={`${uid}-website`}>Deja este campo vacío</label>
         <input id={`${uid}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
@@ -146,12 +146,12 @@ export function Form({ def, extra = {}, privacyNote }: { def: FormDef; extra?: R
       ) : null}
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <Button type="submit" size="lg" disabled={status.kind === "submitting"} aria-disabled={status.kind === "submitting"}>
-          {status.kind === "submitting" ? "Sending…" : def.submitLabel}
+        <Button type="submit" size="lg" className="sm:shrink-0 sm:whitespace-nowrap" disabled={status.kind === "submitting"} aria-disabled={status.kind === "submitting"}>
+          {status.kind === "submitting" ? "Enviando…" : def.submitLabel}
         </Button>
         {privacyNote ? <p id={`${uid}-privacy`} className="text-sm text-stone">{privacyNote}</p> : null}
       </div>
-      <p className="sr-only" role="status" aria-live="polite">{status.kind === "submitting" ? "Sending your submission" : ""}</p>
+      <p className="sr-only" role="status" aria-live="polite">{status.kind === "submitting" ? "Enviando tu formulario" : ""}</p>
     </form>
   );
 }
@@ -170,7 +170,7 @@ function Field({ f, id, error, onBlur }: { f: FieldDef; id: string; error?: stri
     <span className="mb-1.5 block font-medium text-ink">
       {f.label}
       {f.required ? <span className="text-danger" aria-hidden="true"> *</span> : null}
-      {f.required ? <span className="sr-only"> (required)</span> : null}
+      {f.required ? <span className="sr-only"> (obligatorio)</span> : null}
     </span>
   );
   const hint = f.hint ? <span id={hintId} className="mt-1.5 block text-sm text-stone">{f.hint}</span> : null;
@@ -186,7 +186,7 @@ function Field({ f, id, error, onBlur }: { f: FieldDef; id: string; error?: stri
         <div className="flex items-start gap-3">
           <input id={id} name={f.name} type="checkbox" aria-invalid={!!error} aria-describedby={describedBy} onChange={onBlur}
             className="mt-1 h-5 w-5 shrink-0 accent-ink" />
-          <label htmlFor={id} className="text-ink">{f.label}{f.required ? <span className="sr-only"> (required)</span> : null}</label>
+          <label htmlFor={id} className="text-ink">{f.label}{f.required ? <span className="sr-only"> (obligatorio)</span> : null}</label>
         </div>
         {err}
       </div>
@@ -196,7 +196,7 @@ function Field({ f, id, error, onBlur }: { f: FieldDef; id: string; error?: stri
   if (f.type === "radio") {
     return (
       <fieldset className={cn(wrap, "sm:col-span-2")} aria-describedby={describedBy} id={id} tabIndex={-1}>
-        <legend className="mb-2 font-medium text-ink">{f.label}{f.required ? <span className="sr-only"> (required)</span> : null}</legend>
+        <legend className="mb-2 font-medium text-ink">{f.label}{f.required ? <span className="sr-only"> (obligatorio)</span> : null}</legend>
         <div className="space-y-2">
           {f.options?.map((o) => (
             <label key={o.value} className="flex items-center gap-3 text-ink">
@@ -221,7 +221,7 @@ function Field({ f, id, error, onBlur }: { f: FieldDef; id: string; error?: stri
         <select id={id} name={f.name} aria-invalid={!!error} aria-describedby={describedBy} required={f.required} onBlur={onBlur} onChange={onBlur}
           className={cn(inputBase, border, "h-12 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2359616b%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:18px] bg-[right_0.9rem_center] bg-no-repeat pr-10")}
           defaultValue={f.defaultValue ?? ""}>
-          <option value="" disabled>Select…</option>
+          <option value="" disabled>Selecciona…</option>
           {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       ) : (

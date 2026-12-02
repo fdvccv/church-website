@@ -1,28 +1,28 @@
 {
   "items": [
     {
-      "q": "Is online giving secure?",
-      "a": "Yes. Online gifts are processed by our giving provider on their secure, encrypted platform. Card and bank details are entered on the provider's site and are never stored on this website."
+      "q": "¿Es seguro ofrendar en línea?",
+      "a": "Sí. Las ofrendas en línea se procesan en la plataforma segura y cifrada de nuestro proveedor de ofrendas. Los datos de tu tarjeta o cuenta se ingresan en el sitio del proveedor y nunca se guardan en este sitio web."
     },
     {
-      "q": "What other ways can I give?",
-      "a": "You can give during any service using the offering boxes near each entrance, mail a check to the church office, or set up recurring giving online."
+      "q": "¿De qué otras formas puedo ofrendar?",
+      "a": "Puedes ofrendar en cualquier servicio usando las cajas de ofrenda junto a cada entrada, enviar un cheque por correo a la oficina o programar ofrendas recurrentes en línea."
     },
     {
-      "q": "Can I give to a specific ministry?",
-      "a": "Yes. When giving online, choose a fund such as Missions or Benevolence. If giving by check, write the fund in the memo line."
+      "q": "¿Puedo ofrendar para un ministerio específico?",
+      "a": "Sí. Al ofrendar en línea, elige un fondo como Misiones o Benevolencia. Si ofrendas con cheque, escribe el fondo en la línea de concepto."
     },
     {
-      "q": "How do I get a giving statement?",
-      "a": "Annual statements are emailed in January. To request one at any time, contact the church office and we'll send it to you."
+      "q": "¿Cómo obtengo un comprobante de mis ofrendas?",
+      "a": "Los comprobantes anuales se envían por correo electrónico en enero. Para pedir uno en cualquier momento, comunícate con la oficina y te lo enviaremos."
     },
     {
-      "q": "What's the difference between tithes and offerings?",
-      "a": "A tithe traditionally refers to giving a tenth of one's income. An offering is anything given beyond that, often for a specific need. Above all, Scripture calls us to give cheerfully and in faith."
+      "q": "¿Cuál es la diferencia entre diezmos y ofrendas?",
+      "a": "El diezmo tradicionalmente es dar la décima parte de los ingresos. La ofrenda es lo que se da además del diezmo, muchas veces para una necesidad específica. Sobre todo, la Escritura nos llama a dar con alegría y con fe."
     },
     {
-      "q": "How are gifts used?",
-      "a": "Gifts support the ongoing work of the church: Bible teaching and media, children's and student ministries, care for people in crisis, facilities, and missionaries we support. The church's annual budget is approved by its leadership."
+      "q": "¿En qué se usan las ofrendas?",
+      "a": "Las ofrendas sostienen la obra de la iglesia: enseñanza bíblica y medios, ministerios de niños y jóvenes, ayuda a personas en crisis, instalaciones y los misioneros que apoyamos. El presupuesto anual lo aprueba el liderazgo de la iglesia."
     }
   ]
 }

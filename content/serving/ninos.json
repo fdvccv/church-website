@@ -1,0 +1,23 @@
+{
+  "status": "published",
+  "requirements": [
+    "18 años o más (jóvenes de 14 en adelante pueden servir junto a un adulto)",
+    "Verificación de antecedentes",
+    "Entrevista con el equipo del ministerio de niños",
+    "Capacitación en protección infantil"
+  ],
+  "contact": {
+    "name": "Oficina de la iglesia",
+    "role": "",
+    "email": "hola@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "ninos",
+  "name": "Equipos del ministerio de niños",
+  "area": "Niños",
+  "image": "/images/kids-group.jpg",
+  "imageAlt": "Un grupo de niños sonrientes",
+  "summary": "Enseña, dirige grupos pequeños o cuida a los bebés en la guardería. Ayuda a los niños a conocer y amar a Jesús.",
+  "body": "Sirve como maestro principal, líder de grupo pequeño, cuidador en la guardería o anfitrión en el registro. Se proporcionan capacitación y materiales.",
+  "schedule": "Dos servicios al mes, más capacitación trimestral"
+}

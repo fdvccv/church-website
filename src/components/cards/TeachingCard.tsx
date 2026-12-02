@@ -10,7 +10,7 @@ export function toCardData(t: Teaching, speakers: Speaker[], series: Series[]): 
   const s = series.find((x) => x.slug === t.series);
   return {
     ...t,
-    speakerName: speakers.find((x) => x.slug === t.speaker)?.name ?? "Guest",
+    speakerName: speakers.find((x) => x.slug === t.speaker)?.name ?? "Invitado",
     seriesTitle: s?.title ?? "",
     thumbnail: t.youtubeId ? `https://i.ytimg.com/vi/${t.youtubeId}/hqdefault.jpg` : (s?.image ?? "/images/bible-open.jpg"),
   };
@@ -34,7 +34,7 @@ export function TeachingCard({ teaching, headingLevel = "h3", priority = false }
       </div>
       <p className="mt-4 text-sm font-semibold text-accent-ink">{teaching.scripture.reference}</p>
       <H className="mt-1 font-display text-[1.35rem] leading-snug text-ink">
-        <Link href={`/media/teachings/${teaching.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-focus-within:underline underline-offset-4">
+        <Link href={`/medios/ensenanzas/${teaching.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-focus-within:underline underline-offset-4">
           {teaching.title}
         </Link>
       </H>
@@ -42,7 +42,7 @@ export function TeachingCard({ teaching, headingLevel = "h3", priority = false }
         {teaching.speakerName} · <time dateTime={teaching.date}>{formatDateShort(teaching.date)}</time>
       </p>
       <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink" aria-hidden="true">
-        <Icon name="play" size={13} /> Watch
+        <Icon name="play" size={13} /> Ver
       </span>
     </article>
   );

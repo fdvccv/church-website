@@ -22,38 +22,38 @@ async function resolveForm(id: FormId, body: Record<string, unknown>): Promise<{
   if (id === "event-registration") {
     const slug = typeof body.event === "string" ? body.event : "";
     const event = (await getUpcomingEvents()).find((e) => e.slug === slug);
-    if (!event || event.registration.type !== "form") return { error: "Registration for this event is closed or unavailable." };
-    return { def: eventRegistrationForm(), context: { Event: `${event.title} (${event.startDate})` } };
+    if (!event || event.registration.type !== "form") return { error: "La inscripción para este evento está cerrada o no está disponible." };
+    return { def: eventRegistrationForm(), context: { Evento: `${event.title} (${event.startDate})` } };
   }
   return { def: forms[id], context: {} };
 }
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ form: string }> }) {
   const { form } = await params;
-  if (!(FORM_IDS as readonly string[]).includes(form)) return fail(404, "Unknown form.");
+  if (!(FORM_IDS as readonly string[]).includes(form)) return fail(404, "Formulario desconocido.");
 
   // Same-origin check: browsers always send Origin on POST.
   const origin = req.headers.get("origin");
-  if (origin && new URL(origin).host !== req.headers.get("host")) return fail(403, "Cross-site submissions are not allowed.");
+  if (origin && new URL(origin).host !== req.headers.get("host")) return fail(403, "No se permiten envíos desde otros sitios.");
 
-  if (!req.headers.get("content-type")?.includes("application/json")) return fail(415, "Submissions must be JSON.");
+  if (!req.headers.get("content-type")?.includes("application/json")) return fail(415, "El envío debe ser JSON.");
   const raw = await req.text();
-  if (raw.length > MAX_BODY_BYTES) return fail(413, "This submission is too large.");
+  if (raw.length > MAX_BODY_BYTES) return fail(413, "Este envío es demasiado grande.");
 
   let body: Record<string, unknown>;
   try {
     body = JSON.parse(raw);
     if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error();
   } catch {
-    return fail(400, "We couldn't read that submission.");
+    return fail(400, "No pudimos leer ese envío.");
   }
 
   const ip = (req.headers.get("x-forwarded-for")?.split(",")[0] ?? req.headers.get("x-real-ip") ?? "unknown").trim();
   const limit = rateLimit(`${form}:${ip}`);
-  if (!limit.ok) return fail(429, "Too many submissions. Please wait a few minutes and try again.", {}, { "Retry-After": String(limit.retryAfter) });
+  if (!limit.ok) return fail(429, "Demasiados envíos. Espera unos minutos e inténtalo de nuevo.", {}, { "Retry-After": String(limit.retryAfter) });
 
-  if (spamReason(body)) return fail(422, "Your submission couldn't be verified. Please wait a moment and try again.");
-  if (!(await verifyTurnstile(body["cf-turnstile-response"], ip))) return fail(422, "Please complete the verification check and try again.");
+  if (spamReason(body)) return fail(422, "No pudimos verificar tu envío. Espera un momento e inténtalo de nuevo.");
+  if (!(await verifyTurnstile(body["cf-turnstile-response"], ip))) return fail(422, "Completa la verificación e inténtalo de nuevo.");
 
   const resolved = await resolveForm(form as FormId, body);
   if ("error" in resolved) return fail(409, resolved.error);
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ for
       const key = String(issue.path[0] ?? "");
       if (key && !fieldErrors[key]) fieldErrors[key] = issue.message;
     }
-    return fail(400, "Please correct the highlighted fields.", { fieldErrors });
+    return fail(400, "Corrige los campos marcados.", { fieldErrors });
   }
 
   const reference = newReference(def.id);
@@ -79,15 +79,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ for
     // Log the failure without the submitted content (it may be sensitive).
     console.error(`[forms] delivery failed for ${def.id} ${reference}: ${(err as Error).message}`);
     if (err instanceof NotConfiguredError) {
-      return fail(503, `This form isn't connected yet. Please email ${site.email} or call ${site.phone} instead.`);
+      return fail(503, `Este formulario aún no está conectado. Escríbenos a ${site.email} o llámanos al ${site.phone}.`);
     }
-    if (err instanceof DeliveryError) return fail(502, `We couldn't deliver your message just now. Please try again, or email ${site.email}.`);
-    return fail(500, `Something went wrong. Please try again, or email ${site.email}.`);
+    if (err instanceof DeliveryError) return fail(502, `No pudimos entregar tu mensaje en este momento. Inténtalo de nuevo o escríbenos a ${site.email}.`);
+    return fail(500, `Algo salió mal. Inténtalo de nuevo o escríbenos a ${site.email}.`);
   }
 
   return NextResponse.json({ ok: true, reference });
 }
 
 export function GET() {
-  return fail(405, "Method not allowed.", {}, { Allow: "POST" });
+  return fail(405, "Método no permitido.", {}, { Allow: "POST" });
 }

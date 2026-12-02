@@ -1,0 +1,24 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "",
+  "howToHelp": [
+    "Inscríbete para preparar una comida",
+    "Avísanos de una familia que lo necesite"
+  ],
+  "externalUrl": "",
+  "slug": "comidas-para-familias",
+  "kind": "compassion",
+  "title": "Cadena de comidas",
+  "image": "/images/dinner.jpg",
+  "imageAlt": "Amigos reunidos para cenar",
+  "summary": "Comida casera para familias después de un nacimiento, una cirugía o una pérdida.",
+  "body": "Cuando una familia de la iglesia recibe a un bebé, se recupera de una cirugía o atraviesa un duelo, el equipo de la cadena de comidas les lleva comida casera durante una o dos semanas.",
+  "contact": {
+    "name": "Ministerio de compasión",
+    "role": "",
+    "email": "cuidado@example.org",
+    "phone": ""
+  }
+}

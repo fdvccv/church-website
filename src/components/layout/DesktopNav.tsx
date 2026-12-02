@@ -52,7 +52,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <nav ref={navRef} aria-label="Main" className="hidden lg:block">
+    <nav ref={navRef} aria-label="Principal" className="hidden xl:block">
       <ul className="flex items-center gap-0.5 xl:gap-1">
         {items.map((item, i) => {
           const panelId = `nav-panel-${i}`;
@@ -81,7 +81,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
                     onClick={() => setOpen(expanded ? null : i)}
                     className="grid h-8 w-7 place-items-center rounded-sm text-stone hover:text-ink"
                   >
-                    <span className="sr-only">{`${item.label} submenu`}</span>
+                    <span className="sr-only">{`Submenú de ${item.label}`}</span>
                     <Icon name="chevron-down" size={16} className={cn("transition-transform duration-200", expanded && "rotate-180")} />
                   </button>
                 ) : null}
@@ -119,7 +119,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
                       {wide ? (
                         <div className="col-span-4 border-t border-line pt-4">
                           <Link href={item.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink hover:text-ink">
-                            {item.overview ?? `All ${item.label}`} <Icon name="arrow-right" size={15} />
+                            {item.overview ?? `Todo en ${item.label}`} <Icon name="arrow-right" size={15} />
                           </Link>
                         </div>
                       ) : null}

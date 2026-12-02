@@ -19,7 +19,7 @@ const marked = new Marked({
       const safe = /^(https?:|mailto:|tel:|\/|#)/i.test(href) ? href : "#";
       const external = /^https?:/i.test(safe);
       const t = title ? ` title="${escape(title)}"` : "";
-      return `<a href="${escape(safe)}"${t}${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${text}${external ? '<span class="sr-only"> (opens in a new tab)</span>' : ""}</a>`;
+      return `<a href="${escape(safe)}"${t}${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${text}${external ? '<span class="sr-only"> (se abre en una pestaña nueva)</span>' : ""}</a>`;
     },
   },
 });

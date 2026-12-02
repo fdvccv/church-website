@@ -10,8 +10,8 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
   return (
     <div className="container-page section-pad max-w-2xl">
-      <ErrorState title="Something went wrong loading this page" action={<div className="flex justify-center gap-3"><Button onClick={reset}>Try again</Button><ButtonLink href="/" variant="secondary">Go home</ButtonLink></div>}>
-        Please try again. If the problem continues, contact the church office.
+      <ErrorState title="Algo salió mal al cargar esta página" action={<div className="flex justify-center gap-3"><Button onClick={reset}>Intentar de nuevo</Button><ButtonLink href="/" variant="secondary">Ir al inicio</ButtonLink></div>}>
+        Inténtalo de nuevo. Si el problema continúa, comunícate con la oficina de la iglesia.
       </ErrorState>
     </div>
   );

@@ -30,7 +30,7 @@ const check = (name, ok, detail = "") => {
 const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
 const site = /<loc>(https?:\/\/[^/]+)/.exec(sitemap)?.[1] ?? "";
 const pages = [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(site, "")))];
-pages.push("/search?q=prayer", "/events/calendar?month=2027-01");
+pages.push("/buscar?q=prayer", "/eventos/calendario?month=2027-01");
 
 // Behind an HTTPS proxy (e.g. CI or a sandbox), route the browser through it for remote targets.
 const remote = !/localhost|127\.0\.0\.1/.test(BASE);
@@ -72,6 +72,7 @@ for (const p of pages) {
   if (info.emptyButtons) fails.push(`${p} has ${info.emptyButtons} controls without an accessible name`);
   if (!info.description || !info.canonical) fails.push(`${p} missing description/canonical`);
 
+  await page.evaluate(() => window.scrollTo(0, 0));
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   for (const v of axe.violations) results.axe.push({ path: p, id: v.id, impact: v.impact, nodes: v.nodes.length, sample: v.nodes[0]?.target?.join(" ") });
 }
@@ -108,108 +109,108 @@ check(`No horizontal overflow at ${WIDTHS.join("/")}px`, results.overflow.length
 
 // 4) Desktop navigation keyboard behaviour
 await page.goto(BASE + "/", { waitUntil: "load" });
-const toggle = page.getByRole("button", { name: "Ministries submenu" });
+const toggle = page.getByRole("button", { name: "Submenú de Ministerios" });
 await toggle.focus();
 await page.keyboard.press("Enter");
 check("Dropdown opens with keyboard", await toggle.getAttribute("aria-expanded") === "true" && await page.locator("#nav-panel-1").isVisible());
 await page.keyboard.press("Escape");
 check("Escape closes dropdown and returns focus", await toggle.getAttribute("aria-expanded") === "false" && await toggle.evaluate((el) => el === document.activeElement));
-await page.getByRole("button", { name: "Media submenu" }).click();
-await page.getByRole("link", { name: /Teaching Library Search every teaching/ }).click();
-await page.waitForURL("**/media/teachings");
-check("Dropdown link navigates", page.url().endsWith("/media/teachings"));
+await page.getByRole("button", { name: "Submenú de Medios" }).click();
+await page.getByRole("link", { name: /Biblioteca de enseñanzas Busca cualquier enseñanza/ }).click();
+await page.waitForURL("**/medios/ensenanzas");
+check("Dropdown link navigates", page.url().endsWith("/medios/ensenanzas"));
 
 // 5) Skip link
-await page.goto(BASE + "/about", { waitUntil: "load" });
+await page.goto(BASE + "/nosotros", { waitUntil: "load" });
 await page.keyboard.press("Tab");
 const skip = await page.evaluate(() => document.activeElement?.textContent);
-check("First Tab focuses the skip link", skip?.includes("Skip to main content") ?? false);
+check("First Tab focuses the skip link", skip?.includes("Saltar al contenido principal") ?? false);
 
 // 6) Mobile navigation drawer
 const m = await browser.newPage({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: !!proxyServer });
 await m.goto(BASE + "/", { waitUntil: "load" });
-await m.getByRole("button", { name: "Open menu" }).click();
+await m.getByRole("button", { name: "Abrir menú" }).click();
 const dialogOpen = await m.evaluate(() => document.querySelector("dialog")?.open);
-await m.getByRole("button", { name: "Events submenu" }).click();
-await m.getByRole("link", { name: "Event Calendar" }).click();
-await m.waitForURL("**/events/calendar");
-check("Mobile drawer opens, expands and navigates", dialogOpen === true && m.url().endsWith("/events/calendar"));
+await m.getByRole("button", { name: "Submenú de Eventos" }).click();
+await m.locator("dialog").getByRole("link", { name: "Calendario", exact: true }).click();
+await m.waitForURL("**/eventos/calendario");
+check("Mobile drawer opens, expands and navigates", dialogOpen === true && m.url().endsWith("/eventos/calendario"));
 check("Mobile calendar uses agenda view", await m.locator("table").isHidden() && (await m.locator("ol li h3").count()) > 0);
 await m.close();
 
 // 7) Teaching library filters + URL state
-await page.goto(BASE + "/media/teachings", { waitUntil: "load" });
-await page.selectOption("#f-series", "psalms");
+await page.goto(BASE + "/medios/ensenanzas", { waitUntil: "load" });
+await page.selectOption("#f-series", "salmos");
 await page.waitForTimeout(200);
 const psalmCount = await page.locator("main ul li article").count();
 check("Series filter narrows results", psalmCount === 3, `${psalmCount} cards`);
-check("Filters are reflected in the URL", page.url().includes("series=psalms"));
+check("Filters are reflected in the URL", page.url().includes("series=salmos"));
 await page.fill("#f-q", "zzzz-nothing");
-check("Empty state shows when nothing matches", await page.getByText("No teachings match these filters").isVisible());
-await page.goto(BASE + "/media/teachings?topic=Prayer", { waitUntil: "load" });
-check("Library restores filters from URL", (await page.inputValue("#f-topic")) === "Prayer");
+check("Empty state shows when nothing matches", await page.getByText("Ninguna enseñanza coincide con estos filtros").isVisible());
+await page.goto(BASE + "/medios/ensenanzas?topic=Oraci%C3%B3n", { waitUntil: "load" });
+check("Library restores filters from URL", (await page.inputValue("#f-topic")) === "Oración");
 
 // 8) Ministry directory search
-await page.goto(BASE + "/ministries", { waitUntil: "load" });
-await page.fill("#ministry-search", "ASL");
-check("Ministry search finds Deaf Ministry", (await page.locator("main article").count()) === 1 && await page.getByRole("link", { name: "Deaf Ministry" }).isVisible());
+await page.goto(BASE + "/ministerios", { waitUntil: "load" });
+await page.fill("#ministry-search", "señas");
+check("Ministry search finds Deaf Ministry", (await page.locator("main article").count()) === 1 && await page.getByRole("link", { name: "Ministerio de sordos" }).isVisible());
 
 // 9) Events: expiry, filters, detail
-const eventsHtml = await (await fetch(BASE + "/events")).text();
-check("Expired events are not listed as upcoming", !eventsHtml.includes("Fall Harvest Festival"));
-const pastHtml = await (await fetch(BASE + "/events/fall-harvest-festival-2026")).text();
-check("Past event page says it has ended and hides registration", pastHtml.includes("This event has ended"));
-await page.goto(BASE + "/events", { waitUntil: "load" });
-await page.selectOption("#ev-cat", "Kids");
+const eventsHtml = await (await fetch(BASE + "/eventos")).text();
+check("Expired events are not listed as upcoming", !eventsHtml.includes("Festival de otoño"));
+const pastHtml = await (await fetch(BASE + "/eventos/festival-de-otono-2026")).text();
+check("Past event page says it has ended and hides registration", pastHtml.includes("Este evento ya terminó"));
+await page.goto(BASE + "/eventos", { waitUntil: "load" });
+await page.selectOption("#ev-cat", "Niños");
 check("Event category filter works", (await page.locator("main ul.grid li").count()) === 1);
-const scheduledTeaching = await fetch(BASE + "/media/teachings/advent-isaiah-9");
+const scheduledTeaching = await fetch(BASE + "/medios/ensenanzas/adviento-isaias-9");
 check("Future-dated teaching is hidden until its date", scheduledTeaching.status === 404);
 
 // 10) Site search
-await page.goto(BASE + "/search?q=romans", { waitUntil: "load" });
+await page.goto(BASE + "/buscar?q=romanos", { waitUntil: "load" });
 check("Site search returns results", (await page.locator("main ol li").count()) >= 4);
 
 // 11) Honest integration states
-const live = await (await fetch(BASE + "/media/live")).text();
-check("Live page shows not-configured state (no fake stream)", live.includes("Live streaming isn") && !live.includes("youtube-nocookie.com/embed/live_stream"));
-const give = await (await fetch(BASE + "/give")).text();
-check("Give page has no fake payment form", !/name="(card|cvc|cvv|cardNumber)"/i.test(give) && give.includes("Online giving is being set up"));
+const live = await (await fetch(BASE + "/medios/en-vivo")).text();
+check("Live page shows not-configured state (no fake stream)", live.includes("La transmisión en vivo aún no está conectada") && !live.includes("youtube-nocookie.com/embed/live_stream"));
+const give = await (await fetch(BASE + "/ofrendar")).text();
+check("Give page has no fake payment form", !/name="(card|cvc|cvv|cardNumber)"/i.test(give) && give.includes("La ofrenda en línea se está configurando"));
 
 // 12) Forms through the UI
-await page.goto(BASE + "/contact", { waitUntil: "load" });
-const form = page.locator("main form").filter({ has: page.getByRole("button", { name: "Send message" }) });
-await form.getByRole("button", { name: "Send message" }).click();
-const summary = page.getByRole("alert").filter({ hasText: "problems with your submission" });
+await page.goto(BASE + "/contacto", { waitUntil: "load" });
+const form = page.locator("main form").filter({ has: page.getByRole("button", { name: "Enviar mensaje" }) });
+await form.getByRole("button", { name: "Enviar mensaje" }).click();
+const summary = page.getByRole("alert").filter({ hasText: "problemas con tu envío" });
 check("Empty submit shows an error summary that receives focus", await summary.isVisible() && await summary.evaluate((el) => el === document.activeElement));
 check("Invalid fields are marked aria-invalid", (await form.locator('[aria-invalid="true"]').count()) >= 4);
-await form.getByLabel("First name").fill("Test");
-await form.getByLabel("Last name").fill("Visitor");
-await form.getByLabel("Email").fill("not-an-email");
-await form.getByLabel("What's this about?").selectOption("general");
-await form.getByLabel("Message").fill("Automated end-to-end test message.");
-await form.getByRole("button", { name: "Send message" }).click();
-check("Client rejects an invalid email", await page.getByText("Enter a valid email address").first().isVisible());
-await form.getByLabel("Email").fill("visitor@example.com");
+await form.getByLabel(/^Nombre/).fill("Test");
+await form.getByLabel(/^Apellido/).fill("Visitor");
+await form.getByLabel(/^Correo electrónico/).fill("not-an-email");
+await form.getByLabel("¿Sobre qué es tu mensaje?").selectOption("general");
+await form.getByLabel(/^Mensaje/).fill("Mensaje automático de prueba.");
+await form.getByRole("button", { name: "Enviar mensaje" }).click();
+check("Client rejects an invalid email", await page.getByText("Escribe un correo válido").first().isVisible());
+await form.getByLabel(/^Correo electrónico/).fill("visitor@example.com");
 await page.waitForTimeout(2600); // the timing trap requires > 2.5 s on the form
-await form.getByRole("button", { name: "Send message" }).click();
-const ok = page.getByRole("heading", { name: "Message sent" });
+await form.getByRole("button", { name: "Enviar mensaje" }).click();
+const ok = page.getByRole("heading", { name: "Mensaje enviado" });
 await ok.waitFor({ timeout: 10000 }).catch(() => {});
 const ref = ((await page.getByText(/^CON-[0-9A-F]{8}$/).textContent().catch(() => "")) ?? "").trim();
 check("Contact form shows confirmation with a reference", (await ok.isVisible()) && ref.startsWith("CON-"), ref);
 const stored = fs.existsSync(path.join(STORAGE, "contact.jsonl")) ? fs.readFileSync(path.join(STORAGE, "contact.jsonl"), "utf8") : "";
 check("Submission actually reached the configured destination", ref !== "" && stored.includes(ref) && stored.includes("visitor@example.com"));
 
-await page.goto(BASE + "/events/womens-christmas-tea", { waitUntil: "load" });
+await page.goto(BASE + "/eventos/te-navideno-de-mujeres", { waitUntil: "load" });
 const reg = page.locator("#register form");
-await reg.getByLabel("First name").fill("Eve");
-await reg.getByLabel("Last name").fill("Tester");
-await reg.getByLabel("Email").fill("eve@example.com");
-await reg.getByLabel("Number attending").fill("2");
+await reg.getByLabel(/^Nombre/).fill("Eve");
+await reg.getByLabel(/^Apellido/).fill("Tester");
+await reg.getByLabel(/^Correo electrónico/).fill("eve@example.com");
+await reg.getByLabel("Número de asistentes").fill("2");
 await page.waitForTimeout(2600);
-await reg.getByRole("button", { name: "Complete registration" }).click();
-await page.getByText("You're registered!").waitFor({ timeout: 10000 }).catch(() => {});
+await reg.getByRole("button", { name: "Completar inscripción" }).click();
+await page.getByText("¡Ya estás inscrito!").waitFor({ timeout: 10000 }).catch(() => {});
 const regFile = fs.existsSync(path.join(STORAGE, "event-registration.jsonl")) ? fs.readFileSync(path.join(STORAGE, "event-registration.jsonl"), "utf8") : "";
-check("Event registration form delivers with event context", (await page.getByText("You're registered!").isVisible()) && regFile.includes("Women's Christmas Tea"));
+check("Event registration form delivers with event context", (await page.getByText("¡Ya estás inscrito!").isVisible()) && regFile.includes("Té navideño de mujeres"));
 
 // 13) API abuse cases
 const post = (form, body, headers = {}) => fetch(`${BASE}/api/forms/${form}`, { method: "POST", headers: { "Content-Type": "application/json", Origin: BASE, ...headers }, body: JSON.stringify(body) });
@@ -219,7 +220,7 @@ check("Instant (bot-speed) submissions are rejected", (await post("contact", { .
 check("Cross-origin submissions are rejected", (await post("contact", good, { Origin: "https://evil.example" })).status === 403);
 const bad = await post("contact", { ...good, email: "x" });
 check("Server validates fields independently of the browser", bad.status === 400 && (await bad.json()).fieldErrors?.email);
-check("Registration for a past event is refused", (await post("event-registration", { ...good, event: "fall-harvest-festival-2026", attendees: 1 })).status === 409);
+check("Registration for a past event is refused", (await post("event-registration", { ...good, event: "festival-de-otono-2026", attendees: 1 })).status === 409);
 check("Unknown forms 404", (await post("hack", good)).status === 404);
 check("GET on form endpoint is not allowed", (await fetch(`${BASE}/api/forms/contact`)).status === 405);
 let limited = false;
@@ -242,8 +243,9 @@ check("No server secret names in client bundles", leaked.length === 0, leaked.jo
 check("No console errors on any page", consoleErrors.length === 0, consoleErrors.slice(0, 5).join(" | "));
 
 } catch (err) {
-  fails.push(`Suite aborted: ${err.message.split("\n")[0]}`);
-  console.log(`✖ Suite aborted: ${err.message.split("\n")[0]}`);
+  const detail = err.message.split("\n").slice(0, 3).join(" ");
+  fails.push(`Suite aborted: ${detail}`);
+  console.log(`✖ Suite aborted: ${detail}`);
 }
 await browser.close();
 fs.mkdirSync("test-results", { recursive: true });

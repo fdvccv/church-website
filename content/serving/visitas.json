@@ -1,0 +1,22 @@
+{
+  "status": "published",
+  "requirements": [
+    "Ser miembro desde hace 1 año o más",
+    "Verificación de antecedentes",
+    "Capacitación en ministerio de cuidado"
+  ],
+  "contact": {
+    "name": "Oficina de la iglesia",
+    "role": "",
+    "email": "hola@example.org",
+    "phone": "(555) 010-0100"
+  },
+  "slug": "visitas",
+  "name": "Visitas y cuidado",
+  "area": "Cuidado",
+  "image": "/images/reach-hands.jpg",
+  "imageAlt": "Dos manos extendiéndose una hacia la otra",
+  "summary": "Visita a miembros de la iglesia en hospitales, residencias y hogares para llevarles ánimo y oración.",
+  "body": "Los equipos de visitas llevan la presencia de la iglesia a quienes no pueden acompañarnos los domingos.",
+  "schedule": "Flexible, visitas entre semana"
+}

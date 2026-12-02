@@ -1,0 +1,32 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [],
+  "slug": "sordos",
+  "order": 9,
+  "name": "Ministerio de sordos",
+  "group": "Idiomas y accesibilidad",
+  "audience": "Personas sordas y con pérdida auditiva",
+  "image": "/images/deaf.jpg",
+  "imageAlt": "Amigos en una animada conversación cara a cara",
+  "summary": "Servicios con interpretación en lenguaje de señas y una comunidad acogedora para amigos sordos y con pérdida auditiva.",
+  "body": "El primer servicio de cada domingo se interpreta en lenguaje de señas americano (ASL), con asientos reservados en la sección delantera izquierda del santuario para una buena visibilidad.\n\nTambién tenemos una convivencia mensual para amigos sordos y oyentes, y una clase introductoria de lenguaje de señas para quien quiera aprender.",
+  "contact": {
+    "name": "Ministerio de sordos",
+    "role": "Contacto pendiente",
+    "email": "sordos@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Servicio con interpretación ASL",
+      "when": "Domingos, 9:00 a. m.",
+      "where": "Santuario, sección delantera izquierda"
+    },
+    {
+      "label": "Clase de lenguaje de señas",
+      "when": "Lunes, 6:30 p. m. (otoño y primavera)",
+      "where": "Salón 103"
+    }
+  ]
+}

@@ -9,10 +9,10 @@ import { addDays } from "@/lib/dates";
 import type { ChurchEvent } from "@/lib/schemas";
 
 const RANGES = [
-  { value: "all", label: "Any date" },
-  { value: "7", label: "Next 7 days" },
-  { value: "30", label: "Next 30 days" },
-  { value: "90", label: "Next 3 months" },
+  { value: "all", label: "Cualquier fecha" },
+  { value: "7", label: "Próximos 7 días" },
+  { value: "30", label: "Próximos 30 días" },
+  { value: "90", label: "Próximos 3 meses" },
 ] as const;
 
 /** Search + category + date-range filtering for the upcoming events list. */
@@ -35,35 +35,35 @@ export function EventBrowser({ events, today }: { events: ChurchEvent[]; today: 
 
   return (
     <div>
-      <form role="search" aria-label="Filter events" onSubmit={(e) => e.preventDefault()} className="mb-10 grid gap-4 rounded-md border border-line bg-white p-5 md:grid-cols-[2fr_1fr_1fr]">
+      <form role="search" aria-label="Filtrar eventos" onSubmit={(e) => e.preventDefault()} className="mb-10 grid gap-4 rounded-md border border-line bg-white p-5 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <label htmlFor="ev-q" className="mb-1.5 block text-sm font-semibold">Search events</label>
+          <label htmlFor="ev-q" className="mb-1.5 block text-sm font-semibold">Buscar eventos</label>
           <div className="relative">
             <Icon name="search" size={18} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-stone" />
-            <input id="ev-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Christmas, retreat" className="h-11 w-full rounded-sm border border-line pr-3 pl-10 focus:border-ink focus:outline-none" />
+            <input id="ev-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="p. ej., Navidad, retiro" className="h-11 w-full rounded-sm border border-line pr-3 pl-10 focus:border-ink focus:outline-none" />
           </div>
         </div>
         <div>
-          <label htmlFor="ev-cat" className="mb-1.5 block text-sm font-semibold">Category</label>
+          <label htmlFor="ev-cat" className="mb-1.5 block text-sm font-semibold">Categoría</label>
           <select id="ev-cat" value={category} onChange={(e) => setCategory(e.target.value)} className="h-11 w-full rounded-sm border border-line bg-white px-3">
-            <option value="">All categories</option>
+            <option value="">Todas las categorías</option>
             {categories.map((c) => <option key={c}>{c}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="ev-range" className="mb-1.5 block text-sm font-semibold">When</label>
+          <label htmlFor="ev-range" className="mb-1.5 block text-sm font-semibold">Cuándo</label>
           <select id="ev-range" value={range} onChange={(e) => setRange(e.target.value)} className="h-11 w-full rounded-sm border border-line bg-white px-3">
             {RANGES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
           </select>
         </div>
       </form>
-      <p role="status" aria-live="polite" className="mb-6 text-sm text-stone">{results.length} upcoming {results.length === 1 ? "event" : "events"}</p>
+      <p role="status" aria-live="polite" className="mb-6 text-sm text-stone">{results.length} {results.length === 1 ? "evento próximo" : "eventos próximos"}</p>
       {results.length ? (
         <ul className="grid gap-6">
           {results.map((e) => <li key={e.slug}><EventCard event={e} layout="horizontal" headingLevel="h2" /></li>)}
         </ul>
       ) : (
-        <EmptyState title="No events match" action={<Button variant="secondary" onClick={reset}>Clear filters</Button>}>Try a different search or date range.</EmptyState>
+        <EmptyState title="Ningún evento coincide" action={<Button variant="secondary" onClick={reset}>Borrar filtros</Button>}>Prueba otra búsqueda u otro rango de fechas.</EmptyState>
       )}
     </div>
   );

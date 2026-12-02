@@ -9,7 +9,7 @@ export function PlaceholderNotice() {
   return (
     <div className="bg-accent-soft text-accent-ink">
       <p className="container-page py-2 text-center text-[0.82rem] font-medium">
-        Demonstration site: names, addresses, schedules and contact details are placeholders awaiting the church&apos;s real information.
+        Sitio de demostración: nombres, direcciones, horarios y datos de contacto son de ejemplo y se reemplazarán con la información real de la iglesia.
       </p>
     </div>
   );

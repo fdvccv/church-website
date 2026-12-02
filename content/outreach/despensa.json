@@ -1,0 +1,25 @@
+{
+  "status": "published",
+  "region": "",
+  "dates": [],
+  "meetingPlace": "Centro de compasión (estacionamiento trasero)",
+  "howToHelp": [
+    "Dona alimentos no perecederos en los contenedores del vestíbulo",
+    "Sirve como voluntario un sábado",
+    "Ofrenda al fondo de benevolencia"
+  ],
+  "externalUrl": "",
+  "slug": "despensa",
+  "kind": "compassion",
+  "title": "Despensa de alimentos",
+  "image": "/images/volunteers-boxes.jpg",
+  "imageAlt": "Voluntarios descargando cajas de alimentos",
+  "summary": "Despensa gratuita cada sábado para cualquier persona que la necesite, sin trámites.",
+  "body": "Nuestra despensa atiende a familias cada sábado de 9:00 a 11:00 a. m. en el Centro de compasión, detrás del estacionamiento principal. Los invitados reciben alimentos, productos frescos cuando hay, y la oportunidad de recibir oración.",
+  "contact": {
+    "name": "Ministerio de compasión",
+    "role": "",
+    "email": "cuidado@example.org",
+    "phone": ""
+  }
+}

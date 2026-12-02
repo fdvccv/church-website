@@ -1,5 +1,5 @@
 import { getServices, getSite } from "@/lib/content";
-import { formatTimeRange } from "@/lib/dates";
+import { dayName, formatTimeRange } from "@/lib/dates";
 import { mapsDirectionsUrl } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -12,7 +12,7 @@ export function ServiceTimesList({ compact = false }: { compact?: boolean }) {
       {services.map((s) => (
         <li key={s.id} className={compact ? "py-4" : "grid gap-3 py-6 sm:grid-cols-[9rem_1fr] md:grid-cols-[11rem_1fr_auto] md:items-center"}>
           <div>
-            <p className="eyebrow text-[0.72rem]!">{s.day}</p>
+            <p className="eyebrow text-[0.72rem]!">{dayName(s.day)}</p>
             <p className="tabular mt-1 font-display text-2xl text-ink">{formatTimeRange(s.time, s.endTime).split(" – ")[0]}</p>
           </div>
           <div className={compact ? "mt-1" : ""}>
@@ -25,10 +25,10 @@ export function ServiceTimesList({ compact = false }: { compact?: boolean }) {
             {s.notes ? <p className="mt-1.5 text-[0.95rem] text-stone">{s.notes}</p> : null}
           </div>
           {!compact ? (
-            <ul className="flex flex-wrap gap-2 md:justify-end" aria-label="Available at this service">
-              {s.kids ? <li className="rounded-sm border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink">Kids Ministry</li> : null}
+            <ul className="flex flex-wrap gap-2 md:justify-end" aria-label="Disponible en este servicio">
+              {s.kids ? <li className="rounded-sm border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink">Ministerio de niños</li> : null}
               {s.asl ? <li className="rounded-sm border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink">ASL</li> : null}
-              {s.streamed ? <li className="rounded-sm border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink">Livestreamed</li> : null}
+              {s.streamed ? <li className="rounded-sm border border-line bg-white px-2.5 py-1 text-xs font-semibold text-ink">Transmisión en vivo</li> : null}
             </ul>
           ) : null}
         </li>
@@ -39,5 +39,5 @@ export function ServiceTimesList({ compact = false }: { compact?: boolean }) {
 
 export function DirectionsButton({ variant = "secondary" as const }: { variant?: "secondary" | "primary" | "inverse-outline" }) {
   const site = getSite();
-  return <ButtonLink href={mapsDirectionsUrl(site.mapsQuery)} variant={variant} icon="arrow-up-right">Get Directions</ButtonLink>;
+  return <ButtonLink href={mapsDirectionsUrl(site.mapsQuery)} variant={variant} icon="arrow-up-right">Cómo llegar</ButtonLink>;
 }

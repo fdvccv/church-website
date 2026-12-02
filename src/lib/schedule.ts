@@ -1,5 +1,5 @@
 import type { Service } from "./schemas";
-import { WEEKDAYS, addDays, formatDateLong, formatTime, nowInZone, weekdayOf } from "./dates";
+import { WEEKDAYS, addDays, capitalize, formatDateLong, formatTime, nowInZone, weekdayOf } from "./dates";
 
 export type NextService = { service: Service; date: string; label: string };
 
@@ -13,8 +13,9 @@ export function nextService(services: Service[], timeZone: string, now = new Dat
       .sort((a, b) => a.time.localeCompare(b.time));
     const s = candidates[0];
     if (s) {
-      const when = i === 0 ? "Today" : i === 1 ? "Tomorrow" : formatDateLong(day).split(",").slice(0, 2).join(",");
-      return { service: s, date: day, label: `${when} at ${formatTime(s.time)}` };
+      const when = i === 0 ? "Hoy" : i === 1 ? "Mañana" : capitalize(formatDateLong(day).replace(/ de \d{4}$/, ""));
+      const at = s.time.startsWith("01:") || s.time.startsWith("13:") ? "a la" : "a las";
+      return { service: s, date: day, label: `${when} ${at} ${formatTime(s.time)}` };
     }
   }
   return null;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  addDays, describeRecurrence, formatDateRange, formatTime, isUpcoming, monthGrid, nextOccurrences, occursOn, shiftMonth, toZonedIso, todayInZone,
+  addDays, describeRecurrence, formatDateLong, formatDateRange, formatMonth, formatTime, isUpcoming, monthGrid, nextOccurrences, occursOn, shiftMonth, toZonedIso, todayInZone,
 } from "@/lib/dates";
 import { inStreamWindow, nextService } from "@/lib/schedule";
 import type { Service } from "@/lib/schemas";
@@ -39,8 +39,9 @@ describe("recurrence", () => {
     expect(occursOn(firstThirdMonday, "2026-12-14")).toBe(false);
   });
   it("describes rules in plain English", () => {
-    expect(describeRecurrence(weekly)).toBe("Every Friday");
-    expect(describeRecurrence(firstThirdMonday)).toBe("1st & 3rd Monday of the month");
+    expect(describeRecurrence(weekly)).toBe("Todos los viernes");
+    expect(describeRecurrence(firstThirdMonday)).toBe("Primer y tercer lunes de cada mes");
+    expect(describeRecurrence({ frequency: "weekly", weekday: "Saturday", weeks: [] })).toBe("Todos los sábados");
   });
 });
 
@@ -57,29 +58,31 @@ describe("calendar helpers", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
   });
   it("formats ranges and times", () => {
-    expect(formatDateRange("2027-01-22", "2027-01-24")).toBe("Jan 22 – 24, 2027");
-    expect(formatDateRange("2026-12-28", "2027-01-02")).toBe("Dec 28, 2026 – Jan 2, 2027");
-    expect(formatDateRange("2027-01-08", "2027-02-26")).toBe("Jan 8 – Feb 26, 2027");
-    expect(formatTime("19:00")).toBe("7:00 pm");
-    expect(formatTime("00:15")).toBe("12:15 am");
-    expect(formatTime("12:00")).toBe("12:00 pm");
+    expect(formatDateRange("2027-01-22", "2027-01-24")).toBe("22 – 24 ene 2027");
+    expect(formatDateRange("2026-12-28", "2027-01-02")).toBe("28 dic 2026 – 2 ene 2027");
+    expect(formatDateRange("2027-01-08", "2027-02-26")).toBe("8 ene – 26 feb 2027");
+    expect(formatDateLong("2026-12-03")).toBe("jueves, 3 de diciembre de 2026");
+    expect(formatMonth("2027-01")).toBe("Enero de 2027");
+    expect(formatTime("19:00")).toBe("7:00 p. m.");
+    expect(formatTime("00:15")).toBe("12:15 a. m.");
+    expect(formatTime("12:00")).toBe("12:00 p. m.");
   });
 });
 
 describe("service schedule", () => {
   const services: Service[] = [
-    { id: "sun", name: "Sunday", day: "Sunday", time: "09:00", endTime: "10:20", location: "S", language: "English", notes: "", kids: true, asl: false, streamed: true },
-    { id: "wed", name: "Wednesday", day: "Wednesday", time: "19:00", endTime: "20:15", location: "S", language: "English", notes: "", kids: true, asl: false, streamed: false },
+    { id: "sun", name: "Sunday", day: "Sunday", time: "09:00", endTime: "10:20", location: "S", language: "Español", notes: "", kids: true, asl: false, streamed: true },
+    { id: "wed", name: "Wednesday", day: "Wednesday", time: "19:00", endTime: "20:15", location: "S", language: "Español", notes: "", kids: true, asl: false, streamed: false },
   ];
   it("finds the next service", () => {
     // Tue 2026-11-24 10:00 PST
     const n = nextService(services, "America/Los_Angeles", new Date("2026-11-24T18:00:00Z"));
     expect(n?.service.id).toBe("wed");
-    expect(n?.label).toBe("Tomorrow at 7:00 pm");
+    expect(n?.label).toBe("Mañana a las 7:00 p. m.");
   });
   it("counts a service in progress as today's next", () => {
     const n = nextService(services, "America/Los_Angeles", new Date("2026-11-29T17:30:00Z")); // Sun 9:30 PST
-    expect(n?.label).toBe("Today at 9:00 am");
+    expect(n?.label).toBe("Hoy a las 9:00 a. m.");
   });
   it("detects streamed service windows only", () => {
     expect(inStreamWindow(services, "America/Los_Angeles", new Date("2026-11-29T16:55:00Z"))?.id).toBe("sun"); // 8:55 pre-roll

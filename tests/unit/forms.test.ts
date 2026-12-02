@@ -24,8 +24,8 @@ describe("server validation schema", () => {
     expect(contact.safeParse({ ...valid, message: "x".repeat(4001) }).success).toBe(false);
   });
   it("requires the background-check acknowledgement on the serve form", () => {
-    const s = buildSchema(serveForm([{ value: "greeters", label: "Greeters" }]));
-    const base = { firstName: "A", lastName: "B", email: "a@b.co", phone: "555 010 0100", area: "greeters", attending: "1-5", ageRange: "26-49", availability: "sunday", testimony: "Saved by grace" };
+    const s = buildSchema(serveForm([{ value: "bienvenida", label: "Bienvenida" }]));
+    const base = { firstName: "A", lastName: "B", email: "a@b.co", phone: "555 010 0100", area: "bienvenida", attending: "1-5", ageRange: "26-49", availability: "sunday", testimony: "Saved by grace" };
     expect(s.safeParse({ ...base, backgroundCheck: false }).success).toBe(false);
     expect(s.safeParse({ ...base, backgroundCheck: true }).success).toBe(true);
     expect(s.safeParse({ ...base, backgroundCheck: true, area: "not-a-team" }).success).toBe(false);
@@ -46,8 +46,8 @@ describe("server validation schema", () => {
 describe("client validation mirrors the server", () => {
   const email = forms.contact.fields.find((f) => f.name === "email")!;
   it("flags invalid emails and empty required fields", () => {
-    expect(validateField(email, "bad@")).toMatch(/valid email/);
-    expect(validateField(email, "")).toMatch(/Enter your email/);
+    expect(validateField(email, "bad@")).toMatch(/correo válido/);
+    expect(validateField(email, "")).toMatch(/Completa el campo/);
     expect(validateField(email, "ok@example.org")).toBeNull();
   });
 });

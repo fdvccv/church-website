@@ -5,14 +5,14 @@ import { formatDateRange, formatDateShort } from "./dates";
 export type SearchResult = { type: string; title: string; href: string; excerpt: string; meta?: string; score: number };
 
 const outreachHref: Record<string, string> = {
-  local: "/missions/local-outreach", compassion: "/missions/compassion", international: "/missions/international", support: "/community/support", resource: "/community/resources",
+  local: "/misiones/alcance-local", compassion: "/misiones/compasion", international: "/misiones/internacional", support: "/comunidad/apoyo", resource: "/comunidad/recursos",
 };
 const pageHref: Record<string, string> = {
-  about: "/about", "im-new": "/im-new", leadership: "/about/leadership", staff: "/about/staff", "church-information": "/about/church-information", contact: "/contact",
-  ministries: "/ministries", media: "/media", latest: "/media/latest", teachings: "/media/teachings", live: "/media/live", worship: "/media/worship", "media-resources": "/media/resources",
-  events: "/events", recurring: "/events/recurring", calendar: "/events/calendar", community: "/community", support: "/community/support", resources: "/community/resources",
-  serve: "/serve", apply: "/serve/apply", missions: "/missions", "local-outreach": "/missions/local-outreach", compassion: "/missions/compassion", international: "/missions/international",
-  give: "/give", prayer: "/prayer",
+  about: "/nosotros", "im-new": "/soy-nuevo", leadership: "/nosotros/liderazgo", staff: "/nosotros/equipo", "church-information": "/nosotros/informacion", contact: "/contacto",
+  ministries: "/ministerios", media: "/medios", latest: "/medios/ultima-ensenanza", teachings: "/medios/ensenanzas", live: "/medios/en-vivo", worship: "/medios/alabanza", "media-resources": "/medios/recursos",
+  events: "/eventos", recurring: "/eventos/recurrentes", calendar: "/eventos/calendario", community: "/comunidad", support: "/comunidad/apoyo", resources: "/comunidad/recursos",
+  serve: "/servir", apply: "/servir/solicitud", missions: "/misiones", "local-outreach": "/misiones/alcance-local", compassion: "/misiones/compasion", international: "/misiones/internacional",
+  give: "/ofrendar", prayer: "/oracion",
 };
 
 function score(terms: string[], title: string, body: string): number {
@@ -42,13 +42,13 @@ export async function search(query: string): Promise<SearchResult[]> {
   for (const t of teachings) {
     const sp = speakers.find((x) => x.slug === t.speaker)?.name ?? "";
     const se = series.find((x) => x.slug === t.series)?.title ?? "";
-    add({ type: "Teaching", title: t.title, href: `/media/teachings/${t.slug}`, excerpt: t.summary, meta: `${t.scripture.reference} · ${sp} · ${formatDateShort(t.date)}` }, [t.summary, t.body, t.scripture.reference, t.scripture.book, sp, se, ...t.topics].join(" "));
+    add({ type: "Enseñanza", title: t.title, href: `/medios/ensenanzas/${t.slug}`, excerpt: t.summary, meta: `${t.scripture.reference} · ${sp} · ${formatDateShort(t.date)}` }, [t.summary, t.body, t.scripture.reference, t.scripture.book, sp, se, ...t.topics].join(" "));
   }
-  for (const s of series) add({ type: "Series", title: s.title, href: `/media/series/${s.slug}`, excerpt: s.description }, `${s.description} ${s.book}`);
-  for (const e of events) add({ type: "Event", title: e.title, href: `/events/${e.slug}`, excerpt: e.summary, meta: formatDateRange(e.startDate, e.endDate) }, [e.summary, e.body, e.location, e.category].join(" "));
-  for (const m of ministries) add({ type: "Ministry", title: m.name, href: `/ministries/${m.slug}`, excerpt: m.summary, meta: m.audience }, [m.summary, m.body, m.audience, ...m.groups.map((g) => `${g.name} ${g.text}`)].join(" "));
-  for (const s of serving) add({ type: "Serving", title: s.name, href: `/serve/${s.slug}`, excerpt: s.summary, meta: s.area }, [s.summary, s.body, s.area].join(" "));
-  for (const o of outreach) add({ type: "Outreach & Care", title: o.title, href: `${outreachHref[o.kind]}#${o.slug}`, excerpt: o.summary }, [o.summary, o.body, o.region].join(" "));
-  for (const [key, p] of Object.entries(getPages())) if (pageHref[key]) add({ type: "Page", title: p.title, href: pageHref[key]!, excerpt: p.intro }, `${p.intro} ${p.body}`);
+  for (const s of series) add({ type: "Serie", title: s.title, href: `/medios/series/${s.slug}`, excerpt: s.description }, `${s.description} ${s.book}`);
+  for (const e of events) add({ type: "Evento", title: e.title, href: `/eventos/${e.slug}`, excerpt: e.summary, meta: formatDateRange(e.startDate, e.endDate) }, [e.summary, e.body, e.location, e.category].join(" "));
+  for (const m of ministries) add({ type: "Ministerio", title: m.name, href: `/ministerios/${m.slug}`, excerpt: m.summary, meta: m.audience }, [m.summary, m.body, m.audience, ...m.groups.map((g) => `${g.name} ${g.text}`)].join(" "));
+  for (const s of serving) add({ type: "Servir", title: s.name, href: `/servir/${s.slug}`, excerpt: s.summary, meta: s.area }, [s.summary, s.body, s.area].join(" "));
+  for (const o of outreach) add({ type: "Alcance y cuidado", title: o.title, href: `${outreachHref[o.kind]}#${o.slug}`, excerpt: o.summary }, [o.summary, o.body, o.region].join(" "));
+  for (const [key, p] of Object.entries(getPages())) if (pageHref[key]) add({ type: "Página", title: p.title, href: pageHref[key]!, excerpt: p.intro }, `${p.intro} ${p.body}`);
   return out.sort((a, b) => b.score - a.score).slice(0, 40);
 }

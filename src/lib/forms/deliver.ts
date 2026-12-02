@@ -48,7 +48,7 @@ function rows(sub: Submission): [string, string][] {
   for (const f of sub.form.fields) {
     const v = sub.data[f.name];
     if (v === undefined || v === "") continue;
-    const display = f.options?.find((o) => o.value === v)?.label ?? (typeof v === "boolean" ? (v ? "Yes" : "No") : String(v));
+    const display = f.options?.find((o) => o.value === v)?.label ?? (typeof v === "boolean" ? (v ? "Sí" : "No") : String(v));
     out.push([f.label, display]);
   }
   for (const [k, v] of Object.entries(sub.context ?? {})) out.push([k, v]);
@@ -71,8 +71,8 @@ async function sendResend(sub: Submission) {
       from,
       to: to.split(",").map((s) => s.trim()),
       reply_to: replyTo,
-      subject: `${sub.form.sensitive ? "[Confidential] " : ""}${sub.form.title}: ${sub.reference}`,
-      html: `<h2>${esc(sub.form.title)}</h2><p>Reference ${esc(sub.reference)}, received ${esc(sub.receivedAt)}</p><table>${table}</table>`,
+      subject: `${sub.form.sensitive ? "[Confidencial] " : ""}${sub.form.title}: ${sub.reference}`,
+      html: `<h2>${esc(sub.form.title)}</h2><p>Referencia ${esc(sub.reference)}, recibido ${esc(sub.receivedAt)}</p><table>${table}</table>`,
       text: rows(sub).map(([k, v]) => `${k}: ${v}`).join("\n"),
     }),
     signal: AbortSignal.timeout(10_000),

@@ -1,0 +1,18 @@
+{
+  "status": "published",
+  "region": "Todo el mundo",
+  "dates": [],
+  "meetingPlace": "",
+  "howToHelp": [
+    "Adopta a una familia misionera con tu grupo pequeño",
+    "Arma un paquete de cuidado"
+  ],
+  "externalUrl": "",
+  "slug": "cuidado-de-misioneros",
+  "kind": "international",
+  "title": "Cuidado de misioneros",
+  "image": "/images/writing.jpg",
+  "imageAlt": "Una carta escrita a mano y una pluma fuente",
+  "summary": "Animamos a los misioneros que apoyamos con cartas, paquetes y oración.",
+  "body": "Apoyamos a familias misioneras que sirven alrededor del mundo. Los grupos pequeños adoptan a una familia para escribirle, orar por ella y recibirla cuando regresa de visita."
+}

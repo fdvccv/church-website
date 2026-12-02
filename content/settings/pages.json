@@ -1,142 +1,142 @@
 {
   "about": {
-    "title": "About Us",
-    "intro": "We are a family of ordinary people who have been changed by an extraordinary God. Here's who we are, what we believe, and how we can serve you.",
-    "body": "Our church began as a small Bible study and has grown into a community that gathers every week to worship, study Scripture, and care for one another and our neighbors.\n\nWe teach through the Bible verse by verse, because we believe God speaks through all of His Word. We aim to keep things simple: love God, love people, and let Scripture set the agenda.\n\n> *This history is placeholder text. Replace it with the church's own story.*"
+    "title": "Nosotros",
+    "intro": "Somos una familia de personas comunes transformadas por un Dios extraordinario. Conoce quiénes somos, qué creemos y cómo podemos servirte.",
+    "body": "Nuestra iglesia comenzó como un pequeño estudio bíblico y ha crecido hasta ser una comunidad que se reúne cada semana para adorar, estudiar las Escrituras y cuidarse unos a otros y a nuestros vecinos.\n\nEnseñamos la Biblia versículo por versículo, porque creemos que Dios habla a través de toda su Palabra. Buscamos mantener las cosas sencillas: amar a Dios, amar a las personas y dejar que la Escritura marque el rumbo.\n\nNuestro nombre viene del Salmo 36:9: *«Porque contigo está el manantial de la vida; en tu luz veremos la luz.»*\n\n> *Esta historia es texto de ejemplo. Reemplázala con la historia real de la iglesia.*"
   },
   "im-new": {
-    "title": "Plan Your Visit",
-    "intro": "We'd love to meet you. Here's everything you need to know before your first Sunday, and a quick form so we can be ready to welcome you.",
+    "title": "Planea tu visita",
+    "intro": "Nos encantaría conocerte. Aquí tienes todo lo que necesitas saber antes de tu primer domingo, y un breve formulario para que podamos recibirte.",
     "body": ""
   },
   "leadership": {
-    "title": "Leadership",
-    "intro": "Our pastors and elders shepherd the church through prayer, the teaching of God's Word, and care for the congregation.",
+    "title": "Liderazgo",
+    "intro": "Nuestros pastores y ancianos pastorean la iglesia mediante la oración, la enseñanza de la Palabra de Dios y el cuidado de la congregación.",
     "body": ""
   },
   "staff": {
-    "title": "Staff",
-    "intro": "The people who keep ministry moving through the week. Reach out anytime; we're here to help.",
+    "title": "Equipo",
+    "intro": "Las personas que hacen avanzar el ministerio durante la semana. Escríbenos cuando quieras; estamos para ayudarte.",
     "body": ""
   },
   "church-information": {
-    "title": "Church Information",
-    "intro": "Campus details, accessibility, office hours, and the practical information you need.",
+    "title": "Información de la iglesia",
+    "intro": "Datos del campus, accesibilidad, horario de oficina y la información práctica que necesitas.",
     "body": ""
   },
   "contact": {
-    "title": "Contact Us",
-    "intro": "Have a question, need prayer, or want to get connected? Send us a note and someone from our team will get back to you within two business days.",
+    "title": "Contáctanos",
+    "intro": "¿Tienes una pregunta, necesitas oración o quieres involucrarte? Envíanos un mensaje y alguien de nuestro equipo te responderá en un plazo de dos días hábiles.",
     "body": ""
   },
   "ministries": {
-    "title": "Ministries",
-    "intro": "There's a place for everyone to grow. Find a ministry for your season of life, from nursery to senior saints.",
+    "title": "Ministerios",
+    "intro": "Hay un lugar para que todos crezcan. Encuentra un ministerio para tu etapa de vida, desde la guardería hasta los adultos mayores.",
     "body": ""
   },
   "media": {
-    "title": "Media",
-    "intro": "Bible teaching, worship, and resources to help you grow throughout the week.",
+    "title": "Medios",
+    "intro": "Enseñanza bíblica, alabanza y recursos para ayudarte a crecer durante la semana.",
     "body": ""
   },
   "latest": {
-    "title": "Latest Teaching",
-    "intro": "Catch up on the most recent message from our Sunday and midweek services.",
+    "title": "Última enseñanza",
+    "intro": "Ponte al día con el mensaje más reciente de nuestros servicios del domingo y del miércoles.",
     "body": ""
   },
   "teachings": {
-    "title": "Teaching Library",
-    "intro": "Every message, organized by book of the Bible, series, speaker, and topic. Search the full archive or browse a series.",
+    "title": "Biblioteca de enseñanzas",
+    "intro": "Todos los mensajes, organizados por libro de la Biblia, serie, predicador y tema. Busca en todo el archivo o explora una serie.",
     "body": ""
   },
   "live": {
-    "title": "Watch Live",
-    "intro": "Join us online for worship and Bible teaching, wherever you are.",
+    "title": "En vivo",
+    "intro": "Acompáñanos en línea para la alabanza y la enseñanza bíblica, estés donde estés.",
     "body": ""
   },
   "worship": {
-    "title": "Worship",
-    "intro": "We sing because God is worthy. Our worship team leads the church in songs that are rich in truth and simple to sing together.",
-    "body": "Worship at our services is congregational: the goal is to hear the church sing. Our team chooses songs, old and new, that proclaim who God is and what He has done in Christ.\n\n## Join the worship team\n\nWe're always looking for vocalists, instrumentalists, and production volunteers who love Jesus and serve with humility. Auditions are held each quarter. Fill out a ministry application and our worship leader will be in touch."
+    "title": "Alabanza",
+    "intro": "Cantamos porque Dios es digno. Nuestro equipo de alabanza guía a la iglesia con cantos llenos de verdad y fáciles de cantar juntos.",
+    "body": "La alabanza en nuestros servicios es congregacional: la meta es escuchar a la iglesia cantar. Nuestro equipo elige cantos, antiguos y nuevos, que proclaman quién es Dios y lo que ha hecho en Cristo.\n\n## Únete al equipo de alabanza\n\nSiempre buscamos cantantes, músicos y voluntarios de producción que amen a Jesús y sirvan con humildad. Las audiciones se realizan cada trimestre. Llena una solicitud de ministerio y nuestro líder de alabanza se pondrá en contacto contigo."
   },
   "media-resources": {
-    "title": "Media Resources",
-    "intro": "Ways to stay connected to Bible teaching during the week.",
+    "title": "Recursos de medios",
+    "intro": "Formas de mantenerte conectado a la enseñanza bíblica durante la semana.",
     "body": ""
   },
   "events": {
-    "title": "Upcoming Events",
-    "intro": "Gatherings, classes, and special services coming up. Everyone is welcome.",
+    "title": "Próximos eventos",
+    "intro": "Reuniones, clases y servicios especiales que se acercan. Todos son bienvenidos.",
     "body": ""
   },
   "recurring": {
-    "title": "Recurring Events",
-    "intro": "Groups and gatherings that meet regularly throughout the year.",
+    "title": "Eventos recurrentes",
+    "intro": "Grupos y reuniones que se realizan con regularidad durante el año.",
     "body": ""
   },
   "calendar": {
-    "title": "Event Calendar",
-    "intro": "Everything happening at church, month by month.",
+    "title": "Calendario de eventos",
+    "intro": "Todo lo que sucede en la iglesia, mes por mes.",
     "body": ""
   },
   "community": {
-    "title": "Community",
-    "intro": "Practical care, support groups, and resources for every season of life.",
+    "title": "Comunidad",
+    "intro": "Cuidado práctico, grupos de apoyo y recursos para cada etapa de la vida.",
     "body": ""
   },
   "support": {
-    "title": "Support Ministries",
-    "intro": "Confidential, Christ-centered support for people walking through difficult seasons.",
+    "title": "Ministerios de apoyo",
+    "intro": "Apoyo confidencial y centrado en Cristo para personas que atraviesan temporadas difíciles.",
     "body": ""
   },
   "resources": {
-    "title": "Church Resources",
-    "intro": "Steps of faith and practical resources for life in the church family.",
+    "title": "Recursos de la iglesia",
+    "intro": "Pasos de fe y recursos prácticos para la vida en la familia de la iglesia.",
     "body": ""
   },
   "serve": {
-    "title": "Find Ways to Serve",
-    "intro": "Every gift matters. Explore where you can serve and start with a simple ministry application.",
+    "title": "Encuentra dónde servir",
+    "intro": "Cada don importa. Descubre dónde puedes servir y da el primer paso con una sencilla solicitud de ministerio.",
     "body": ""
   },
   "apply": {
-    "title": "Ministry Application",
-    "intro": "Thank you for your interest in serving! Tell us a little about yourself and the area you're interested in. A ministry leader will follow up with next steps.",
+    "title": "Solicitud de ministerio",
+    "intro": "¡Gracias por tu interés en servir! Cuéntanos un poco sobre ti y el área que te interesa. Un líder de ministerio se comunicará contigo con los siguientes pasos.",
     "body": ""
   },
   "missions": {
-    "title": "Missions & Outreach",
-    "intro": "We share the good news of Jesus and meet real needs across our city, our region, and the world.",
+    "title": "Misiones y alcance",
+    "intro": "Compartimos las buenas nuevas de Jesús y atendemos necesidades reales en nuestra ciudad, nuestra región y el mundo.",
     "body": ""
   },
   "local-outreach": {
-    "title": "Local Outreach",
-    "intro": "Meeting our neighbors where they are with the hope of Jesus.",
+    "title": "Alcance local",
+    "intro": "Saliendo al encuentro de nuestros vecinos con la esperanza de Jesús.",
     "body": ""
   },
   "compassion": {
-    "title": "Compassion Ministry",
-    "intro": "Practical care for people in need: food, visits, and help in hard seasons.",
+    "title": "Ministerio de compasión",
+    "intro": "Cuidado práctico para personas necesitadas: alimentos, visitas y ayuda en tiempos difíciles.",
     "body": ""
   },
   "international": {
-    "title": "International Missions",
-    "intro": "Partnering with churches and missionaries to make disciples among the nations.",
+    "title": "Misiones internacionales",
+    "intro": "Colaborando con iglesias y misioneros para hacer discípulos entre las naciones.",
     "body": ""
   },
   "give": {
-    "title": "Give",
-    "intro": "Thank you for supporting the work of the gospel through this church.",
+    "title": "Ofrendar",
+    "intro": "Gracias por apoyar la obra del evangelio a través de esta iglesia.",
     "body": ""
   },
   "prayer": {
-    "title": "Prayer Requests",
-    "intro": "We would be honored to pray for you. Requests are kept confidential and are read only by our pastoral prayer team.",
+    "title": "Peticiones de oración",
+    "intro": "Será un honor orar por ti. Las peticiones son confidenciales y solo las lee nuestro equipo pastoral de oración.",
     "body": ""
   },
   "search": {
-    "title": "Search",
-    "intro": "Search teachings, events, ministries, and serving opportunities.",
+    "title": "Buscar",
+    "intro": "Busca enseñanzas, eventos, ministerios y oportunidades para servir.",
     "body": ""
   }
 }

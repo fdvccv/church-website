@@ -12,7 +12,7 @@ export function EmptyState({ title, children, action }: { title: string; childre
   );
 }
 
-export function ErrorState({ title = "Something went wrong", children, action }: { title?: string; children?: ReactNode; action?: ReactNode }) {
+export function ErrorState({ title = "Algo salió mal", children, action }: { title?: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div role="alert" className="rounded-md border border-danger/30 bg-danger-soft px-6 py-10 text-center">
       <Icon name="alert" size={28} className="mx-auto mb-3 text-danger" />
@@ -23,7 +23,7 @@ export function ErrorState({ title = "Something went wrong", children, action }:
   );
 }
 
-export function LoadingState({ label = "Loading" }: { label?: string }) {
+export function LoadingState({ label = "Cargando" }: { label?: string }) {
   return (
     <div role="status" aria-live="polite" className="container-page section-pad">
       <span className="sr-only">{label}…</span>
@@ -45,7 +45,7 @@ export function LoadingState({ label = "Loading" }: { label?: string }) {
 }
 
 /** Visible marker for content that the church must replace before launch. */
-export function PlaceholderBadge({ children = "Placeholder" }: { children?: ReactNode }) {
+export function PlaceholderBadge({ children = "Contenido de ejemplo" }: { children?: ReactNode }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-sm border border-accent/50 bg-accent-soft px-2 py-0.5 text-xs font-semibold tracking-wide text-accent-ink">
       {children}

@@ -7,10 +7,10 @@ import { z } from "zod";
  * Keep in sync with public/admin/config.yml.
  */
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD");
-const time24 = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use 24-hour HH:MM");
-const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Lowercase letters, numbers and dashes only");
-const imagePath = z.string().regex(/^\/(images|uploads)\/[\w./-]+\.(jpe?g|png|webp|avif)$/i, "Image must live in /images or /uploads");
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Usa el formato AAAA-MM-DD");
+const time24 = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Usa el formato de 24 horas HH:MM");
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Solo minúsculas, números y guiones");
+const imagePath = z.string().regex(/^\/(images|uploads)\/[\w./-]+\.(jpe?g|png|webp|avif)$/i, "La imagen debe estar en /images o /uploads");
 const optionalUrl = z.union([z.string().url(), z.literal("")]).optional().default("");
 const status = z.enum(["draft", "published"]).default("published");
 const weekday = z.enum(["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
@@ -68,7 +68,7 @@ export const serviceSchema = z.object({
   time: time24,
   endTime: time24,
   location: z.string(),
-  language: z.string().default("English"),
+  language: z.string().default("Español"),
   notes: z.string().optional().default(""),
   kids: z.boolean().default(false),
   asl: z.boolean().default(false),
@@ -120,7 +120,7 @@ const base = { slug, status };
 export const ministrySchema = z.object({
   ...base,
   name: z.string(),
-  group: z.enum(["Adults", "Families & Kids", "Students", "Language & Access"]),
+  group: z.enum(["Adultos", "Familias y niños", "Jóvenes", "Idiomas y accesibilidad"]),
   audience: z.string(),
   image: imagePath,
   imageAlt: z.string(),
@@ -151,7 +151,7 @@ export const teachingSchema = z.object({
   series: slug,
   scripture: z.object({ book: z.string(), reference: z.string() }),
   topics: z.array(z.string()).default([]),
-  youtubeId: z.string().regex(/^[\w-]{11}$/, "11-character YouTube video ID").or(z.literal("")).default(""),
+  youtubeId: z.string().regex(/^[\w-]{11}$/, "ID de video de YouTube de 11 caracteres").or(z.literal("")).default(""),
   audioUrl: optionalUrl,
   durationMinutes: z.number().int().positive().optional(),
   summary: z.string().max(260),
@@ -162,7 +162,7 @@ export const eventSchema = z
   .object({
     ...base,
     title: z.string(),
-    category: z.enum(["Worship", "Women", "Men", "Kids", "Students", "Couples & Family", "Outreach", "Missions", "Church Family"]),
+    category: z.enum(["Adoración", "Mujeres", "Hombres", "Niños", "Jóvenes", "Parejas y familias", "Alcance", "Misiones", "Familia de la iglesia"]),
     ministry: slug.optional(),
     image: imagePath,
     imageAlt: z.string(),
@@ -172,21 +172,21 @@ export const eventSchema = z
     endTime: time24.optional(),
     location: z.string(),
     address: z.string().optional().default(""),
-    cost: z.string().optional().default("Free"),
+    cost: z.string().optional().default("Gratis"),
     summary: z.string().max(240),
     body: z.string(),
     contact: contactSchema.optional(),
     registration: z.object({
       type: z.enum(["none", "external", "form"]).default("none"),
       url: optionalUrl,
-      label: z.string().optional().default("Register"),
+      label: z.string().optional().default("Inscribirse"),
     }),
     serveUrl: optionalUrl,
     featured: z.boolean().default(false),
   })
-  .refine((e) => !e.endDate || e.endDate >= e.startDate, { message: "endDate must be on or after startDate", path: ["endDate"] })
+  .refine((e) => !e.endDate || e.endDate >= e.startDate, { message: "La fecha final debe ser igual o posterior a la fecha de inicio", path: ["endDate"] })
   .refine((e) => e.registration.type !== "external" || !!e.registration.url, {
-    message: "External registration needs a URL",
+    message: "La inscripción externa necesita una URL",
     path: ["registration", "url"],
   });
 
@@ -243,7 +243,7 @@ export const staffSchema = z.object({
   ...base,
   name: z.string(),
   role: z.string(),
-  group: z.enum(["Leadership", "Ministry Staff", "Office Staff"]),
+  group: z.enum(["Liderazgo", "Equipo ministerial", "Equipo de oficina"]),
   photo: imagePath.optional(),
   bio: z.string().optional().default(""),
   email: z.union([z.string().email(), z.literal("")]).optional().default(""),

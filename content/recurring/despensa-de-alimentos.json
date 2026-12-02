@@ -1,0 +1,17 @@
+{
+  "status": "published",
+  "slug": "despensa-de-alimentos",
+  "title": "Entrega de la despensa de alimentos",
+  "ministry": "Ministerio de compasión",
+  "image": "/images/volunteers-boxes.jpg",
+  "imageAlt": "Voluntarios descargando cajas de alimentos",
+  "recurrence": {
+    "frequency": "weekly",
+    "weekday": "Saturday",
+    "weeks": []
+  },
+  "startTime": "09:00",
+  "endTime": "11:00",
+  "location": "Centro de compasión (estacionamiento trasero)",
+  "summary": "Despensa gratuita para cualquier persona que la necesite. No se requieren trámites."
+}

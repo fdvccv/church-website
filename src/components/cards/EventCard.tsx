@@ -21,18 +21,18 @@ export function EventCard({ event, layout = "vertical", headingLevel = "h3" }: {
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <p className="eyebrow text-[0.7rem]!">{event.category}</p>
         <H className="mt-1.5 font-display text-[1.4rem] leading-snug text-ink">
-          <Link href={`/events/${event.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-focus-within:underline underline-offset-4">
+          <Link href={`/eventos/${event.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-focus-within:underline underline-offset-4">
             {event.title}
           </Link>
         </H>
         <dl className="mt-3 space-y-1.5 text-[0.95rem] text-stone">
-          <div className="flex items-start gap-2"><dt><Icon name="calendar" size={16} className="mt-1" /><span className="sr-only">Date</span></dt><dd>{formatDateRange(event.startDate, event.endDate)}</dd></div>
-          {event.startTime ? <div className="flex items-start gap-2"><dt><Icon name="clock" size={16} className="mt-1" /><span className="sr-only">Time</span></dt><dd>{formatTimeRange(event.startTime, event.endTime)}</dd></div> : null}
-          <div className="flex items-start gap-2"><dt><Icon name="pin" size={16} className="mt-1" /><span className="sr-only">Location</span></dt><dd>{event.location}</dd></div>
+          <div className="flex items-start gap-2"><dt><Icon name="calendar" size={16} className="mt-1" /><span className="sr-only">Fecha</span></dt><dd>{formatDateRange(event.startDate, event.endDate)}</dd></div>
+          {event.startTime ? <div className="flex items-start gap-2"><dt><Icon name="clock" size={16} className="mt-1" /><span className="sr-only">Hora</span></dt><dd>{formatTimeRange(event.startTime, event.endTime)}</dd></div> : null}
+          <div className="flex items-start gap-2"><dt><Icon name="pin" size={16} className="mt-1" /><span className="sr-only">Lugar</span></dt><dd>{event.location}</dd></div>
         </dl>
         <p className="mt-3 text-[0.95rem] text-stone">{event.summary}</p>
         <span className="mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold text-accent-ink group-hover:text-ink" aria-hidden="true">
-          {event.registration.type !== "none" ? event.registration.label : "Event details"} <Icon name="arrow-right" size={17} />
+          {event.registration.type !== "none" ? event.registration.label : "Ver detalles"} <Icon name="arrow-right" size={17} />
         </span>
       </div>
     </article>

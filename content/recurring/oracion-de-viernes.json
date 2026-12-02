@@ -1,0 +1,17 @@
+{
+  "status": "published",
+  "slug": "oracion-de-viernes",
+  "title": "Noche de oración de los viernes",
+  "ministry": "Ministerio de oración",
+  "image": "/images/prayer-hands.jpg",
+  "imageAlt": "Manos de varias personas descansando juntas sobre una mesa de madera",
+  "recurrence": {
+    "frequency": "weekly",
+    "weekday": "Friday",
+    "weeks": []
+  },
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "location": "Salón de oración (salón 110)",
+  "summary": "Una hora abierta de oración por la iglesia, nuestra ciudad y las naciones. Ven el tiempo que puedas."
+}

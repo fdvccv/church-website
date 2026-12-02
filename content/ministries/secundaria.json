@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Noches de miércoles",
+      "audience": "",
+      "text": "Juegos, alabanza, un mensaje bíblico y grupos pequeños por grado."
+    },
+    {
+      "name": "Campamento de verano",
+      "audience": "",
+      "text": "Una semana en las montañas cada julio. Las inscripciones abren en marzo."
+    }
+  ],
+  "slug": "secundaria",
+  "order": 2,
+  "name": "Jóvenes de secundaria",
+  "group": "Jóvenes",
+  "audience": "7.º y 8.º grado",
+  "image": "/images/junior-high.jpg",
+  "imageAlt": "Tres adolescentes saltando de alegría al aire libre",
+  "summary": "Una comunidad animada y centrada en la Biblia donde los adolescentes forman amistades verdaderas y una fe verdadera.",
+  "body": "La secundaria es una etapa de grandes preguntas y grandes cambios. Nuestro equipo de líderes acompaña a los estudiantes con enseñanza bíblica constante, grupos pequeños y mucha diversión.\n\nLos padres reciben un correo mensual con lo que estamos estudiando e ideas para conversar en casa.",
+  "contact": {
+    "name": "Pastor de secundaria",
+    "role": "Nombre pendiente",
+    "email": "jovenes@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Miércoles",
+      "when": "7:00 – 8:30 p. m.",
+      "where": "Centro juvenil, salón 204"
+    }
+  ]
+}

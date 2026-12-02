@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { mainNav } from "@/config/navigation";
 import { getServices, getSite } from "@/lib/content";
-import { formatTime } from "@/lib/dates";
+import { dayName, formatTime } from "@/lib/dates";
 import { buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { DesktopNav } from "./DesktopNav";
@@ -9,9 +9,10 @@ import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
 
 export function serviceSummary(services: ReturnType<typeof getServices>): string {
-  const sunday = services.filter((s) => s.day === "Sunday" && s.language === "English").map((s) => formatTime(s.time).replace(":00", ""));
-  const sundayStr = sunday.length ? `Sundays ${sunday.join(" & ")}` : "";
-  const others = services.filter((s) => s.day !== "Sunday").map((s) => `${s.day}s ${formatTime(s.time).replace(":00", "")}`);
+  const short = (t: string) => formatTime(t).replace(":00", "");
+  const sunday = services.filter((s) => s.day === "Sunday" && s.language === "Español").map((s) => short(s.time));
+  const sundayStr = sunday.length ? `Domingos ${sunday.join(" y ")}` : "";
+  const others = services.filter((s) => s.day !== "Sunday").map((s) => `${dayName(s.day)} ${short(s.time)}`);
   return [sundayStr, ...others].filter(Boolean).join(" · ");
 }
 
@@ -30,10 +31,10 @@ export function Header() {
             {site.address.city}, {site.address.region}
           </p>
           <ul className="flex items-center gap-5">
-            <li><Link href="/im-new" className="hover:text-paper">I&apos;m New</Link></li>
-            <li><Link href="/media/live" className="inline-flex items-center gap-1.5 hover:text-paper"><Icon name="radio" size={15} />Watch Live</Link></li>
-            <li><Link href="/prayer" className="hover:text-paper">Prayer</Link></li>
-            <li><Link href="/contact" className="hover:text-paper">Contact</Link></li>
+            <li><Link href="/soy-nuevo" className="hover:text-paper">Soy nuevo</Link></li>
+            <li><Link href="/medios/en-vivo" className="inline-flex items-center gap-1.5 hover:text-paper"><Icon name="radio" size={15} />En vivo</Link></li>
+            <li><Link href="/oracion" className="hover:text-paper">Oración</Link></li>
+            <li><Link href="/contacto" className="hover:text-paper">Contacto</Link></li>
           </ul>
         </div>
       </div>
@@ -42,12 +43,12 @@ export function Header() {
           <Logo name={site.name} />
           <DesktopNav items={mainNav} />
           <div className="flex items-center gap-1 sm:gap-2">
-            <Link href="/search" className="grid h-11 w-11 place-items-center rounded-sm text-ink hover:bg-sand">
+            <Link href="/buscar" className="grid h-11 w-11 place-items-center rounded-sm text-ink hover:bg-sand">
               <Icon name="search" size={21} />
-              <span className="sr-only">Search</span>
+              <span className="sr-only">Buscar</span>
             </Link>
-            <span className="hidden xl:block"><Link href="/im-new" className={buttonClasses("secondary", "sm", "whitespace-nowrap")}>Plan a Visit</Link></span>
-            <span className="hidden sm:block"><Link href="/give" className={buttonClasses("primary", "sm")}>Give</Link></span>
+            <span className="hidden 2xl:block"><Link href="/soy-nuevo" className={buttonClasses("secondary", "sm", "whitespace-nowrap")}>Planea tu visita</Link></span>
+            <span className="hidden sm:block"><Link href="/ofrendar" className={buttonClasses("primary", "sm")}>Ofrendar</Link></span>
             <MobileNav items={mainNav} serviceSummary={summary} />
           </div>
         </div>

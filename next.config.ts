@@ -47,11 +47,31 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    // English addresses from the first version of the site → Spanish routes (keeps old links working).
+    const renamed: [string, string][] = [
+      ["/about/beliefs", "/nosotros/creencias"], ["/about/leadership", "/nosotros/liderazgo"], ["/about/staff", "/nosotros/equipo"],
+      ["/about/church-information", "/nosotros/informacion"], ["/about", "/nosotros"], ["/im-new", "/soy-nuevo"], ["/contact", "/contacto"],
+      ["/prayer", "/oracion"], ["/ministries", "/ministerios"], ["/media/latest", "/medios/ultima-ensenanza"], ["/media/teachings", "/medios/ensenanzas"],
+      ["/media/series", "/medios/series"], ["/media/live", "/medios/en-vivo"], ["/media/worship", "/medios/alabanza"], ["/media/resources", "/medios/recursos"],
+      ["/media", "/medios"], ["/events/recurring", "/eventos/recurrentes"], ["/events/calendar", "/eventos/calendario"], ["/events", "/eventos"],
+      ["/community/support", "/comunidad/apoyo"], ["/community/resources", "/comunidad/recursos"], ["/community", "/comunidad"],
+      ["/serve/apply", "/servir/solicitud"], ["/serve", "/servir"], ["/missions/local-outreach", "/misiones/alcance-local"],
+      ["/missions/compassion", "/misiones/compasion"], ["/missions/international", "/misiones/internacional"], ["/missions", "/misiones"],
+      ["/give", "/ofrendar"], ["/search", "/buscar"], ["/privacy", "/privacidad"], ["/terms", "/terminos"], ["/accessibility", "/accesibilidad"],
+    ];
     return [
       { source: "/admin", destination: "/admin/index.html", permanent: false },
-      { source: "/teachings", destination: "/media/teachings", permanent: true },
-      { source: "/live", destination: "/media/live", permanent: true },
-      { source: "/visit", destination: "/im-new", permanent: true },
+      { source: "/teachings", destination: "/medios/ensenanzas", permanent: true },
+      { source: "/en-vivo", destination: "/medios/en-vivo", permanent: true },
+      { source: "/live", destination: "/medios/en-vivo", permanent: true },
+      { source: "/visitar", destination: "/soy-nuevo", permanent: true },
+      ...renamed.map(([from, to]) => ({ source: from, destination: to, permanent: true })),
+      // Detail pages whose parent was renamed (slugs were also translated, so these land on the section index).
+      ...["/ministries", "/media/teachings", "/media/series", "/events", "/serve"].map((from) => ({
+        source: `${from}/:slug`,
+        destination: renamed.find(([f]) => f === from)![1],
+        permanent: true,
+      })),
     ];
   },
 };

@@ -8,7 +8,7 @@ import { ContactBlock } from "./ContactBlock";
 
 /** Alternating image/text sections for outreach, missions and community items. */
 export function OutreachSections({ items, today }: { items: Outreach[]; today: string }) {
-  if (!items.length) return <EmptyState title="Nothing listed yet">Check back soon, or contact the church office to learn more.</EmptyState>;
+  if (!items.length) return <EmptyState title="Aún no hay nada aquí">Vuelve pronto o comunícate con la oficina para saber más.</EmptyState>;
   return (
     <div className="space-y-20 md:space-y-28">
       {items.map((o, i) => {
@@ -23,10 +23,10 @@ export function OutreachSections({ items, today }: { items: Outreach[]; today: s
               <h2 id={`${o.slug}-title`} className="text-h2">{o.title}</h2>
               <p className="mt-4 text-lead text-stone">{o.summary}</p>
               <Prose markdown={o.body} className="mt-5" />
-              {o.meetingPlace ? <p className="mt-5 flex items-start gap-2 text-ink"><Icon name="pin" size={18} className="mt-1 shrink-0 text-accent-ink" /><span><span className="font-semibold">When &amp; where: </span>{o.meetingPlace}</span></p> : null}
+              {o.meetingPlace ? <p className="mt-5 flex items-start gap-2 text-ink"><Icon name="pin" size={18} className="mt-1 shrink-0 text-accent-ink" /><span><span className="font-semibold">Cuándo y dónde: </span>{o.meetingPlace}</span></p> : null}
               {upcoming.length ? (
                 <div className="mt-5">
-                  <h3 className="font-sans text-sm font-semibold tracking-[0.12em] text-stone uppercase">Upcoming dates</h3>
+                  <h3 className="font-sans text-sm font-semibold tracking-[0.12em] text-stone uppercase">Próximas fechas</h3>
                   <ul className="mt-2 flex flex-wrap gap-2">
                     {upcoming.map((d) => <li key={d}><time dateTime={d} className="tabular inline-block rounded-sm border border-line bg-white px-3 py-1.5 text-sm font-medium">{formatDateShort(d)}</time></li>)}
                   </ul>
@@ -34,7 +34,7 @@ export function OutreachSections({ items, today }: { items: Outreach[]; today: s
               ) : null}
               {o.howToHelp.length ? (
                 <div className="mt-6">
-                  <h3 className="font-sans text-sm font-semibold tracking-[0.12em] text-stone uppercase">How you can help</h3>
+                  <h3 className="font-sans text-sm font-semibold tracking-[0.12em] text-stone uppercase">Cómo puedes ayudar</h3>
                   <ul className="mt-2 space-y-1.5">
                     {o.howToHelp.map((h) => <li key={h} className="flex items-start gap-2"><Icon name="check" size={18} className="mt-1 shrink-0 text-olive" />{h}</li>)}
                   </ul>

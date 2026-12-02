@@ -1,0 +1,38 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [
+    {
+      "name": "Clase para padres",
+      "audience": "",
+      "text": "Una clase de seis semanas sobre criar a los hijos en la disciplina y amonestación del Señor."
+    },
+    {
+      "name": "Presentación de niños",
+      "audience": "",
+      "text": "Los padres se comprometen públicamente a criar a sus hijos para que conozcan a Jesús. Se ofrece tres veces al año."
+    }
+  ],
+  "slug": "familias",
+  "order": 7,
+  "name": "Ministerio de familias",
+  "group": "Familias y niños",
+  "audience": "Padres y familias",
+  "image": "/images/family.jpg",
+  "imageAlt": "Una familia caminando de la mano por un campo de hierba",
+  "summary": "Equipando a los padres para discipular a sus hijos en casa y dando a las familias formas de crecer juntas.",
+  "body": "Los padres son los principales formadores de discípulos en la vida de un niño. El ministerio de familias apoya a los padres con recursos, clases y eventos pensados para que toda la familia los disfrute.",
+  "contact": {
+    "name": "Ministerio de familias",
+    "role": "Contacto pendiente",
+    "email": "familias@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Noche de alabanza familiar",
+      "when": "Cada trimestre, viernes a las 6:30 p. m.",
+      "where": "Santuario"
+    }
+  ]
+}

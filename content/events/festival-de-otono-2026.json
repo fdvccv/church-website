@@ -1,0 +1,23 @@
+{
+  "status": "published",
+  "cost": "Gratis",
+  "address": "",
+  "registration": {
+    "type": "none",
+    "url": "",
+    "label": "Inscribirse"
+  },
+  "serveUrl": "",
+  "featured": false,
+  "slug": "festival-de-otono-2026",
+  "title": "Festival de otoño",
+  "category": "Familia de la iglesia",
+  "image": "/images/fellowship-meal.jpg",
+  "imageAlt": "Personas compartiendo una comida en mesas largas",
+  "startDate": "2026-10-31",
+  "startTime": "17:00",
+  "endTime": "20:00",
+  "location": "Patio y estacionamiento de la iglesia",
+  "summary": "Juegos, concurso de chili y dulces para toda la comunidad.",
+  "body": "Una noche de juegos, comida y dulces para las familias de nuestro vecindario."
+}

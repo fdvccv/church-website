@@ -1,0 +1,32 @@
+{
+  "status": "published",
+  "ctas": [],
+  "groups": [],
+  "slug": "ingles",
+  "order": 8,
+  "name": "Ministerio en inglés",
+  "group": "Idiomas y accesibilidad",
+  "audience": "Personas y familias de habla inglesa",
+  "image": "/images/spanish.jpg",
+  "imageAlt": "Un grupo de amigos sentados juntos mirando hacia las colinas",
+  "summary": "Alabanza y enseñanza bíblica versículo por versículo completamente en inglés, para quienes prefieren congregarse en ese idioma.",
+  "body": "Our English-language service is a full congregation with worship, verse-by-verse Bible teaching, and fellowship. Nuestro servicio en inglés es una congregación completa con alabanza, enseñanza bíblica y comunión, ideal para jóvenes, matrimonios bilingües y amigos que prefieren el inglés.\n\nEl ministerio de niños está disponible durante el servicio, con voluntarios bilingües en cada salón.",
+  "contact": {
+    "name": "Pastor del ministerio en inglés",
+    "role": "Nombre pendiente",
+    "email": "english@example.org",
+    "phone": ""
+  },
+  "schedule": [
+    {
+      "label": "Domingos / Sundays",
+      "when": "11:00 a. m.",
+      "where": "Capilla"
+    },
+    {
+      "label": "Bible Study",
+      "when": "Jueves, 7:00 p. m.",
+      "where": "Capilla"
+    }
+  ]
+}

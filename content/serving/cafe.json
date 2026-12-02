@@ -1,20 +1,20 @@
 {
   "status": "published",
   "requirements": [
-    "Food handler training (provided)"
+    "Capacitación en manejo de alimentos (proporcionada)"
   ],
   "contact": {
-    "name": "Church Office",
+    "name": "Oficina de la iglesia",
     "role": "",
-    "email": "hello@example.org",
+    "email": "hola@example.org",
     "phone": "(555) 010-0100"
   },
   "slug": "cafe",
-  "name": "Café Team",
-  "area": "Guest Experience",
+  "name": "Equipo de café",
+  "area": "Experiencia de visitantes",
   "image": "/images/coffee.jpg",
-  "imageAlt": "Cups of coffee",
-  "summary": "Serve coffee and conversation on the patio before and after services.",
-  "body": "Our patio café is where conversations happen. Baristas are trained on site; no experience needed.",
-  "schedule": "One Sunday per month"
+  "imageAlt": "Tazas de café",
+  "summary": "Sirve café y conversación en el patio antes y después de los servicios.",
+  "body": "Nuestro café en el patio es donde suceden las conversaciones. Capacitamos a los baristas en el lugar; no se necesita experiencia.",
+  "schedule": "Un domingo al mes"
 }

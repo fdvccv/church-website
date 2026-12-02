@@ -7,28 +7,28 @@ function fieldSchema(f: FieldDef): z.ZodTypeAny {
   const optionalString = (s: z.ZodString) => (f.required ? s : s.optional().or(z.literal("")));
   switch (f.type) {
     case "email":
-      return optionalString(z.string().trim().max(f.maxLength ?? 160).email("Enter a valid email address, like name@example.com"));
+      return optionalString(z.string().trim().max(f.maxLength ?? 160).email("Escribe un correo válido, como nombre@ejemplo.com"));
     case "tel":
-      return optionalString(z.string().trim().regex(PHONE, "Enter a valid phone number"));
+      return optionalString(z.string().trim().regex(PHONE, "Escribe un número de teléfono válido"));
     case "number": {
-      let n = z.coerce.number({ error: "Enter a number" }).int("Enter a whole number");
-      if (f.min !== undefined) n = n.min(f.min, `Must be at least ${f.min}`);
-      if (f.max !== undefined) n = n.max(f.max, `Must be ${f.max} or fewer`);
+      let n = z.coerce.number({ error: "Escribe un número" }).int("Escribe un número entero");
+      if (f.min !== undefined) n = n.min(f.min, `Debe ser al menos ${f.min}`);
+      if (f.max !== undefined) n = n.max(f.max, `Debe ser ${f.max} o menos`);
       return f.required ? n : z.union([z.literal(""), n]).optional();
     }
     case "select":
     case "radio": {
       const values = (f.options ?? []).map((o) => o.value) as [string, ...string[]];
-      const e = z.enum(values, { error: `Choose an option for “${f.label}”` });
+      const e = z.enum(values, { error: `Elige una opción en «${f.label}»` });
       return f.required ? e : e.optional().or(z.literal(""));
     }
     case "checkbox":
       return f.required
-        ? z.literal(true, { error: "Please confirm to continue" })
+        ? z.literal(true, { error: "Confirma para continuar" })
         : z.boolean().optional().default(false);
     default: {
-      let s = z.string().trim().max(f.maxLength ?? 500, `Keep this under ${f.maxLength ?? 500} characters`);
-      if (f.required) s = s.min(1, `Enter your ${f.label.toLowerCase()}`);
+      let s = z.string().trim().max(f.maxLength ?? 500, `Usa menos de ${f.maxLength ?? 500} caracteres`);
+      if (f.required) s = s.min(1, `Completa el campo «${f.label}»`);
       return f.required ? s : s.optional().or(z.literal(""));
     }
   }

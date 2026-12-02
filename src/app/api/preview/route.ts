@@ -9,7 +9,7 @@ import type { NextRequest } from "next/server";
 export async function GET(req: NextRequest) {
   const secret = process.env.PREVIEW_SECRET;
   const { searchParams } = req.nextUrl;
-  if (!secret || searchParams.get("secret") !== secret) return new Response("Invalid or missing preview secret", { status: 401 });
+  if (!secret || searchParams.get("secret") !== secret) return new Response("Clave de vista previa inválida o ausente", { status: 401 });
   const path = searchParams.get("path") ?? "/";
   (await draftMode()).enable();
   redirect(path.startsWith("/") && !path.startsWith("//") ? path : "/");

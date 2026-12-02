@@ -1,0 +1,17 @@
+{
+  "status": "published",
+  "slug": "estudio-de-hombres",
+  "title": "Estudio de hombres del sábado",
+  "ministry": "Ministerio de hombres",
+  "image": "/images/men.jpg",
+  "imageAlt": "Hombres reunidos alrededor de una mesa conversando",
+  "recurrence": {
+    "frequency": "weekly",
+    "weekday": "Saturday",
+    "weeks": []
+  },
+  "startTime": "07:00",
+  "endTime": "08:30",
+  "location": "Salón de convivios",
+  "summary": "Desayuno, estudio bíblico y conversación en grupos pequeños para hombres."
+}
