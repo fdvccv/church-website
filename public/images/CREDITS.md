@@ -40,3 +40,14 @@ All photos are from Unsplash and used under the Unsplash License (https://unspla
 | sunset-group.jpg | https://images.unsplash.com/photo-1511632765486-a01980e01a18 |
 | friends-sunset.jpg | https://images.unsplash.com/photo-1511895426328-dc8714191300 |
 | writing.jpg | https://images.unsplash.com/photo-1473186505569-9c61870c11f9 |
+
+## Church photography
+
+Photos of Calvary Chapel Chino Valley / Ministerio Fuente de Vida, taken from the church's own website (calvaryccv.org/spanish) at the ministry's request.
+
+| File | Source |
+|---|---|
+| fdv-adoracion.jpg | calvaryccv.org/spanish |
+| fdv-predicacion.jpg | calvaryccv.org/spanish |
+| fdv-biblia.jpg | calvaryccv.org/spanish |
+| fdv-mujeres.jpg | calvaryccv.org/spanish |

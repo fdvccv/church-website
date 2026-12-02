@@ -1,0 +1,29 @@
+{
+  "status": "published",
+  "address": "",
+  "cost": "Gratis",
+  "registration": {
+    "type": "none",
+    "url": "",
+    "label": "Inscribirse"
+  },
+  "serveUrl": "",
+  "featured": false,
+  "contact": {
+    "name": "Alyssa Real",
+    "role": "Secretaria del Ministerio de Español",
+    "email": "alyssar@calvaryccv.org",
+    "phone": "(909) 464-8255"
+  },
+  "slug": "dia-del-padre-2026",
+  "title": "Servicio especial del Día del Padre",
+  "category": "Familia de la iglesia",
+  "image": "/images/fdv-predicacion.jpg",
+  "imageAlt": "Predicador enseñando desde el púlpito",
+  "startDate": "2026-06-21",
+  "startTime": "10:45",
+  "endTime": "12:15",
+  "location": "Capilla",
+  "summary": "«El padre que refleja el corazón de Dios» (Lucas 15:11-32).",
+  "body": "Un domingo especial para honrar a los padres. Mira el mensaje en nuestra [biblioteca de enseñanzas](/medios/ensenanzas)."
+}

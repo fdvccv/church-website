@@ -1,0 +1,29 @@
+{
+  "status": "published",
+  "address": "",
+  "cost": "Gratis",
+  "registration": {
+    "type": "none",
+    "url": "",
+    "label": "Inscribirse"
+  },
+  "serveUrl": "",
+  "featured": false,
+  "contact": {
+    "name": "Alyssa Real",
+    "role": "Secretaria del Ministerio de Español",
+    "email": "alyssar@calvaryccv.org",
+    "phone": "(909) 464-8255"
+  },
+  "slug": "dia-de-las-madres-2026",
+  "title": "Servicio especial del Día de las Madres",
+  "category": "Familia de la iglesia",
+  "image": "/images/fdv-mujeres.jpg",
+  "imageAlt": "Dos mujeres sonriendo juntas en el santuario",
+  "startDate": "2026-05-10",
+  "startTime": "10:45",
+  "endTime": "12:15",
+  "location": "Capilla",
+  "summary": "Celebramos a las madres con un mensaje sobre las cualidades de una mujer temerosa del Señor (Proverbios 31).",
+  "body": "Un domingo especial para honrar a las madres de nuestra congregación. Mira el mensaje en nuestra [biblioteca de enseñanzas](/medios/ensenanzas)."
+}

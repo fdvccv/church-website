@@ -20,7 +20,7 @@ describe("markdown rendering is safe", () => {
 
 describe("content schemas", () => {
   it("rejects an event whose end date precedes its start", () => {
-    const base = JSON.parse(fs.readFileSync(path.resolve("content/events/te-navideno-de-mujeres.json"), "utf8"));
+    const base = JSON.parse(fs.readFileSync(path.resolve("content/events/nochebuena-2026.json"), "utf8"));
     expect(eventSchema.safeParse(base).success).toBe(true);
     expect(eventSchema.safeParse({ ...base, endDate: "2026-01-01" }).success).toBe(false);
     expect(eventSchema.safeParse({ ...base, registration: { type: "external", url: "", label: "Go" } }).success).toBe(false);

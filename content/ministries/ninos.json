@@ -36,23 +36,23 @@
   "image": "/images/kids.jpg",
   "imageAlt": "Una niña sonriente con pintura en las mejillas",
   "summary": "Un lugar seguro y alegre donde los niños aprenden la Biblia, alaban juntos y descubren que Jesús los ama.",
-  "body": "Cada vez que tu hijo entra por nuestras puertas, queremos que esté seguro, que sea conocido y que crezca en su relación con Jesús. Los niños no son la iglesia del mañana; son parte de la iglesia hoy.\n\nCada semana, los niños escuchan el mismo pasaje que se enseña en el servicio principal, explicado a su nivel, para que las familias puedan conversar sobre él camino a casa.\n\n## La seguridad primero\n\n- **Registro seguro.** Cada niño recibe una etiqueta impresa que coincide con la etiqueta de recogida de sus padres.\n- **Voluntarios verificados.** Cada voluntario completa una solicitud, una entrevista, referencias y una verificación de antecedentes antes de servir.\n- **Regla de dos adultos.** En cada salón hay al menos dos adultos verificados.",
+  "body": "Cada vez que tu hijo entra por nuestras puertas, queremos que esté seguro, que sea conocido y que crezca en su relación con Jesús. Los niños no son la iglesia del mañana; son parte de la iglesia hoy.\n\nCada semana, los niños escuchan el mismo pasaje que se enseña en el servicio principal, explicado a su nivel, para que las familias puedan conversar sobre él camino a casa.\n\n## La seguridad primero\n\n- **Registro seguro.** Usamos el sistema digital KidCheck: cada niño solo puede ser recogido por su padre, madre o tutor autorizado.\n- **Voluntarios verificados.** Cada voluntario completa una solicitud, una entrevista, referencias y una verificación de antecedentes antes de servir.\n- **Regla de dos adultos.** En cada salón hay al menos dos adultos verificados.",
   "contact": {
-    "name": "Director del ministerio de niños",
-    "role": "Nombre pendiente",
-    "email": "ninos@example.org",
-    "phone": "(555) 010-0110"
+    "name": "Alyssa Real",
+    "role": "Secretaria del Ministerio de Español",
+    "email": "alyssar@calvaryccv.org",
+    "phone": "(909) 464-8255"
   },
   "schedule": [
     {
       "label": "Domingos",
-      "when": "9:00 y 11:00 a. m.",
-      "where": "Edificio de niños"
+      "when": "Durante todos los servicios, incluido el de las 10:45 a. m.",
+      "where": "Registro en la oficina del ministerio de niños"
     },
     {
       "label": "Miércoles",
       "when": "7:00 p. m.",
-      "where": "Edificio de niños"
+      "where": "Ministerio de niños"
     }
   ]
 }

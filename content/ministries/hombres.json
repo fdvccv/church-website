@@ -1,18 +1,7 @@
 {
   "status": "published",
   "ctas": [],
-  "groups": [
-    {
-      "name": "Estudio del sábado",
-      "audience": "",
-      "text": "Desayuno, estudio bíblico y mesas de 6 a 8 hombres."
-    },
-    {
-      "name": "Días de servicio",
-      "audience": "",
-      "text": "Proyectos trimestrales de reparación de casas para familias necesitadas."
-    }
-  ],
+  "groups": [],
   "slug": "hombres",
   "order": 5,
   "name": "Ministerio de hombres",
@@ -20,19 +9,19 @@
   "audience": "Hombres de 18 años en adelante",
   "image": "/images/men.jpg",
   "imageAlt": "Hombres reunidos alrededor de una mesa conversando",
-  "summary": "Hombres afilándose unos a otros mediante la Palabra de Dios, conversaciones honestas y el servicio en equipo.",
-  "body": "Los hombres crecen mejor hombro con hombro. Nuestro ministerio de hombres se reúne temprano para estudiar la Biblia, conversar con honestidad en grupos pequeños y servir juntos a viudas y madres solteras de nuestra comunidad.",
+  "summary": "Estudio bíblico de varones los lunes por la noche, de octubre a mayo, para crecer juntos en la Palabra.",
+  "body": "Los estudios bíblicos de varones se llevan a cabo los **lunes a las 7:00 p. m.** en los terrenos de la iglesia, de **octubre a mayo** cada año. Las inscripciones se hacen en el kiosco de la iglesia.\n\nLos hombres crecen mejor hombro con hombro: estudiamos la Biblia, conversamos con honestidad y oramos unos por otros.",
   "contact": {
-    "name": "Líder del ministerio de hombres",
-    "role": "Nombre pendiente",
-    "email": "hombres@example.org",
-    "phone": ""
+    "name": "Alyssa Real",
+    "role": "Secretaria del Ministerio de Español",
+    "email": "alyssar@calvaryccv.org",
+    "phone": "(909) 464-8255"
   },
   "schedule": [
     {
-      "label": "Estudio de hombres del sábado",
-      "when": "Sábados, 7:00 – 8:30 a. m.",
-      "where": "Salón de convivios"
+      "label": "Estudio bíblico de varones",
+      "when": "Lunes, 7:00 p. m. (octubre a mayo)",
+      "where": "Campus de la iglesia"
     }
   ]
 }

@@ -23,12 +23,12 @@ export default function AboutPage() {
   const beliefs = getBeliefs();
   return (
     <>
-      <PageHeader title={p.title} intro={p.intro} crumbs={[{ label: "Nosotros" }]} image="/images/sanctuary.jpg" />
+      <PageHeader title={p.title} intro={p.intro} crumbs={[{ label: "Nosotros" }]} image="/images/fdv-predicacion.jpg" />
       <section className="section-pad">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <div>
             <p className="eyebrow mb-3">Nuestra historia</p>
-            <h2 className="text-h2">Personas comunes, un Dios extraordinario.</h2>
+            <h2 className="text-h2">Como manantial cuyas aguas nunca faltan.</h2>
           </div>
           <Prose markdown={p.body} className="text-lead" />
         </div>

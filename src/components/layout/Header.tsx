@@ -12,7 +12,7 @@ export function serviceSummary(services: ReturnType<typeof getServices>): string
   const short = (t: string) => formatTime(t).replace(":00", "");
   const sunday = services.filter((s) => s.day === "Sunday" && s.language === "Español").map((s) => short(s.time));
   const sundayStr = sunday.length ? `Domingos ${sunday.join(" y ")}` : "";
-  const others = services.filter((s) => s.day !== "Sunday").map((s) => `${dayName(s.day)} ${short(s.time)}`);
+  const others = services.filter((s) => s.day !== "Sunday" && s.language === "Español").map((s) => `${dayName(s.day)} ${short(s.time)}`);
   return [sundayStr, ...others].filter(Boolean).join(" · ");
 }
 

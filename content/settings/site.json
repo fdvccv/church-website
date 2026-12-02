@@ -2,52 +2,40 @@
   "isPlaceholder": true,
   "name": "Fuente de Vida",
   "shortName": "Fuente de Vida",
-  "tagline": "Enseñando la Palabra. Amando a nuestro prójimo.",
-  "description": "Una familia de fe centrada en la Biblia, donde personas de todas las edades pueden conocer a Jesús, crecer en la Palabra de Dios y servir a su comunidad.",
+  "tagline": "Una comunidad llena de fe que ama a Dios y sirve a su prójimo.",
+  "description": "Ministerio en español de Calvary Chapel Chino Valley. Estudiamos la Biblia libro por libro, capítulo por capítulo y verso por verso. Domingos a las 10:45 a. m. en la Capilla.",
   "url": "https://church-website-fdvccv.netlify.app",
   "timezone": "America/Los_Angeles",
   "address": {
-    "street": "1234 Avenida Ejemplo",
-    "city": "Tu Ciudad",
+    "street": "12205 Pipeline Ave.",
+    "city": "Chino",
     "region": "CA",
-    "postalCode": "90000",
+    "postalCode": "91710",
     "country": "US"
   },
-  "mapsQuery": "1234 Avenida Ejemplo, Tu Ciudad, CA 90000",
-  "phone": "(555) 010-0100",
-  "prayerLine": "(555) 010-0199",
-  "email": "hola@example.org",
+  "mapsQuery": "Calvary Chapel Chino Valley, 12205 Pipeline Ave, Chino, CA 91710",
+  "phone": "(909) 464-8255",
+  "prayerLine": "(909) 917-5571",
+  "email": "alyssar@calvaryccv.org",
   "officeHours": [
     {
-      "days": "Lunes a jueves",
+      "days": "Lunes a viernes",
       "hours": "9:00 a. m. – 5:00 p. m."
-    },
-    {
-      "days": "Viernes",
-      "hours": "9:00 a. m. – 1:00 p. m."
     }
   ],
   "social": [
     {
       "network": "facebook",
-      "url": "https://www.facebook.com/"
-    },
-    {
-      "network": "instagram",
-      "url": "https://www.instagram.com/"
+      "url": "https://www.facebook.com/MinisterioFDVdeCCCV"
     },
     {
       "network": "youtube",
       "url": "https://www.youtube.com/@ministeriofuentedevidadecc6237"
-    },
-    {
-      "network": "spotify",
-      "url": "https://open.spotify.com/"
     }
   ],
-  "givingUrl": "",
-  "givingProviderName": "",
-  "givingStatementEmail": "ofrendas@example.org",
+  "givingUrl": "https://calvaryccv.org/give",
+  "givingProviderName": "Calvary Chapel Chino Valley",
+  "givingStatementEmail": "",
   "chmsUrl": "",
   "appUrl": "",
   "podcastUrl": "",
@@ -55,5 +43,5 @@
     "youtubeChannelId": "UCG8oL8p82iB_lBnZRy94WFg",
     "youtubeChannelUrl": "https://www.youtube.com/@ministeriofuentedevidadecc6237"
   },
-  "denomination": ""
+  "denomination": "Calvary Chapel Chino Valley · Calvary Chapel Association"
 }

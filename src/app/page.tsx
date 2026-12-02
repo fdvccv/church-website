@@ -23,7 +23,7 @@ export default async function HomePage() {
     getTeachings(), getSpeakers(), getAllSeries(), getMinistries(), getUpcomingEvents(), getServingOpportunities(),
     getOutreach("local"), getOutreach("compassion"), getOutreach("international"),
   ]);
-  const next = nextService(getServices(), site.timezone);
+  const next = nextService(getServices(), site.timezone, new Date(), (s) => s.language === "Español");
   const featuredMinistries = home.featuredMinistries.map((s) => ministries.find((m) => m.slug === s)).filter((m) => !!m);
   const featuredServing = home.serving.featured.map((s) => serving.find((x) => x.slug === s)).filter((x) => !!x);
   const featuredEvents = [...events.filter((e) => e.featured), ...events.filter((e) => !e.featured)].slice(0, 3)

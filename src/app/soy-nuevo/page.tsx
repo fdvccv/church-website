@@ -14,10 +14,10 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({ title: "Planea tu visita", description: "Horarios, qué esperar, ministerio de niños, estacionamiento y cómo llegar en tu primera visita.", path: "/soy-nuevo" });
 
 const whereToGo = [
-  { title: "Adultos", text: "Los servicios del domingo y del miércoles se realizan en el santuario, el edificio más grande frente al estacionamiento principal. El equipo de bienvenida en cada puerta te indicará el camino.", href: "/ministerios", cta: "Ministerios para adultos", image: "/images/sanctuary.jpg" },
-  { title: "Niños", text: "Los niños, desde bebés hasta sexto grado, se registran en la mesa de bienvenida del edificio de niños antes del servicio. En tu primera visita, llega diez minutos antes.", href: "/ministerios/ninos", cta: "Ministerio de niños", image: "/images/kids.jpg" },
-  { title: "Jóvenes", text: "Los jóvenes de secundaria se reúnen los miércoles por la noche y los de preparatoria los domingos por la noche en el centro juvenil, salones 201 a 204.", href: "/ministerios/preparatoria", cta: "Ministerio de jóvenes", image: "/images/high-school.jpg" },
-  { title: "English", text: "Nuestra congregación de habla inglesa se reúne los domingos a las 11:00 a. m. en la capilla, con alabanza y enseñanza bíblica en inglés.", href: "/ministerios/ingles", cta: "Ministerio en inglés", image: "/images/spanish.jpg" },
+  { title: "Adultos", text: "El servicio en español es los domingos a las 10:45 a. m. en la Capilla. El Centro de Bienvenida está afuera de las puertas principales del Santuario, el edificio más grande del campus; ahí te ayudamos a encontrar tu camino.", href: "/ministerios", cta: "Ministerios para adultos", image: "/images/fdv-adoracion.jpg" },
+  { title: "Niños", text: "El ministerio de niños funciona en todos los servicios, desde bebés hasta sexto grado. Antes del servicio, pasa por la oficina del ministerio de niños para registrarlos con KidCheck.", href: "/ministerios/ninos", cta: "Ministerio de niños", image: "/images/kids.jpg" },
+  { title: "Jóvenes", text: "Calvary Chapel Chino Valley tiene servicios para jóvenes de secundaria y preparatoria en el segundo piso del edificio 300, arriba de la Mini Capilla.", href: "/ministerios/preparatoria", cta: "Ministerio de jóvenes", image: "/images/high-school.jpg" },
+  { title: "English", text: "¿Alguien en tu familia prefiere el inglés? Calvary Chapel Chino Valley tiene servicios en inglés los domingos a las 8:30 y 10:45 a. m. en el Santuario.", href: "/ministerios/ingles", cta: "Servicios en inglés", image: "/images/sanctuary.jpg" },
 ];
 
 export default function ImNewPage() {

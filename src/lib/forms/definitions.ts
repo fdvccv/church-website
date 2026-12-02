@@ -61,10 +61,9 @@ export const forms: Record<Exclude<FormId, "serve" | "event-registration">, Form
         type: "select",
         required: true,
         options: [
-          { value: "domingo-primer", label: "Domingo, 9:00 a. m." },
-          { value: "domingo-segundo", label: "Domingo, 11:00 a. m." },
-          { value: "domingo-ingles", label: "Domingo, 11:00 a. m. (en inglés)" },
-          { value: "miercoles", label: "Miércoles, 7:00 p. m." },
+          { value: "domingo-espanol", label: "Domingo, 10:45 a. m. (en español, Capilla)" },
+          { value: "lunes-estudios", label: "Lunes, 7:00 p. m. (estudios bíblicos)" },
+          { value: "domingo-ingles", label: "Domingo en inglés (8:30 o 10:45 a. m.)" },
           { value: "not-sure", label: "Todavía no lo sé" },
         ],
       },

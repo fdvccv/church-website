@@ -81,7 +81,7 @@ export default async function LivePage() {
       </section>
       <section aria-labelledby="schedule" className="section-pad">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_2fr]">
-          <div><h2 id="schedule" className="text-h2">Horario de transmisión</h2><p className="mt-4 text-stone">Los servicios marcados como «Transmisión en vivo» se transmiten aquí y en YouTube.</p></div>
+          <div><h2 id="schedule" className="text-h2">Horario de transmisión</h2><p className="mt-4 text-stone">El servicio dominical de las 10:45 a. m. se transmite aquí, en YouTube y en Facebook Live.</p></div>
           <ServiceTimesList />
         </div>
       </section>

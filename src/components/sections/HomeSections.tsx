@@ -67,7 +67,7 @@ export function Welcome({ welcome, site }: { welcome: Home["welcome"]; site: Sit
         </div>
         <div className="rounded-lg border border-line bg-white p-6 shadow-sm sm:p-8 lg:p-10">
           <h3 className="text-h3">Avísanos que vienes</h3>
-          <p className="mt-2 mb-7 text-stone">Te apartaremos un lugar, tendremos listo el registro de tus hijos y te recibiremos en la carpa de bienvenida.</p>
+          <p className="mt-2 mb-7 text-stone">Te apartaremos un lugar, tendremos listo el registro de tus hijos y te recibiremos en el Centro de Bienvenida.</p>
           <Form def={forms.visit} privacyNote="Solo usaremos estos datos para recibirte. Sin listas de correo." />
         </div>
       </div>

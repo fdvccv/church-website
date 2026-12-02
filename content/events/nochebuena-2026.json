@@ -1,0 +1,29 @@
+{
+  "status": "published",
+  "address": "",
+  "cost": "Gratis",
+  "registration": {
+    "type": "none",
+    "url": "",
+    "label": "Inscribirse"
+  },
+  "serveUrl": "",
+  "featured": true,
+  "contact": {
+    "name": "Alyssa Real",
+    "role": "Secretaria del Ministerio de Español",
+    "email": "alyssar@calvaryccv.org",
+    "phone": "(909) 464-8255"
+  },
+  "slug": "nochebuena-2026",
+  "title": "Servicio de Nochebuena",
+  "category": "Adoración",
+  "image": "/images/fdv-adoracion.jpg",
+  "imageAlt": "Coro y congregación adorando en el santuario",
+  "startDate": "2026-12-24",
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "location": "Capilla",
+  "summary": "Comienza tu celebración navideña con nuestro servicio de Nochebuena, con alabanza y el Coro Navideño.",
+  "body": "Comienza este año tu celebración navideña asistiendo a nuestro servicio de Nochebuena el **24 de diciembre a las 7:00 p. m. en la Capilla**. Nuestro grupo de alabanza y el Coro Navideño nos guiarán esa noche mientras celebramos el nacimiento de nuestro Señor Jesús.\n\nTrae a tu familia e invita a tus amigos. ¡Te esperamos!"
+}

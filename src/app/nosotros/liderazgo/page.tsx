@@ -16,7 +16,7 @@ export default async function LeadershipPage() {
           <PeopleGrid people={leaders} large />
           <div className="mt-16 max-w-3xl rounded-md bg-sand p-8">
             <h2 className="text-h3">Cómo se dirige nuestra iglesia</h2>
-            <p className="mt-3 text-stone">Nuestros pastores enseñan la Palabra y cuidan de la congregación. Un consejo de ancianos comparte la supervisión espiritual, ora por la iglesia y rinde cuentas en doctrina, finanzas y decisiones. <em>Esta descripción es de ejemplo; la iglesia debe describir su forma real de gobierno.</em></p>
+            <p className="mt-3 text-stone">Fuente de Vida es el ministerio en español de Calvary Chapel Chino Valley. Los pastores David y Karisa Wise dirigen el ministerio, junto a un equipo de maestros bíblicos, bajo el liderazgo del pastor principal de la iglesia, David Rosales.</p>
           </div>
         </div>
       </section>

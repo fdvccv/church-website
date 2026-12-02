@@ -1,0 +1,24 @@
+{
+  "status": "published",
+  "slug": "estudio-de-mujeres",
+  "title": "Estudio bíblico de mujeres",
+  "ministry": "Ministerio de mujeres",
+  "image": "/images/fdv-mujeres.jpg",
+  "imageAlt": "Dos mujeres sonriendo juntas en el santuario",
+  "recurrence": {
+    "frequency": "weekly",
+    "weekday": "Monday",
+    "weeks": []
+  },
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "location": "Campus de la iglesia",
+  "summary": "Estudio de la Palabra y compañerismo para mujeres.",
+  "seasonNote": "De octubre a mayo. Inscripciones en el kiosco de la iglesia.",
+  "contact": {
+    "name": "Alyssa Real",
+    "role": "Secretaria del Ministerio de Español",
+    "email": "alyssar@calvaryccv.org",
+    "phone": "(909) 464-8255"
+  }
+}

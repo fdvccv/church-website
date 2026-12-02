@@ -157,11 +157,11 @@ check("Ministry search finds Deaf Ministry", (await page.locator("main article")
 
 // 9) Events: expiry, filters, detail
 const eventsHtml = await (await fetch(BASE + "/eventos")).text();
-check("Expired events are not listed as upcoming", !eventsHtml.includes("Festival de otoño"));
-const pastHtml = await (await fetch(BASE + "/eventos/festival-de-otono-2026")).text();
+check("Expired events are not listed as upcoming", !eventsHtml.includes("Servicio especial del Día de las Madres"));
+const pastHtml = await (await fetch(BASE + "/eventos/dia-de-las-madres-2026")).text();
 check("Past event page says it has ended and hides registration", pastHtml.includes("Este evento ya terminó"));
 await page.goto(BASE + "/eventos", { waitUntil: "load" });
-await page.selectOption("#ev-cat", "Niños");
+await page.selectOption("#ev-cat", "Adoración");
 check("Event category filter works", (await page.locator("main ul.grid li").count()) === 1);
 const missingTeaching = await fetch(BASE + "/medios/ensenanzas/no-existe-esta-ensenanza");
 check("Unknown teaching returns 404", missingTeaching.status === 404);
@@ -181,7 +181,7 @@ const live = await (await fetch(BASE + "/medios/en-vivo")).text();
 const liveNow = live.includes("n vivo ahora");
 check("Live page links the channel and embeds the stream only when live", live.includes("ministeriofuentedevidadecc6237") && liveNow === live.includes("embed/live_stream?channel=UCG8oL8p82iB_lBnZRy94WFg"));
 const give = await (await fetch(BASE + "/ofrendar")).text();
-check("Give page has no fake payment form", !/name="(card|cvc|cvv|cardNumber)"/i.test(give) && give.includes("La ofrenda en línea se está configurando"));
+check("Give page links to the church's secure giving page (no payment fields on this site)", !/name="(card|cvc|cvv|cardNumber)"/i.test(give) && give.includes('href="https://calvaryccv.org/give"'));
 
 // 12) Forms through the UI
 await page.goto(BASE + "/contacto", { waitUntil: "load" });
@@ -207,17 +207,25 @@ check("Contact form shows confirmation with a reference", (await ok.isVisible())
 const stored = fs.existsSync(path.join(STORAGE, "contact.jsonl")) ? fs.readFileSync(path.join(STORAGE, "contact.jsonl"), "utf8") : "";
 check("Submission actually reached the configured destination", ref !== "" && stored.includes(ref) && stored.includes("visitor@example.com"));
 
-await page.goto(BASE + "/eventos/te-navideno-de-mujeres", { waitUntil: "load" });
-const reg = page.locator("#register form");
-await reg.getByLabel(/^Nombre/).fill("Eve");
-await reg.getByLabel(/^Apellido/).fill("Tester");
-await reg.getByLabel(/^Correo electrónico/).fill("eve@example.com");
-await reg.getByLabel("Número de asistentes").fill("2");
-await page.waitForTimeout(2600);
-await reg.getByRole("button", { name: "Completar inscripción" }).click();
-await page.getByText("¡Ya estás inscrito!").waitFor({ timeout: 10000 }).catch(() => {});
-const regFile = fs.existsSync(path.join(STORAGE, "event-registration.jsonl")) ? fs.readFileSync(path.join(STORAGE, "event-registration.jsonl"), "utf8") : "";
-check("Event registration form delivers with event context", (await page.getByText("¡Ya estás inscrito!").isVisible()) && regFile.includes("Té navideño de mujeres"));
+// Built-in event registration: test it on any upcoming event that uses it (content-driven).
+const today = new Date().toISOString().slice(0, 10);
+const formEvent = fs.readdirSync("content/events").map((f) => JSON.parse(fs.readFileSync(path.join("content/events", f), "utf8")))
+  .find((e) => e.status === "published" && e.registration?.type === "form" && (e.endDate ?? e.startDate) >= today);
+if (formEvent) {
+  await page.goto(BASE + `/eventos/${formEvent.slug}`, { waitUntil: "load" });
+  const reg = page.locator("#register form");
+  await reg.getByLabel(/^Nombre/).fill("Eve");
+  await reg.getByLabel(/^Apellido/).fill("Tester");
+  await reg.getByLabel(/^Correo electrónico/).fill("eve@example.com");
+  await reg.getByLabel("Número de asistentes").fill("2");
+  await page.waitForTimeout(2600);
+  await reg.getByRole("button", { name: "Completar inscripción" }).click();
+  await page.getByText("¡Ya estás inscrito!").waitFor({ timeout: 10000 }).catch(() => {});
+  const regFile = fs.existsSync(path.join(STORAGE, "event-registration.jsonl")) ? fs.readFileSync(path.join(STORAGE, "event-registration.jsonl"), "utf8") : "";
+  check("Event registration form delivers with event context", (await page.getByText("¡Ya estás inscrito!").isVisible()) && regFile.includes(formEvent.title));
+} else {
+  console.log("– Event registration form: skipped (no upcoming event uses the built-in form)");
+}
 
 // 13) API abuse cases
 const post = (form, body, headers = {}) => fetch(`${BASE}/api/forms/${form}`, { method: "POST", headers: { "Content-Type": "application/json", Origin: BASE, ...headers }, body: JSON.stringify(body) });
@@ -227,7 +235,7 @@ check("Instant (bot-speed) submissions are rejected", (await post("contact", { .
 check("Cross-origin submissions are rejected", (await post("contact", good, { Origin: "https://evil.example" })).status === 403);
 const bad = await post("contact", { ...good, email: "x" });
 check("Server validates fields independently of the browser", bad.status === 400 && (await bad.json()).fieldErrors?.email);
-check("Registration for a past event is refused", (await post("event-registration", { ...good, event: "festival-de-otono-2026", attendees: 1 })).status === 409);
+check("Registration for a past event is refused", (await post("event-registration", { ...good, event: "dia-de-las-madres-2026", attendees: 1 })).status === 409);
 check("Unknown forms 404", (await post("hack", good)).status === 404);
 check("GET on form endpoint is not allowed", (await fetch(`${BASE}/api/forms/contact`)).status === 405);
 let limited = false;

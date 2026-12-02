@@ -4,28 +4,28 @@
   "groups": [],
   "slug": "ingles",
   "order": 8,
-  "name": "Ministerio en inglés",
+  "name": "Servicios en inglés",
   "group": "Idiomas y accesibilidad",
-  "audience": "Personas y familias de habla inglesa",
+  "audience": "Familias bilingües y de habla inglesa",
   "image": "/images/spanish.jpg",
   "imageAlt": "Un grupo de amigos sentados juntos mirando hacia las colinas",
-  "summary": "Alabanza y enseñanza bíblica versículo por versículo completamente en inglés, para quienes prefieren congregarse en ese idioma.",
-  "body": "Our English-language service is a full congregation with worship, verse-by-verse Bible teaching, and fellowship. Nuestro servicio en inglés es una congregación completa con alabanza, enseñanza bíblica y comunión, ideal para jóvenes, matrimonios bilingües y amigos que prefieren el inglés.\n\nEl ministerio de niños está disponible durante el servicio, con voluntarios bilingües en cada salón.",
+  "summary": "Calvary Chapel Chino Valley ofrece servicios en inglés los domingos a las 8:30 y 10:45 a. m. en el Santuario, y los miércoles a las 7:00 p. m.",
+  "body": "Fuente de Vida es el ministerio en español de **Calvary Chapel Chino Valley**. Si en tu familia algunos prefieren el inglés, pueden asistir a los servicios de la iglesia en inglés:\n\n- **Domingos 8:30 y 10:45 a. m.** en el Santuario (interpretación ASL a las 8:30)\n- **Miércoles 7:00 p. m.** en la Capilla\n\nEl ministerio de niños está disponible en todos los servicios. Más información en [calvaryccv.org](https://calvaryccv.org/).",
   "contact": {
-    "name": "Pastor del ministerio en inglés",
-    "role": "Nombre pendiente",
-    "email": "english@example.org",
-    "phone": ""
+    "name": "Calvary Chapel Chino Valley",
+    "role": "",
+    "email": "contact@calvaryccv.org",
+    "phone": "(909) 464-8255"
   },
   "schedule": [
     {
-      "label": "Domingos / Sundays",
-      "when": "11:00 a. m.",
-      "where": "Capilla"
+      "label": "Domingos",
+      "when": "8:30 y 10:45 a. m.",
+      "where": "Santuario"
     },
     {
-      "label": "Bible Study",
-      "when": "Jueves, 7:00 p. m.",
+      "label": "Miércoles",
+      "when": "7:00 p. m.",
       "where": "Capilla"
     }
   ]

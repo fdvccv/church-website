@@ -9,7 +9,7 @@ export default function BeliefsPage() {
   const b = getBeliefs();
   return (
     <>
-      <PageHeader title="Nuestras creencias" intro={b.intro} crumbs={[{ label: "Nosotros", href: "/nosotros" }, { label: "Nuestras creencias" }]} image="/images/bible-open.jpg" />
+      <PageHeader title="Nuestras creencias" intro={b.intro} crumbs={[{ label: "Nosotros", href: "/nosotros" }, { label: "Nuestras creencias" }]} image="/images/fdv-biblia.jpg" imageAlt="Una Biblia en español abierta en el Salmo 23" />
       <section aria-labelledby="pillars-title" className="section-pad">
         <div className="container-page">
           <h2 id="pillars-title" className="text-h2">Cuatro compromisos</h2>

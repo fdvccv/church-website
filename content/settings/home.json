@@ -1,10 +1,10 @@
 {
   "hero": {
-    "eyebrow": "Domingos 9:00 y 11:00 a. m.",
+    "eyebrow": "Domingos 10:45 a. m. · Capilla",
     "title": "Una familia edificada sobre la Palabra de Dios.",
-    "text": "Ya sea que sigas a Jesús desde hace años o que apenas tengas curiosidad, hay un lugar para ti. Ven tal como eres y abramos juntos las Escrituras.",
-    "image": "/images/hero-community.jpg",
-    "imageAlt": "Una congregación de pie orando juntos, abrazados unos a otros",
+    "text": "Ven y únete a nosotros mientras alabamos a Dios y estudiamos juntos las Escrituras, en la Capilla o en vivo por YouTube y Facebook. Hay un lugar para ti en esta familia.",
+    "image": "/images/fdv-adoracion.jpg",
+    "imageAlt": "Congregación adorando durante un servicio en Calvary Chapel Chino Valley",
     "primaryCta": {
       "label": "Planea tu visita",
       "href": "/soy-nuevo"
@@ -19,19 +19,19 @@
     "text": "Visitar una iglesia por primera vez puede ser un gran paso. Así es un domingo con nosotros, para que llegues sabiendo qué esperar.",
     "expectations": [
       {
-        "title": "Unos 80 minutos",
-        "text": "El servicio comienza con alabanza congregacional, seguida de una enseñanza que recorre un pasaje de la Biblia."
+        "title": "Alabanza y la Palabra",
+        "text": "Comenzamos con alabanza y luego escudriñamos las Escrituras libro por libro, capítulo por capítulo y verso por verso."
       },
       {
         "title": "Ven como eres",
         "text": "Verás desde jeans hasta ropa formal. Vístete como te sientas cómodo."
       },
       {
-        "title": "Una cálida bienvenida",
-        "text": "Pasa por la carpa de bienvenida en el patio por un café, un mapa del campus y un pequeño regalo para quienes nos visitan por primera vez."
+        "title": "Centro de Bienvenida",
+        "text": "Pasa por el Centro de Bienvenida, afuera de las puertas principales del Santuario. Con gusto respondemos tus preguntas sobre la iglesia, eventos y clases."
       }
     ],
-    "kidsNote": "El ministerio de niños funciona durante todos los servicios, desde bebés hasta sexto grado, con registro seguro y voluntarios capacitados y verificados.",
+    "kidsNote": "El ministerio de niños funciona durante todos los servicios, desde bebés hasta 6.º grado, con maestros verificados y registro seguro (KidCheck). Antes del servicio, pasa por la oficina del ministerio de niños.",
     "image": "/images/welcome.jpg",
     "imageAlt": "Dos personas estrechándose la mano en un saludo de bienvenida"
   },

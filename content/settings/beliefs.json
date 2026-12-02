@@ -1,29 +1,29 @@
 {
-  "intro": "Sostenemos la fe cristiana histórica tal como se revela en las Escrituras. Estas convicciones moldean cómo enseñamos, adoramos y vivimos juntos. Este resumen es un punto de partida; el liderazgo de la iglesia debe revisar y aprobar la redacción final.",
+  "intro": "Somos parte de Calvary Chapel Chino Valley y compartimos sus convicciones. Estas son las verdades que guían nuestra enseñanza, nuestra adoración y nuestra vida juntos.",
   "pillars": [
     {
       "title": "La Palabra",
-      "text": "Enseñamos la Biblia libro por libro, porque toda ella es Palabra de Dios y toda es útil para la vida.",
-      "verse": "Toda la Escritura es inspirada por Dios, y útil para enseñar.",
-      "ref": "2 Timoteo 3:16"
+      "text": "Creemos en la inerrancia de las Escrituras. Enseñamos toda la Biblia, libro por libro y verso por verso, para que la conozcamos en su totalidad.",
+      "verse": "Santifícalos en tu verdad; tu palabra es verdad.",
+      "ref": "Juan 17:17"
     },
     {
       "title": "La adoración",
-      "text": "Nos reunimos para honrar a Dios en espíritu y en verdad con música, oración y la Santa Cena.",
-      "verse": "Dios es Espíritu; y los que le adoran, en espíritu y en verdad es necesario que adoren.",
-      "ref": "Juan 4:24"
+      "text": "Creemos que la adoración a Dios debe ser espiritual, inteligente y fructífera, dirigida por el Espíritu Santo.",
+      "verse": "Todo lo que respira alabe a JAH.",
+      "ref": "Salmo 150:6"
     },
     {
       "title": "La comunión",
-      "text": "Nos pertenecemos unos a otros. La fe crece mejor en amistades donde oramos, comemos y llevamos las cargas juntos.",
-      "verse": "Y perseveraban en la doctrina de los apóstoles, en la comunión unos con otros.",
-      "ref": "Hechos 2:42"
+      "text": "La única base verdadera de la comunión cristiana es el amor ágape de Cristo, que es mayor que cualquier diferencia entre nosotros.",
+      "verse": "No dejando de congregarnos, como algunos tienen por costumbre, sino exhortándonos.",
+      "ref": "Hebreos 10:25"
     },
     {
-      "title": "La misión",
-      "text": "Compartimos las buenas nuevas de Jesús en palabra y obra: al otro lado de la calle y alrededor del mundo.",
+      "title": "El testimonio",
+      "text": "El amor transformador de Dios nos mueve a cumplir la Gran Comisión y ser testigos en nuestra comunidad y en el mundo.",
       "verse": "Por tanto, id, y haced discípulos a todas las naciones.",
-      "ref": "Mateo 28:19"
+      "ref": "Mateo 28:19-20"
     }
   ],
   "beliefs": [
@@ -31,52 +31,60 @@
       "title": "Dios",
       "text": "Hay un solo Dios verdadero, que existe eternamente en tres personas: Padre, Hijo y Espíritu Santo. Él es el Creador amoroso y el Juez justo de todas las cosas.",
       "refs": [
-        "Deuteronomio 6:4",
-        "Mateo 28:19",
-        "2 Corintios 13:14"
+        "Génesis 1:1",
+        "Juan 10:30",
+        "Deuteronomio 6:4"
       ]
     },
     {
       "title": "La Biblia",
       "text": "El Antiguo y el Nuevo Testamento son la Palabra de Dios inspirada y confiable, nuestra autoridad final en la fe y la vida.",
       "refs": [
-        "2 Timoteo 3:16-17",
-        "2 Pedro 1:20-21"
+        "2 Timoteo 3:15-17",
+        "2 Pedro 1:21",
+        "Juan 17:17"
       ]
     },
     {
       "title": "Jesucristo",
       "text": "Jesús es plenamente Dios y plenamente hombre, nacido de una virgen. Vivió sin pecado, murió en la cruz por nuestros pecados, resucitó corporalmente y volverá en gloria.",
       "refs": [
-        "Juan 1:1-14",
-        "1 Corintios 15:3-4",
-        "Hechos 1:11"
+        "Isaías 7:14",
+        "Marcos 16:19"
       ]
     },
     {
       "title": "El Espíritu Santo",
       "text": "El Espíritu Santo mora en cada creyente, dándole vida nueva, poder para vivir en santidad y servir, y dones para edificar a la iglesia.",
       "refs": [
-        "Juan 14:16-17",
-        "Hechos 1:8",
-        "1 Corintios 12:4-7"
+        "Juan 16:7-11",
+        "Hechos 1:8"
       ]
     },
     {
       "title": "La salvación",
       "text": "Todas las personas están separadas de Dios por el pecado. La salvación es un regalo de la gracia de Dios, recibido solo por fe en Jesucristo, no por nuestras obras.",
       "refs": [
-        "Romanos 3:23",
-        "Efesios 2:8-9",
-        "Romanos 10:9"
+        "Hechos 4:12",
+        "Romanos 10:9",
+        "Efesios 2:8-9"
       ]
     },
     {
       "title": "La iglesia",
       "text": "La iglesia es el cuerpo de Cristo, formado por todos los creyentes. Nos reunimos para adorar, aprender, orar, bautizar y participar de la Santa Cena, y salimos para servir.",
       "refs": [
-        "Efesios 4:11-16",
-        "Hebreos 10:24-25"
+        "Hechos 2:42-47",
+        "Romanos 12:4-5"
+      ]
+    },
+    {
+      "title": "La adoración",
+      "text": "Creemos que la adoración a Dios debe ser espiritual. Por eso permanecemos dispuestos a la dirección del Espíritu Santo en nuestra adoración.",
+      "refs": [
+        "Juan 4:24",
+        "Salmo 96:9",
+        "Salmo 145:2"
       ]
     },
     {
