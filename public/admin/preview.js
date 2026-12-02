@@ -3,9 +3,9 @@
   if (!window.CMS) return;
   var h = window.h || (window.React && window.React.createElement);
   CMS.registerPreviewStyle(
-    "body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#16202c;padding:24px;line-height:1.6}" +
-      "h1,h2,h3{font-family:Georgia,serif;font-weight:500}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#1b6763;font-weight:600}" +
-      "img{max-width:100%;border-radius:10px}.meta{color:#59616b}.note{background:#dcf1ef;color:#1b6763;padding:8px 12px;border-radius:6px;font-size:13px}",
+    "body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#14133d;padding:24px;line-height:1.6}" +
+      "h1,h2,h3{font-family:Georgia,serif;font-weight:500}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#256b74;font-weight:600}" +
+      "img{max-width:100%;border-radius:10px}.meta{color:#59616b}.note{background:#dcf1ef;color:#256b74;padding:8px 12px;border-radius:6px;font-size:13px}",
     { raw: true }
   );
   function Card(props) {

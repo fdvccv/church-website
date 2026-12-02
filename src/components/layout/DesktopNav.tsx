@@ -65,7 +65,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
                 <Link
                   href={item.href}
                   className={cn(
-                    "rounded-sm py-2 pr-1 pl-3 text-[0.95rem] font-medium transition-colors hover:text-accent-ink",
+                    "rounded-sm py-2 pr-0.5 pl-2 text-[0.95rem] font-medium transition-colors hover:text-accent-ink 2xl:pr-1 2xl:pl-3",
                     isActive(item.href) ? "text-accent-ink" : "text-ink",
                   )}
                   aria-current={pathname === item.href ? "page" : undefined}
@@ -79,7 +79,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
                     aria-expanded={expanded}
                     aria-controls={panelId}
                     onClick={() => setOpen(expanded ? null : i)}
-                    className="grid h-8 w-7 place-items-center rounded-sm text-stone hover:text-ink"
+                    className="grid h-8 w-6 place-items-center rounded-sm text-stone hover:text-ink 2xl:w-7"
                   >
                     <span className="sr-only">{`Submenú de ${item.label}`}</span>
                     <Icon name="chevron-down" size={16} className={cn("transition-transform duration-200", expanded && "rotate-180")} />

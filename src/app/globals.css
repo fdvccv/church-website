@@ -4,19 +4,19 @@
    Single source of truth for colour, type, spacing, radii, shadows.
    Documented in docs/DESIGN_SYSTEM.md. */
 @theme {
-  --color-ink: #16202c;
-  --color-navy: #1e3048;
-  --color-navy-soft: #2b4262;
+  --color-ink: #14133d;
+  --color-navy: #191561;
+  --color-navy-soft: #2a2878;
   --color-paper: #faf7f2;
   --color-sand: #f2ece2;
   --color-sand-deep: #e9e0d1;
   --color-line: #e4dccf;
   --color-stone: #59616b;
   --color-mist: #c9d1db;
-  --color-accent: #4fb3ad;
-  --color-accent-soft: #dcf1ef;
-  --color-accent-ink: #1b6763;
-  --color-accent-light: #8fd6d0;
+  --color-accent: #5bb0a4;
+  --color-accent-soft: #dcf0ec;
+  --color-accent-ink: #256b74;
+  --color-accent-light: #8fd3c4;
   --color-olive: #55644a;
   --color-danger: #a3261e;
   --color-danger-soft: #fbeceb;
@@ -43,8 +43,8 @@
   --radius-md: 10px;
   --radius-lg: 16px;
 
-  --shadow-sm: 0 1px 2px rgb(22 32 44 / 0.06), 0 4px 14px rgb(22 32 44 / 0.07);
-  --shadow-lg: 0 2px 6px rgb(22 32 44 / 0.08), 0 18px 48px rgb(22 32 44 / 0.16);
+  --shadow-sm: 0 1px 2px rgb(20 19 61 / 0.06), 0 4px 14px rgb(20 19 61 / 0.08);
+  --shadow-lg: 0 2px 6px rgb(20 19 61 / 0.08), 0 18px 48px rgb(20 19 61 / 0.18);
 
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;

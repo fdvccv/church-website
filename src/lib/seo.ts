@@ -50,7 +50,7 @@ export function churchJsonLd() {
     name: site.name,
     description: site.description,
     url: site.url,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/brand/logo-512.png`,
     image: `${site.url}/images/sanctuary.jpg`,
     telephone: site.phone,
     email: site.email,

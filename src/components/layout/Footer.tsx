@@ -28,7 +28,7 @@ export function Footer() {
 
       <div className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Logo name={site.name} invert />
+          <Logo name={site.name} invert size="lg" />
           <p className="mt-5 max-w-sm leading-relaxed">{site.description}</p>
           <ul className="mt-6 flex gap-2" aria-label="Redes sociales">
             {site.social.map((s) => (

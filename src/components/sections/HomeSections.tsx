@@ -18,7 +18,7 @@ export function Hero({ hero, nextService }: { hero: Home["hero"]; nextService: s
   return (
     <section aria-labelledby="hero-title" className="relative isolate flex min-h-[min(88svh,52rem)] items-end overflow-hidden bg-ink text-paper">
       <Image src={hero.image} alt={hero.imageAlt} fill priority sizes="100vw" className="-z-20 object-cover object-[50%_35%]" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(22_32_44/0.92)_0%,rgb(22_32_44/0.55)_45%,rgb(22_32_44/0.25)_100%)] md:bg-[linear-gradient(100deg,rgb(22_32_44/0.9)_0%,rgb(22_32_44/0.6)_45%,rgb(22_32_44/0.1)_80%)]" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(20_19_61/0.92)_0%,rgb(20_19_61/0.55)_45%,rgb(20_19_61/0.25)_100%)] md:bg-[linear-gradient(100deg,rgb(20_19_61/0.9)_0%,rgb(20_19_61/0.6)_45%,rgb(20_19_61/0.1)_80%)]" aria-hidden="true" />
       <div className="container-page pt-28 pb-14 md:pb-20">
         <p className="eyebrow mb-5 text-accent!">{hero.eyebrow}</p>
         <h1 id="hero-title" className="max-w-[15ch] text-display">{hero.title}</h1>
@@ -187,7 +187,7 @@ export function Serving({ serving, items }: { serving: Home["serving"]; items: S
           <p className="mt-5 text-lead text-stone">{serving.text}</p>
           <blockquote className="mt-8 border-l-2 border-accent pl-5 font-display text-xl text-navy italic">
             “Cada uno según el don que ha recibido, minístrelo a los otros.”
-            <footer className="mt-2 font-sans text-sm text-stone not-italic">1 Peter 4:10</footer>
+            <footer className="mt-2 font-sans text-sm text-stone not-italic">1 Pedro 4:10</footer>
           </blockquote>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/servir" variant="primary" icon="arrow-right">Encuentra dónde servir</ButtonLink>

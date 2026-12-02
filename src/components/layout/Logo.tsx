@@ -1,27 +1,26 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/**
- * Fuente de Vida mark: a drop of living water (Psalm 36:9, John 4:14) holding a cross,
- * with a spring line beneath. Replace with the church's final logo when available.
- */
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 40 40" className={cn("h-10 w-10", className)} aria-hidden="true" focusable="false">
-      <path d="M20 3.5C14 11 9 17.5 9 24a11 11 0 0 0 22 0c0-6.5-5-13-11-20.5Z" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
-      <path d="M20 15v15M14.5 20.5h11" stroke="var(--color-accent)" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M4 38c3-1.6 5-1.6 8 0s5 1.6 8 0 5-1.6 8 0 5 1.6 8 0" fill="none" stroke="var(--color-accent)" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function Logo({ name, invert = false }: { name: string; invert?: boolean }) {
+/** Official emblem of Ministerio Fuente de Vida (Calvary Chapel Chino Valley). Source: public/brand/. */
+export function Logo({ name, invert = false, size = "md" }: { name: string; invert?: boolean; size?: "md" | "lg" }) {
+  const px = size === "lg" ? 88 : 52;
   return (
     <Link href="/" className={cn("group flex items-center gap-3", invert ? "text-paper" : "text-ink")} aria-label={`${name}, inicio`}>
-      <LogoMark />
+      <Image
+        src="/brand/logo-256.png"
+        alt=""
+        width={px}
+        height={px}
+        priority={size === "md"}
+        className={cn("shrink-0 rounded-full", invert && "ring-2 ring-paper/30 ring-offset-2 ring-offset-ink", size === "lg" ? "h-[88px] w-[88px]" : "h-11 w-11 sm:h-[52px] sm:w-[52px]")}
+      />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.12rem] font-medium tracking-[-0.01em] whitespace-nowrap min-[380px]:text-[1.32rem]">{name}</span>
-        <span className={cn("mt-1 text-[0.66rem] font-semibold tracking-[0.32em] uppercase", invert ? "text-paper/70" : "text-stone")}>Iglesia</span>
+        <span className={cn("font-display font-medium tracking-[-0.01em] whitespace-nowrap", size === "lg" ? "text-2xl" : "text-[1.12rem] min-[380px]:text-[1.3rem]")}>{name}</span>
+        <span className={cn("mt-1.5 whitespace-nowrap text-[0.6rem] font-semibold tracking-[0.13em] uppercase", invert ? "text-paper/70" : "text-stone")}>
+          <span className="sm:hidden">Ministerio</span>
+          <span className="hidden sm:inline">Calvary Chapel Chino Valley</span>
+        </span>
       </span>
     </Link>
   );

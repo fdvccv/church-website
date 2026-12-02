@@ -20,7 +20,7 @@ publish_mode: editorial_workflow
 
 site_url: https://church-website-fdvccv.netlify.app
 locale: es
-logo_url: /icon.svg
+logo_url: /brand/logo-256.png
 media_folder: public/uploads
 public_folder: /uploads
 

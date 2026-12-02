@@ -4,7 +4,7 @@ Everything below is currently a placeholder. Most items are edited in the CMS (`
 
 ## Identity and branding
 - [ ] Church name, tagline, and a 1–2 sentence description (Site Settings)
-- [ ] ⚙️ Logo (SVG preferred) to replace the placeholder mark in `src/components/layout/Logo.tsx` and `src/app/icon.svg`
+- [x] Logo: official Ministerio Fuente de Vida emblem in `public/brand/` (cleaned from a screenshot; an original vector/high-res file from the designer would be sharper for print)
 - [ ] Brand colours, if different (⚙️ `src/app/globals.css` tokens)
 - [ ] Our story / About text (Page Headings → About)
 - [ ] **Statement of faith**, reviewed by leadership (Beliefs). The demo text is a generic summary.
