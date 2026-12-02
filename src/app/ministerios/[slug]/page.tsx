@@ -25,9 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 /** Topics that relate teachings to ministries (used for "Related teaching"). */
 const relatedTopics: Record<string, string[]> = {
-  parejas: ["Gracia", "Discipulado"], hombres: ["Perseverancia", "Liderazgo", "Discipulado"], mujeres: ["Oración", "Confianza", "Consuelo"],
-  ninos: ["Consuelo", "Jesús"], familias: ["Consuelo", "Esperanza"], secundaria: ["Reino", "Testimonio"], preparatoria: ["Reino", "Testimonio"],
-  ingles: ["Gracia", "Esperanza"], sordos: ["Adoración", "Gozo"],
+  parejas: ["Familia"], hombres: ["Familia"], mujeres: ["Familia"], ninos: ["Familia", "Navidad"], familias: ["Familia", "Bautismo"],
+  secundaria: ["Bautismo"], preparatoria: ["Bautismo"], ingles: ["Pascua"], sordos: ["Alabanza"],
 };
 
 export default async function MinistryPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -29,7 +29,7 @@ export default async function TeachingPage({ params }: { params: Promise<{ slug:
   const related = (sameSeries.length ? sameSeries : fallback).slice(0, 3).map((x) => toCardData(x, speakers, series));
   return (
     <>
-      <div className="bg-ink pt-8"><div className="container-page"><Breadcrumbs invert items={[{ label: "Medios", href: "/medios" }, { label: "Biblioteca de enseñanzas", href: "/medios/ensenanzas" }, { label: t.title }]} /></div></div>
+      <div className="flow-root bg-ink pt-8"><div className="container-page"><Breadcrumbs invert items={[{ label: "Medios", href: "/medios" }, { label: "Biblioteca de enseñanzas", href: "/medios/ensenanzas" }, { label: t.title }]} /></div></div>
       <TeachingDetail t={t} speaker={await getSpeaker(t.speaker)} series={s} related={related} site={getSite()} poster={s?.image ?? "/images/bible-open.jpg"} />
     </>
   );

@@ -21,7 +21,8 @@ import {
   staffSchema,
   teachingSchema,
 } from "./schemas";
-import { isUpcoming, todayInZone } from "./dates";
+import { isUpcoming, parseDate, todayInZone } from "./dates";
+import { parseFeed, videosToTeachings } from "./youtube-parse";
 
 /**
  * Content loader. Reads the JSON files that church staff edit through the CMS
@@ -129,11 +130,46 @@ export async function getSeries(slug: string) {
   return (await getAllSeries()).find((s) => s.slug === slug);
 }
 
+/**
+ * Videos published on the church's YouTube channel since the last import. The channel's
+ * official RSS feed is checked at most once an hour, so new Sunday messages appear in the
+ * library automatically; `npm run sync:youtube` later saves them as editable CMS entries.
+ * Any network problem simply yields no extra items.
+ */
+const youtubeFeedTeachings = cache(async () => {
+  const channelId = getSite().live.youtubeChannelId;
+  if (!channelId) return [];
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return [];
+    const parsed = videosToTeachings(parseFeed(await res.text()).videos);
+    return parsed.flatMap((t) => {
+      const r = teachingSchema.safeParse({ status: "published", ...t });
+      return r.success ? [r.data] : [];
+    });
+  } catch {
+    return [];
+  }
+});
+
+const DAY_MS = 86_400_000;
+function isSameMessage(a: { youtubeId: string; date: string; scripture: { reference: string }; slug: string }, b: typeof a) {
+  if (a.youtubeId && a.youtubeId === b.youtubeId) return true;
+  if (a.slug === b.slug) return true;
+  const near = Math.abs(parseDate(a.date).getTime() - parseDate(b.date).getTime()) <= 8 * DAY_MS;
+  return near && a.scripture.reference === b.scripture.reference && /:/.test(a.scripture.reference);
+}
+
 /** Teachings, newest first. Future-dated teachings are scheduled and stay hidden until their date. */
 export async function getTeachings() {
   const today = todayInZone(getSite().timezone);
   const preview = await previewEnabled();
-  return (await visible(allTeachings()))
+  const saved = await visible(allTeachings());
+  const fromFeed = (await youtubeFeedTeachings()).filter((f) => !saved.some((s) => isSameMessage(s, f)));
+  return [...saved, ...fromFeed]
     .filter((t) => preview || t.date <= today)
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }

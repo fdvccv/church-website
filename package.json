@@ -13,7 +13,8 @@
     "cms:vendor": "node scripts/vendor-cms.mjs",
     "predev": "node scripts/vendor-cms.mjs",
     "prebuild": "node scripts/vendor-cms.mjs && tsx scripts/validate-content.ts",
-    "cms:local": "decap-server"
+    "cms:local": "decap-server",
+    "sync:youtube": "tsx scripts/sync-youtube.ts"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.9",

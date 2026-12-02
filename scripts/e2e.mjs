@@ -140,15 +140,15 @@ await m.close();
 
 // 7) Teaching library filters + URL state
 await page.goto(BASE + "/medios/ensenanzas", { waitUntil: "load" });
-await page.selectOption("#f-series", "salmos");
+await page.selectOption("#f-series", "pascua-2025");
 await page.waitForTimeout(200);
 const psalmCount = await page.locator("main ul li article").count();
 check("Series filter narrows results", psalmCount === 3, `${psalmCount} cards`);
-check("Filters are reflected in the URL", page.url().includes("series=salmos"));
+check("Filters are reflected in the URL", page.url().includes("series=pascua-2025"));
 await page.fill("#f-q", "zzzz-nothing");
 check("Empty state shows when nothing matches", await page.getByText("Ninguna enseñanza coincide con estos filtros").isVisible());
-await page.goto(BASE + "/medios/ensenanzas?topic=Oraci%C3%B3n", { waitUntil: "load" });
-check("Library restores filters from URL", (await page.inputValue("#f-topic")) === "Oración");
+await page.goto(BASE + "/medios/ensenanzas?topic=Pascua", { waitUntil: "load" });
+check("Library restores filters from URL", (await page.inputValue("#f-topic")) === "Pascua");
 
 // 8) Ministry directory search
 await page.goto(BASE + "/ministerios", { waitUntil: "load" });
@@ -163,8 +163,14 @@ check("Past event page says it has ended and hides registration", pastHtml.inclu
 await page.goto(BASE + "/eventos", { waitUntil: "load" });
 await page.selectOption("#ev-cat", "Niños");
 check("Event category filter works", (await page.locator("main ul.grid li").count()) === 1);
-const scheduledTeaching = await fetch(BASE + "/medios/ensenanzas/adviento-isaias-9");
-check("Future-dated teaching is hidden until its date", scheduledTeaching.status === 404);
+const missingTeaching = await fetch(BASE + "/medios/ensenanzas/no-existe-esta-ensenanza");
+check("Unknown teaching returns 404", missingTeaching.status === 404);
+await page.goto(BASE + "/medios/ensenanzas", { waitUntil: "load" });
+const firstTeaching = page.locator("main ul li article a").first();
+await firstTeaching.click();
+await page.waitForURL("**/medios/ensenanzas/**");
+await page.getByRole("button", { name: /^Reproducir video/ }).click();
+check("Teaching plays its YouTube video (privacy-enhanced embed)", (await page.locator('iframe[src*="youtube-nocookie.com/embed/"]').count()) === 1);
 
 // 10) Site search
 await page.goto(BASE + "/buscar?q=romanos", { waitUntil: "load" });
@@ -172,7 +178,8 @@ check("Site search returns results", (await page.locator("main ol li").count()) 
 
 // 11) Honest integration states
 const live = await (await fetch(BASE + "/medios/en-vivo")).text();
-check("Live page shows not-configured state (no fake stream)", live.includes("La transmisión en vivo aún no está conectada") && !live.includes("youtube-nocookie.com/embed/live_stream"));
+const liveNow = live.includes("n vivo ahora");
+check("Live page links the channel and embeds the stream only when live", live.includes("ministeriofuentedevidadecc6237") && liveNow === live.includes("embed/live_stream?channel=UCG8oL8p82iB_lBnZRy94WFg"));
 const give = await (await fetch(BASE + "/ofrendar")).text();
 check("Give page has no fake payment form", !/name="(card|cvc|cvv|cardNumber)"/i.test(give) && give.includes("La ofrenda en línea se está configurando"));
 

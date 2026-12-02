@@ -63,6 +63,7 @@ npm run cms:local
 | `npm start` | Serves the production build |
 | `npm run typecheck` | TypeScript, strict mode |
 | `npm test` | Unit tests (dates and time zones, recurrence, form validation, spam, delivery, markdown safety, schemas) |
+| `npm run sync:youtube` | Imports new videos from the church's YouTube channel into the teaching library (`-- --dry` to preview; set `YOUTUBE_API_KEY` for the full archive) |
 | `npm run validate:content` | Checks every content file plus cross-references (speakers, series, ministries, images) |
 | `npm run test:e2e` | Browser suite against a running server (see [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md)) |
 | `npm run cms:local` | Local Decap backend for editing content without Git login |

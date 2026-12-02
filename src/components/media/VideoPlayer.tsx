@@ -44,7 +44,7 @@ export function VideoPlayer({ youtubeId, title, poster }: { youtubeId?: string; 
 
   return (
     <button type="button" onClick={() => setActive(true)} className="group relative block aspect-video w-full overflow-hidden rounded-md bg-ink text-left">
-      <Image src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`} alt="" fill sizes="(min-width:1024px) 66vw, 100vw" className="object-cover opacity-85 transition-opacity group-hover:opacity-70" unoptimized />
+      <Image src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" fill sizes="(min-width:1024px) 66vw, 100vw" className="object-cover opacity-85 transition-opacity group-hover:opacity-70" unoptimized />
       <span className="absolute inset-0 grid place-items-center">
         <span className="grid h-20 w-20 place-items-center rounded-full bg-paper text-ink shadow-lg transition-transform duration-300 group-hover:scale-110">
           <Icon name="play" size={28} className="translate-x-0.5" />

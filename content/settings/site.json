@@ -38,7 +38,7 @@
     },
     {
       "network": "youtube",
-      "url": "https://www.youtube.com/"
+      "url": "https://www.youtube.com/@ministeriofuentedevidadecc6237"
     },
     {
       "network": "spotify",
@@ -52,8 +52,8 @@
   "appUrl": "",
   "podcastUrl": "",
   "live": {
-    "youtubeChannelId": "",
-    "youtubeChannelUrl": ""
+    "youtubeChannelId": "UCG8oL8p82iB_lBnZRy94WFg",
+    "youtubeChannelUrl": "https://www.youtube.com/@ministeriofuentedevidadecc6237"
   },
   "denomination": ""
 }

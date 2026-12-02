@@ -11,6 +11,8 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Usa el formato AAAA-MM-
 const time24 = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Usa el formato de 24 horas HH:MM");
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Solo minúsculas, números y guiones");
 const imagePath = z.string().regex(/^\/(images|uploads)\/[\w./-]+\.(jpe?g|png|webp|avif)$/i, "La imagen debe estar en /images o /uploads");
+/** Series covers may also use a YouTube thumbnail. */
+const seriesImage = z.union([imagePath, z.string().regex(/^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/(hq|mq|sd|maxres)default\.jpg$/, "Usa una imagen de /images, /uploads o una miniatura de YouTube")]);
 const optionalUrl = z.union([z.string().url(), z.literal("")]).optional().default("");
 const status = z.enum(["draft", "published"]).default("published");
 const weekday = z.enum(["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
@@ -139,7 +141,7 @@ export const seriesSchema = z.object({
   ...base,
   title: z.string(),
   book: z.string().optional().default(""),
-  image: imagePath,
+  image: seriesImage,
   description: z.string(),
 });
 

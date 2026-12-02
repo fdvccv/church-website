@@ -26,7 +26,8 @@ describe("content schemas", () => {
     expect(eventSchema.safeParse({ ...base, registration: { type: "external", url: "", label: "Go" } }).success).toBe(false);
   });
   it("rejects malformed YouTube IDs and dates", () => {
-    const base = JSON.parse(fs.readFileSync(path.resolve("content/teachings/romanos-6.json"), "utf8"));
+    const dir = path.resolve("content/teachings");
+    const base = JSON.parse(fs.readFileSync(path.join(dir, fs.readdirSync(dir)[0]!), "utf8"));
     expect(teachingSchema.safeParse({ ...base, youtubeId: "dQw4w9WgXcQ" }).success).toBe(true);
     expect(teachingSchema.safeParse({ ...base, youtubeId: "https://youtu.be/x" }).success).toBe(false);
     expect(teachingSchema.safeParse({ ...base, date: "11/22/2026" }).success).toBe(false);

@@ -28,11 +28,11 @@ export default async function TeachingsPage() {
             {usedSeries.map((s) => (
               <li key={s.slug} className="w-56 shrink-0 snap-start md:w-auto">
                 <Link href={`/medios/series/${s.slug}`} className="group block">
-                  <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-ink">
-                    <Image src={s.image} alt="" fill sizes="(min-width:1024px) 20vw, 224px" className="object-cover opacity-60 transition group-hover:scale-105 group-hover:opacity-50" />
-                    <span className="absolute inset-0 flex items-end p-4 font-display text-xl leading-tight text-paper">{s.title}</span>
+                  <span className="relative block aspect-video overflow-hidden rounded-md bg-ink">
+                    <Image src={s.image} alt="" fill sizes="(min-width:1024px) 20vw, 224px" className="object-cover transition duration-500 group-hover:scale-105" />
                   </span>
-                  <span className="mt-2 block text-sm text-stone">{teachings.filter((t) => t.series === s.slug).length} enseñanzas</span>
+                  <span className="mt-2 block font-display text-lg leading-snug text-ink group-hover:underline underline-offset-4">{s.title}</span>
+                  <span className="block text-sm text-stone">{teachings.filter((t) => t.series === s.slug).length} enseñanzas</span>
                 </Link>
               </li>
             ))}

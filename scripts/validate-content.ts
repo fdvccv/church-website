@@ -33,7 +33,7 @@ function collection<T extends z.ZodTypeAny>(schema: T, dir: string): z.infer<T>[
   });
 }
 const imageExists = (p: string | undefined, where: string) => {
-  if (p && !fs.existsSync(path.join("public", p))) errors.push(`${where} → image not found: public${p}`);
+  if (p && !p.startsWith("https://") && !fs.existsSync(path.join("public", p))) errors.push(`${where} → image not found: public${p}`);
 };
 
 const home = check(S.homeSchema, "settings/home.json");

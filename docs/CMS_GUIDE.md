@@ -30,6 +30,11 @@ Go to `https://yourchurch.org/admin` and log in with the account you were invite
 
 A teaching dated in the future stays hidden until that date, so you can schedule ahead.
 
+### Teachings come from YouTube automatically
+New videos on the church's YouTube channel appear in the Teaching Library within about an hour. The site reads the title format **"Título | Pasaje | Predicador"**, so keep using it. Uploads of the same message (the live service plus a re-upload) are merged into one teaching.
+
+To save new videos as editable entries (to fix a typo, a passage or a speaker), a web administrator runs `npm run sync:youtube` and commits the result. Existing entries are never overwritten, so your edits are safe. Add new playlists to `content/settings/youtube.json` (without an API key) so their videos get the right series.
+
 ### Drafts, review and preview
 - **Status: draft** hides an item from the live site.
 - With the editorial workflow on, saving creates a **Draft**. Move it to **In review** and then **Ready**, then publish. Only people with publish rights can publish.
