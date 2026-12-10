@@ -132,6 +132,8 @@ export const ministrySchema = z.object({
   schedule: z.array(z.object({ label: z.string(), when: z.string(), where: z.string().optional().default("") })),
   groups: z.array(z.object({ name: z.string(), audience: z.string().optional().default(""), text: z.string() })).default([]),
   ctas: z.array(cta).default([]),
+  /** Photo gallery shown on the ministry page */
+  gallery: z.array(z.object({ src: imagePath, alt: z.string().min(5, "Describe la foto") })).default([]),
   order: z.number().default(100),
 });
 

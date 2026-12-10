@@ -69,6 +69,7 @@ if (home) {
 for (const [dir, list] of Object.entries({ ministries, series, events, recurring, serving, outreach }))
   for (const i of list as { slug: string; image: string }[]) imageExists(i.image, `${dir}/${i.slug}.json`);
 for (const p of staff) imageExists(p.photo, `staff/${p.slug}.json`);
+for (const m of ministries) for (const g of m.gallery) imageExists(g.src, `ministries/${m.slug}.json gallery`);
 
 const count = ministries.length + speakers.length + series.length + teachings.length + events.length + recurring.length + serving.length + outreach.length + staff.length + 7;
 if (errors.length) {

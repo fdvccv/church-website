@@ -420,6 +420,14 @@ collections:
       - { label: "Horario", name: schedule, widget: list, fields: [{ label: "Etiqueta", name: label, widget: string }, { label: "Cuándo", name: when, widget: string }, { label: "Dónde", name: where, widget: string, required: false }] }
       - { label: "Grupos y clases", name: groups, widget: list, required: false, fields: [{ label: "Nombre", name: name, widget: string }, { label: "Público", name: audience, widget: string, required: false }, { label: "Descripción", name: text, widget: text }] }
       - { label: "Botones", name: ctas, widget: list, required: false, fields: [{ label: "Etiqueta", name: label, widget: string }, { label: "Enlace", name: href, widget: string }] }
+      - label: "Galería de fotos"
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{fields.alt}}"
+        fields:
+          - { label: "Foto", name: src, widget: image }
+          - { label: "Descripción de la foto (texto alternativo)", name: alt, widget: string }
       - { label: "Orden", name: order, widget: number, default: 100, value_type: int }
 
   - name: teachings

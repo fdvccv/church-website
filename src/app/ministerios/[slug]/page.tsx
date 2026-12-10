@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EventCard } from "@/components/cards/EventCard";
 import { MinistryCard } from "@/components/cards/MinistryCard";
+import { PhotoGallery } from "@/components/media/PhotoGallery";
 import { TeachingCard, toCardData } from "@/components/cards/TeachingCard";
 import { ContactBlock } from "@/components/sections/ContactBlock";
 import { ButtonLink } from "@/components/ui/Button";
@@ -81,6 +82,15 @@ export default async function MinistryPage({ params }: { params: Promise<{ slug:
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {m.gallery.length ? (
+        <section aria-labelledby="gallery" className="section-pad">
+          <div className="container-page">
+            <h2 id="gallery" className="mb-10 text-h2">Galería</h2>
+            <PhotoGallery photos={m.gallery} title={m.name} />
           </div>
         </section>
       ) : null}

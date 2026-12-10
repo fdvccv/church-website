@@ -7,8 +7,8 @@
   "name": "Ministerio de mujeres",
   "group": "Adultos",
   "audience": "Mujeres de 18 años en adelante",
-  "image": "/images/fdv-mujeres.jpg",
-  "imageAlt": "Dos mujeres sonriendo juntas en el santuario",
+  "image": "/images/mujeres-fogata.jpg",
+  "imageAlt": "Mujeres del ministerio reunidas de noche junto a una fogata",
   "summary": "Estudio bíblico de mujeres los lunes por la noche, de octubre a mayo, para crecer juntas en la gracia y la Palabra.",
   "body": "Los estudios bíblicos de mujeres se llevan a cabo los **lunes a las 7:00 p. m.** en los terrenos de la iglesia, de **octubre a mayo** cada año. Las inscripciones se hacen en el kiosco de la iglesia.\n\nEstudiamos la Biblia juntas, oramos unas por otras y damos espacio a las amistades que nos sostienen en cada temporada.",
   "contact": {
@@ -22,6 +22,16 @@
       "label": "Estudio bíblico de mujeres",
       "when": "Lunes, 7:00 p. m. (octubre a mayo)",
       "where": "Campus de la iglesia"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/mujeres-fogata.jpg",
+      "alt": "Mujeres del ministerio reunidas de noche junto a una fogata"
+    },
+    {
+      "src": "/images/fdv-mujeres.jpg",
+      "alt": "Dos mujeres sonriendo juntas en el santuario"
     }
   ]
 }

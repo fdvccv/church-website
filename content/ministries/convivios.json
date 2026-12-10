@@ -1,0 +1,63 @@
+{
+  "status": "published",
+  "slug": "convivios",
+  "order": 7,
+  "name": "Campamentos y convivios",
+  "group": "Familias y niños",
+  "audience": "Toda la familia de la iglesia",
+  "image": "/images/convivio-familias.jpg",
+  "imageAlt": "Familias de la iglesia reunidas al aire libre bajo un gran árbol",
+  "summary": "Campamentos, convivios en el parque y reuniones en casa donde la familia de Fuente de Vida comparte la mesa y la amistad.",
+  "body": "La comunión es parte de quiénes somos. Durante el año organizamos **convivios en el parque**, cenas al aire libre, celebraciones y **campamentos** donde las familias, los jóvenes y los adultos pasan tiempo juntos fuera del servicio dominical.\n\nEs una gran oportunidad para traer a tus amigos y vecinos, conocer a otras familias de la iglesia y disfrutar de la creación de Dios.\n\n> «Mirad cuán bueno y cuán delicioso es habitar los hermanos juntos en armonía.» — Salmo 133:1\n\nLas fechas de los próximos convivios y campamentos se anuncian en el servicio dominical y en nuestra página de Facebook.",
+  "contact": {
+    "name": "Alyssa Real",
+    "role": "Secretaria del Ministerio de Español",
+    "email": "alyssar@calvaryccv.org",
+    "phone": "(909) 464-8255"
+  },
+  "schedule": [
+    {
+      "label": "Convivios en el parque",
+      "when": "Varias veces al año",
+      "where": "Parques de la zona"
+    },
+    {
+      "label": "Campamentos",
+      "when": "Anuales",
+      "where": "Centro de retiros en la montaña"
+    }
+  ],
+  "groups": [],
+  "ctas": [
+    {
+      "label": "Ver la página de Facebook",
+      "href": "https://www.facebook.com/MinisterioFDVdeCCCV"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/convivio-familias.jpg",
+      "alt": "Familias de la iglesia reunidas al aire libre bajo un gran árbol"
+    },
+    {
+      "src": "/images/convivio-parque.jpg",
+      "alt": "Convivio de la iglesia en el parque, con hermanos conversando y familias en sillas"
+    },
+    {
+      "src": "/images/campamento-varones.jpg",
+      "alt": "Gran grupo de varones en el campamento en la montaña"
+    },
+    {
+      "src": "/images/convivio-cena-patio.jpg",
+      "alt": "Cena al aire libre con familias de la iglesia al atardecer"
+    },
+    {
+      "src": "/images/convivio-celebracion.jpg",
+      "alt": "Familias de la iglesia celebrando juntas en un patio"
+    },
+    {
+      "src": "/images/convivio-noche.jpg",
+      "alt": "Hermanos riendo juntos en una reunión de noche en el patio"
+    }
+  ]
+}

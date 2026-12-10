@@ -51,3 +51,13 @@ Photos of Calvary Chapel Chino Valley / Ministerio Fuente de Vida, taken from th
 | fdv-predicacion.jpg | calvaryccv.org/spanish |
 | fdv-biblia.jpg | calvaryccv.org/spanish |
 | fdv-mujeres.jpg | calvaryccv.org/spanish |
+
+## Ministry photos supplied by Ministerio Fuente de Vida
+
+Provided by the ministry for the website (December 2026). Resized and stripped of all metadata.
+
+| Files | Used on |
+|---|---|
+| hombres-*.jpg, campamento-varones.jpg | Ministerio de hombres |
+| mujeres-fogata.jpg | Ministerio de mujeres |
+| convivio-*.jpg, campamento-varones.jpg | Campamentos y convivios |

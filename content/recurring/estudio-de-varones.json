@@ -3,8 +3,8 @@
   "slug": "estudio-de-varones",
   "title": "Estudio bíblico de varones",
   "ministry": "Ministerio de hombres",
-  "image": "/images/men.jpg",
-  "imageAlt": "Hombres reunidos alrededor de una mesa conversando",
+  "image": "/images/hombres-estudio.jpg",
+  "imageAlt": "Varones del estudio bíblico en el salón de clases",
   "recurrence": {
     "frequency": "weekly",
     "weekday": "Monday",

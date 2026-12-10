@@ -155,6 +155,16 @@ await page.goto(BASE + "/ministerios", { waitUntil: "load" });
 await page.fill("#ministry-search", "señas");
 check("Ministry search finds Deaf Ministry", (await page.locator("main article").count()) === 1 && await page.getByRole("link", { name: "Ministerio de sordos" }).isVisible());
 
+// 8b) Ministry photo gallery lightbox
+await page.goto(BASE + "/ministerios/hombres", { waitUntil: "load" });
+await page.getByRole("button", { name: /^Ampliar foto 1 de/ }).click();
+const lightbox = page.locator("dialog[open]");
+const firstAlt = await lightbox.locator("figcaption span").first().textContent();
+await page.keyboard.press("ArrowRight");
+const secondAlt = await lightbox.locator("figcaption span").first().textContent();
+await page.keyboard.press("Escape");
+check("Gallery lightbox opens, navigates with arrows and closes with Escape", !!firstAlt && firstAlt !== secondAlt && (await page.locator("dialog[open]").count()) === 0);
+
 // 9) Events: expiry, filters, detail
 const eventsHtml = await (await fetch(BASE + "/eventos")).text();
 check("Expired events are not listed as upcoming", !eventsHtml.includes("Servicio especial del Día de las Madres"));

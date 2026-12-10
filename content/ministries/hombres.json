@@ -7,10 +7,10 @@
   "name": "Ministerio de hombres",
   "group": "Adultos",
   "audience": "Hombres de 18 años en adelante",
-  "image": "/images/men.jpg",
-  "imageAlt": "Hombres reunidos alrededor de una mesa conversando",
+  "image": "/images/hombres-grupo-restaurante.jpg",
+  "imageAlt": "Grupo de varones del ministerio reunidos en un desayuno",
   "summary": "Estudio bíblico de varones los lunes por la noche, de octubre a mayo, para crecer juntos en la Palabra.",
-  "body": "Los estudios bíblicos de varones se llevan a cabo los **lunes a las 7:00 p. m.** en los terrenos de la iglesia, de **octubre a mayo** cada año. Las inscripciones se hacen en el kiosco de la iglesia.\n\nLos hombres crecen mejor hombro con hombro: estudiamos la Biblia, conversamos con honestidad y oramos unos por otros.",
+  "body": "Los estudios bíblicos de varones se llevan a cabo los **lunes a las 7:00 p. m.** en los terrenos de la iglesia, de **octubre a mayo** cada año. Las inscripciones se hacen en el kiosco de la iglesia.\n\nLos hombres crecen mejor hombro con hombro: estudiamos la Biblia, conversamos con honestidad y oramos unos por otros.\n\n## Compañerismo\n\nAdemás del estudio bíblico, nos reunimos para desayunos, cenas de varones y el campamento anual en la montaña: tiempos para conocernos, animarnos y fortalecer nuestra fe juntos.",
   "contact": {
     "name": "Alyssa Real",
     "role": "Secretaria del Ministerio de Español",
@@ -22,6 +22,44 @@
       "label": "Estudio bíblico de varones",
       "when": "Lunes, 7:00 p. m. (octubre a mayo)",
       "where": "Campus de la iglesia"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/images/hombres-grupo-restaurante.jpg",
+      "alt": "Grupo de varones del ministerio reunidos en un desayuno"
+    },
+    {
+      "src": "/images/hombres-estudio.jpg",
+      "alt": "Varones del estudio bíblico con sus gorras «Freedom» en el salón de clases"
+    },
+    {
+      "src": "/images/campamento-varones.jpg",
+      "alt": "Gran grupo de varones en el campamento en la montaña"
+    },
+    {
+      "src": "/images/hombres-cena-salon.jpg",
+      "alt": "Cena de varones en el salón, con mesas largas llenas"
+    },
+    {
+      "src": "/images/hombres-buffet.jpg",
+      "alt": "Varones sirviéndose en el buffet de la cena"
+    },
+    {
+      "src": "/images/hombres-buffet-salon.jpg",
+      "alt": "Vista del salón durante la cena de varones"
+    },
+    {
+      "src": "/images/hombres-cena-mesas.jpg",
+      "alt": "Varones compartiendo la cena en mesas largas"
+    },
+    {
+      "src": "/images/hombres-desayuno.jpg",
+      "alt": "Varones en la mesa del desayuno revisando el menú"
+    },
+    {
+      "src": "/images/hombres-companerismo.jpg",
+      "alt": "Dos hermanos compartiendo una comida"
     }
   ]
 }

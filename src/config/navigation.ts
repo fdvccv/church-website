@@ -38,7 +38,7 @@ export const mainNav: NavItem[] = [
     overview: "Directorio de ministerios",
     groups: [
       { heading: "Adultos", links: [{ label: "Parejas", href: "/ministerios/parejas" }, { label: "Hombres", href: "/ministerios/hombres" }, { label: "Mujeres", href: "/ministerios/mujeres" }] },
-      { heading: "Familias y niños", links: [{ label: "Niños", href: "/ministerios/ninos" }, { label: "Familias", href: "/ministerios/familias" }] },
+      { heading: "Familias y niños", links: [{ label: "Niños", href: "/ministerios/ninos" }, { label: "Familias", href: "/ministerios/familias" }, { label: "Campamentos y convivios", href: "/ministerios/convivios" }] },
       { heading: "Jóvenes", links: [{ label: "Secundaria", href: "/ministerios/secundaria" }, { label: "Preparatoria", href: "/ministerios/preparatoria" }] },
       { heading: "Idiomas y accesibilidad", links: [{ label: "Ministerio en inglés", href: "/ministerios/ingles" }, { label: "Ministerio de sordos", href: "/ministerios/sordos" }] },
     ],

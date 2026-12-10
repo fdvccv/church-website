@@ -37,11 +37,11 @@
   },
   "featuredMinistries": [
     "ninos",
-    "preparatoria",
-    "mujeres",
     "hombres",
-    "parejas",
-    "ingles"
+    "mujeres",
+    "convivios",
+    "preparatoria",
+    "parejas"
   ],
   "serving": {
     "title": "Tus dones importan aquí.",
